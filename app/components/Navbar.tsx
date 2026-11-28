@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Crown, Home, Compass, CarFront, UserRound, Moon, Sun, ChevronDown, Check } from "lucide-react";
+import { Crown, Home, Compass, CarFront, UserRound, Moon, Sun, ChevronDown, Check, Star } from "lucide-react";
 import { useCurrency, type CurrencyCode } from "@/app/components/CurrencyProvider";
 import { useSiteLocale } from "./LocaleProvider";
 
@@ -669,15 +669,15 @@ export default function Navbar() {
 
     {!pathname.startsWith("/admin") && (
       <nav
-        aria-label={language === "de" ? "Mobile Schnellnavigation" : language === "fr" ? "Navigation rapide mobile" : language === "ro" ? "Navigare rapidă pe mobil" : language === "ru" ? "Быстрая навигация" : "Mobile quick navigation"}
-        className="fixed inset-x-3 bottom-2 z-40 grid grid-cols-5 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#102b50] to-[#06172f] px-1 pb-[max(env(safe-area-inset-bottom),0.45rem)] pt-2 shadow-[0_12px_38px_rgba(3,17,42,0.32)] ring-1 ring-black/5 backdrop-blur-2xl lg:hidden"
+        aria-label={language === "de" ? "Mobile Schnellnavigation" : language === "fr" ? "Navigation rapide mobile" : language === "ro" ? "Navigare rapidă" : language === "ru" ? "Быстрая навигация" : "Mobile quick navigation"}
+        className="fixed inset-x-3 bottom-2 z-40 grid grid-cols-5 overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-1 pb-[max(env(safe-area-inset-bottom),0.4rem)] pt-1.5 shadow-[0_8px_28px_rgba(3,17,42,0.12)] lg:hidden"
       >
         {[
-          { href: "/", label: language === "ro" ? "Acasă" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "ru" ? "Главная" : "Home", Icon: Home },
+          { href: "/", label: language === "ro" ? "Acasă" : language === "fr" ? "Accueil" : language === "de" ? "Start" : language === "ru" ? "Главная" : "Home", Icon: Home },
           { href: "/tours", label: language === "ro" ? "Excursii" : language === "fr" ? "Excursions" : language === "de" ? "Ausflüge" : language === "ru" ? "Экскурсии" : "Tours", Icon: Compass },
           { href: "/transfers", label: language === "ro" ? "Transferuri" : language === "fr" ? "Transferts" : language === "de" ? "Transfer" : language === "ru" ? "Трансфер" : "Transfer", Icon: CarFront },
-          { href: "/luxury-tours", label: labels["Luxury Tours"], Icon: Crown },
-          { href: userName ? "/account" : "/login", label: userName ? (language === "ro" ? "Cont" : language === "fr" ? "Compte" : language === "de" ? "Konto" : language === "ru" ? "Аккаунт" : "Account") : (language === "ro" ? "Autentificare" : language === "fr" ? "Connexion" : language === "ru" ? "Войти" : "Login"), Icon: UserRound },
+          { href: "/luxury-tours", label: labels["Luxury Tours"], Icon: Star },
+          { href: userName ? "/account" : "/login", label: userName ? (language === "ro" ? "Cont" : language === "fr" ? "Compte" : language === "de" ? "Konto" : language === "ru" ? "Аккаунт" : "Account") : (language === "ro" ? "Autentificare" : language === "fr" ? "Connexion" : language === "de" ? "Anmelden" : language === "ru" ? "Войти" : "Login"), Icon: UserRound },
         ].map(({ href, label, Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -686,9 +686,10 @@ export default function Navbar() {
               href={href === "/account" || href === "/login" ? href : localizedHref(href)}
               prefetch={true}
               aria-current={active ? "page" : undefined}
-              className={`relative flex min-h-[3.35rem] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[9px] font-semibold tracking-[0.01em] transition-all duration-200 ${active ? "bg-white/[0.10] text-[#f4c77a]" : "text-slate-300/80 hover:bg-white/[0.06] hover:text-white"}`}
+              className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold tracking-normal transition-colors duration-200 ${active ? "bg-blue-50 text-[#0b3768]" : "text-slate-500 hover:bg-slate-50 hover:text-[#0b3768]"}`}
             >
-              <span className={`flex h-7 w-9 items-center justify-center rounded-xl transition-all duration-200 ${active ? "bg-gradient-to-br from-[#f5d69a] to-[#c58a3d] text-[#10213b] shadow-[0_3px_12px_rgba(224,174,99,0.22)]" : "text-slate-300/90"}`}><Icon size={18} strokeWidth={active ? 2.4 : 1.8} /></span>
+              {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#1673b8]" />}
+              <Icon size={19} strokeWidth={active ? 2.2 : 1.8} className={active ? "text-[#1673b8]" : "text-slate-500"} />
               <span className="leading-none">{label}</span>
             </Link>
           );
