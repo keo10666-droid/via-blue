@@ -18,6 +18,11 @@ export default function Navbar() {
   const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru">(siteLocale);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [mobileNavTarget, setMobileNavTarget] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMobileNavTarget(null);
+  }, [pathname]);
 
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
@@ -679,14 +684,15 @@ export default function Navbar() {
           { href: "/luxury-tours", label: labels["Luxury Tours"], Icon: Crown },
           { href: userName ? "/account" : "/login", label: userName ? (language === "ro" ? "Cont" : language === "fr" ? "Compte" : language === "de" ? "Konto" : language === "ru" ? "Аккаунт" : "Account") : (language === "ro" ? "Autentificare" : language === "fr" ? "Connexion" : language === "de" ? "Anmelden" : language === "ru" ? "Войти" : "Login"), Icon: UserRound },
         ].map(({ href, label, Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+          const active = mobileNavTarget ? mobileNavTarget === href : (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
           return (
             <Link
               key={href}
               href={href === "/account" || href === "/login" ? href : localizedHref(href)}
               prefetch={true}
+              onClick={() => setMobileNavTarget(href)}
               aria-current={active ? "page" : undefined}
-              className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold tracking-normal transition-colors duration-200 ${active ? "bg-blue-50 text-[#0b3768]" : "text-slate-500 hover:bg-slate-50 hover:text-[#0b3768]"}`}
+              className={`relative flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold tracking-normal transition-none ${active ? "bg-blue-50 text-[#0b3768]" : "text-slate-500 hover:bg-slate-50 hover:text-[#0b3768]"}`}
             >
               {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#1673b8]" />}
               <Icon size={19} strokeWidth={active ? 2.2 : 1.8} className={active ? "text-[#1673b8]" : "text-slate-500"} />
