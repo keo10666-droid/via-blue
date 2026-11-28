@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Crown, Home, Compass, CarFront, UserRound, Moon, Sun, ChevronDown, Check, Star } from "lucide-react";
+import { Crown, Home, Compass, CarFront, UserRound, Moon, Sun, ChevronDown, Check } from "lucide-react";
 import { useCurrency, type CurrencyCode } from "@/app/components/CurrencyProvider";
 import { useSiteLocale } from "./LocaleProvider";
 
@@ -676,7 +676,7 @@ export default function Navbar() {
           { href: "/", label: language === "ro" ? "Acasă" : language === "fr" ? "Accueil" : language === "de" ? "Start" : language === "ru" ? "Главная" : "Home", Icon: Home },
           { href: "/tours", label: language === "ro" ? "Excursii" : language === "fr" ? "Excursions" : language === "de" ? "Ausflüge" : language === "ru" ? "Экскурсии" : "Tours", Icon: Compass },
           { href: "/transfers", label: language === "ro" ? "Transferuri" : language === "fr" ? "Transferts" : language === "de" ? "Transfer" : language === "ru" ? "Трансфер" : "Transfer", Icon: CarFront },
-          { href: "/luxury-tours", label: labels["Luxury Tours"], Icon: Star },
+          { href: "/luxury-tours", label: labels["Luxury Tours"], Icon: Crown },
           { href: userName ? "/account" : "/login", label: userName ? (language === "ro" ? "Cont" : language === "fr" ? "Compte" : language === "de" ? "Konto" : language === "ru" ? "Аккаунт" : "Account") : (language === "ro" ? "Autentificare" : language === "fr" ? "Connexion" : language === "de" ? "Anmelden" : language === "ru" ? "Войти" : "Login"), Icon: UserRound },
         ].map(({ href, label, Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
