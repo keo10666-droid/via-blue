@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       );
     }
     const contentType = request.headers.get("content-type") || "";
-    if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+    if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
       return NextResponse.json(
         { error: "Invalid review request format." },
         { status: 415 },
