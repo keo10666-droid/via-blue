@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       );
     }
     const contentType = request.headers.get("content-type") || "";
-    if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+    if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
       return NextResponse.json(
         { error: "Invalid review request format." },
         { status: 415 },
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
         guest_name: guestName,
         comment,
         rating,
-        is_visible: false,
+        is_visible: true,
       });
 
     if (error) {
@@ -145,7 +145,7 @@ export async function POST(request: Request) {
       { success: true },
       { status: 201 }
     );
-  } catch (error) {
+  } catch {
     console.error("Unexpected review API failure.");
 
     return NextResponse.json(
