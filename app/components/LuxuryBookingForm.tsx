@@ -18,6 +18,7 @@ import {
 } from "react";
 
 import BookingSuccessModal from "@/app/components/BookingSuccessModal";
+import PassportUploadSection from "@/app/components/PassportUploadSection";
 import HomeText from "@/app/components/HomeText";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 import type { LuxuryPricing } from "@/lib/luxuryPricing";
@@ -638,6 +639,7 @@ export default function LuxuryBookingForm({
   const [selectedIslands, setSelectedIslands] = useState<string[]>([]);
 
   const [notes, setNotes] = useState("");
+  const [passportFiles, setPassportFiles] = useState<Array<File | null>>([]);
 
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
@@ -649,6 +651,16 @@ export default function LuxuryBookingForm({
   const totalGuests = adults + children;
   const recordedGuests = adults + children + infants;
   const chargeableGuests = adults + children;
+
+  useEffect(() => {
+    setPassportFiles((previous) =>
+      Array.from({ length: recordedGuests }, (_, index) => previous[index] ?? null)
+    );
+  }, [recordedGuests]);
+
+  const isPassportsValid =
+    passportFiles.length === recordedGuests &&
+    passportFiles.every((file) => file instanceof File);
 
   const pricingTour = ["luxor", "cairo", "speed-boat", "private-boat", "quad-safari", "buggy-safari"].includes(tourSlug);
   const singleQuadUnitPrice = selectedQuadDuration === "1-hour" ? pricing.quad_single_1h : pricing.quad_single_3h;
@@ -849,7 +861,8 @@ export default function LuxuryBookingForm({
     isGuestsValid &&
     allChildAgesSet &&
     allInfantAgesSet &&
-    pricingValid;
+    pricingValid &&
+    isPassportsValid;
   const inputClass = (invalid: boolean) =>
     `h-[54px] w-full rounded-2xl border bg-white px-4 text-[15px] font-medium text-slate-800 placeholder:text-slate-400 transition-all duration-200 outline-none ${
       invalid
@@ -917,26 +930,27 @@ ${notes.trim() || "-"}
   const { data: { session } } = await supabase.auth.getSession();
 
   try {
-    const response = await fetch(
-      "/api/send-booking",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          subject: `New Luxury Tour Booking - ${displayTourName}`,
-          html: `
-            <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;">
-              <h2 style="color: #0f172a;">New Luxury Tour Booking Request</h2>
-              <div>${html}</div>
-            </div>
-          `,
-          replyTo: email.trim(),
-          accessToken: session?.access_token || null,
-        }),
-      }
+    const bookingFormData = new FormData();
+    bookingFormData.append("subject", `New Luxury Tour Booking - ${displayTourName}`);
+    bookingFormData.append(
+      "html",
+      `
+        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;">
+          <h2 style="color: #0f172a;">New Luxury Tour Booking Request</h2>
+          <div>${html}</div>
+        </div>
+      `
     );
+    bookingFormData.append("replyTo", email.trim());
+    bookingFormData.append("accessToken", session?.access_token || "");
+    passportFiles.slice(0, recordedGuests).forEach((file) => {
+      if (file) bookingFormData.append("passports", file, file.name);
+    });
+
+    const response = await fetch("/api/send-booking", {
+      method: "POST",
+      body: bookingFormData,
+    });
 
     const result = await response.json();
 
@@ -2052,6 +2066,14 @@ ${notes.trim() || "-"}
                     className="w-full resize-none rounded-2xl border border-slate-200 bg-white p-4 text-sm font-medium leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-900 focus:ring-4 focus:ring-blue-900/5"
                   />
                 </div>
+
+                <PassportUploadSection
+                  passengerCount={recordedGuests}
+                  files={passportFiles}
+                  onChange={setPassportFiles}
+                  showErrors={submitAttempted}
+                  locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
+                />
 
                 {submitAttempted && !isFormValid && (
                   <div className="mt-6 flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 p-4">
