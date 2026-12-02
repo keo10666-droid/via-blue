@@ -312,6 +312,13 @@ const [selectedMuseum, setSelectedMuseum] =
     Number(children || 0) +
     Number(infants || 0);
 
+  const passportRequired = [
+    "cairo-over-day",
+    "luxor-over-day",
+    "aswan-over-day",
+    "alexandria-over-day",
+  ].includes(String(slug));
+
   useEffect(() => {
     setPassportFiles((previous) =>
       Array.from({ length: totalGuests }, (_, index) => previous[index] ?? null)
@@ -645,7 +652,7 @@ const selectedCairoVehicleOption =
     isDateValid &&
     allChildAgesSet &&
     allInfantAgesSet &&
-    isPassportsValid;
+    (!passportRequired || isPassportsValid);
 
   const inputClass = (
     invalid: boolean
@@ -2307,13 +2314,15 @@ ${notes.trim() || "-"}
               </div>
             </section>
 
-            <PassportUploadSection
-              passengerCount={totalGuests}
-              files={passportFiles}
-              onChange={setPassportFiles}
-              showErrors={submitAttempted}
-              locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
-            />
+            {passportRequired && (
+              <PassportUploadSection
+                passengerCount={totalGuests}
+                files={passportFiles}
+                onChange={setPassportFiles}
+                showErrors={submitAttempted}
+                locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
+              />
+            )}
 
             {/* Additional Information */}
 
