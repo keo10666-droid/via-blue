@@ -142,6 +142,8 @@ const FlagIcon = ({
   />
 );
 
+const guideLanguages = ["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese"];
+
 const EMAIL_REGEX = /^(?!.*\.\.)[a-zA-Z0-9](?:[a-zA-Z0-9.]{4,28}[a-zA-Z0-9])@gmail\.com$/i;
 
 export default function BookingPage() {
@@ -277,6 +279,7 @@ const [selectedMuseum, setSelectedMuseum] =
 
   const [notes, setNotes] = useState("");
   const [passportFiles, setPassportFiles] = useState<Array<File | null>>([]);
+  const [guideLanguage, setGuideLanguage] = useState("");
   const [promoCode, setPromoCode] = useState("");
   const [promoDiscountPercent, setPromoDiscountPercent] = useState<number | null>(null);
   const [promoFixedAmount, setPromoFixedAmount] = useState<number | null>(null);
@@ -652,7 +655,7 @@ const selectedCairoVehicleOption =
     isDateValid &&
     allChildAgesSet &&
     allInfantAgesSet &&
-    (!passportRequired || isPassportsValid);
+    (!passportRequired || (isPassportsValid && Boolean(guideLanguage)));
 
   const inputClass = (
     invalid: boolean
@@ -684,6 +687,8 @@ const selectedCairoVehicleOption =
 NEW BOOKING REQUEST
 
 Tour: ${isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name}
+
+Preferred Guide Language: ${passportRequired ? guideLanguage : "Not requested"}
 
 Museum: ${
     (slug === "cairo-over-day" ||
@@ -2313,6 +2318,17 @@ ${notes.trim() || "-"}
                 {(promoDiscountPercent !== null || promoFixedAmount !== null) && <><div className="mt-4 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-3"><span className="text-sm font-semibold text-emerald-800">{promoCode} · {promoDiscountPercent !== null ? `${promoDiscountPercent}% off` : `${formatCurrency(Number(promoFixedAmount))} off`}</span><button type="button" onClick={() => { setPromoCode(""); setPromoDiscountPercent(null); setPromoFixedAmount(null); setPromoMessage(""); setPromoMessageType(""); }} className="text-xs font-bold text-emerald-800 underline underline-offset-2"><HomeText en="Remove" de="Entfernen" /></button></div><div className="mt-4 space-y-2 border-t border-dashed border-slate-200 pt-4 text-sm"><div className="flex items-center justify-between text-slate-500"><span><HomeText en="Subtotal" de="Zwischensumme" /></span><span>{formatCurrency(totalPrice)}</span></div><div className="flex items-center justify-between font-semibold text-emerald-700"><span>{promoCode} ({promoDiscountPercent !== null ? `${promoDiscountPercent}%` : `${formatCurrency(Number(promoFixedAmount))}`} <HomeText en="off" de="Rabatt" />)</span><span>−{formatCurrency(promoDiscountAmount)}</span></div></div></>}
               </div>
             </section>
+
+            {passportRequired && (
+              <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                <label htmlFor="preferred-guide-language" className={labelClass}>Preferred Guide Language</label>
+                <select id="preferred-guide-language" value={guideLanguage} onChange={(event) => setGuideLanguage(event.target.value)} className={inputClass(submitAttempted && !guideLanguage)}>
+                  <option value="">Select your preferred guide language</option>
+                  {guideLanguages.map((language) => <option key={language} value={language}>{language}</option>)}
+                </select>
+                {submitAttempted && !guideLanguage && errorText("Please select your preferred guide language.")}
+              </div>
+            )}
 
             {passportRequired && (
               <PassportUploadSection
