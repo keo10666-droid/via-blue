@@ -32,6 +32,8 @@ type LuxuryBookingFormProps = {
   pricing: LuxuryPricing;
 };
 
+const guideLanguages = ["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese"];
+
 const privatePrices: Record<number, number> = {
   2: 150,
   3: 180,
@@ -640,6 +642,7 @@ export default function LuxuryBookingForm({
 
   const [notes, setNotes] = useState("");
   const [passportFiles, setPassportFiles] = useState<Array<File | null>>([]);
+  const [guideLanguage, setGuideLanguage] = useState("");
 
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
@@ -863,7 +866,7 @@ export default function LuxuryBookingForm({
     allChildAgesSet &&
     allInfantAgesSet &&
     pricingValid &&
-    (!passportRequired || isPassportsValid);
+    (!passportRequired || (isPassportsValid && Boolean(guideLanguage)));
   const inputClass = (invalid: boolean) =>
     `h-[54px] w-full rounded-2xl border bg-white px-4 text-[15px] font-medium text-slate-800 placeholder:text-slate-400 transition-all duration-200 outline-none ${
       invalid
@@ -892,6 +895,8 @@ export default function LuxuryBookingForm({
 NEW LUXURY BOOKING REQUEST
 
 Tour: ${displayTourName}
+
+Preferred Guide Language: ${passportRequired ? guideLanguage : "Not requested"}
 
 Type: ${displayTourType}
 
@@ -2068,6 +2073,17 @@ ${notes.trim() || "-"}
                     className="w-full resize-none rounded-2xl border border-slate-200 bg-white p-4 text-sm font-medium leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-900 focus:ring-4 focus:ring-blue-900/5"
                   />
                 </div>
+
+                {passportRequired && (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                    <label htmlFor="luxury-preferred-guide-language" className={labelClass}>Preferred Guide Language</label>
+                    <select id="luxury-preferred-guide-language" value={guideLanguage} onChange={(event) => setGuideLanguage(event.target.value)} className={inputClass(submitAttempted && !guideLanguage)}>
+                      <option value="">Select your preferred guide language</option>
+                      {guideLanguages.map((language) => <option key={language} value={language}>{language}</option>)}
+                    </select>
+                    {submitAttempted && !guideLanguage && errorText("Please select your preferred guide language.")}
+                  </div>
+                )}
 
                 {passportRequired && (
                   <PassportUploadSection
