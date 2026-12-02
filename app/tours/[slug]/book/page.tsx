@@ -688,7 +688,7 @@ NEW BOOKING REQUEST
 
 Tour: ${isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name}
 
-Preferred Guide Language: ${passportRequired ? guideLanguage : "Not requested"}
+${passportRequired ? `Preferred Guide Language: ${guideLanguage}\n\n` : ""}
 
 Museum: ${
     (slug === "cairo-over-day" ||
