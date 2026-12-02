@@ -896,7 +896,7 @@ NEW LUXURY BOOKING REQUEST
 
 Tour: ${displayTourName}
 
-Preferred Guide Language: ${passportRequired ? guideLanguage : "Not requested"}
+${passportRequired ? `Preferred Guide Language: ${guideLanguage}\n\n` : ""}
 
 Type: ${displayTourType}
 
