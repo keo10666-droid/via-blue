@@ -499,6 +499,20 @@ export async function POST(request: Request) {
 
     const isPassengerTourBooking =
       /^New (?:Tour|Luxury Tour) Booking/i.test(validSubject);
+    const passportEligibleSlugs = new Set([
+      "cairo-over-day",
+      "luxor-over-day",
+      "aswan-over-day",
+      "alexandria-over-day",
+      "cairo",
+      "luxor",
+      "aswan",
+      "alexandria",
+    ]);
+    const isPassportEligibleBooking =
+      isPassengerTourBooking &&
+      typeof tourSlug === "string" &&
+      passportEligibleSlugs.has(tourSlug);
 
     const passportAttachments: Array<{
       filename: string;
@@ -506,7 +520,7 @@ export async function POST(request: Request) {
       contentType: string;
     }> = [];
 
-    if (isPassengerTourBooking) {
+    if (isPassportEligibleBooking) {
       const passengerCounts = ["Adults", "Children", "Infants"].map((label) => {
         const rawValue = getField(fields, label);
         return rawValue ? Number.parseInt(rawValue, 10) : 0;
@@ -569,7 +583,7 @@ export async function POST(request: Request) {
       }
     } else if (passportFiles.length > 0) {
       return Response.json(
-        { success: false, error: "Passport uploads are only accepted with tour bookings." },
+        { success: false, error: "Passport uploads are only accepted with Cairo, Luxor, Aswan or Alexandria over-day bookings." },
         { status: 400 },
       );
     }
