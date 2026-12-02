@@ -651,6 +651,7 @@ export default function LuxuryBookingForm({
   const totalGuests = adults + children;
   const recordedGuests = adults + children + infants;
   const chargeableGuests = adults + children;
+  const passportRequired = ["cairo", "luxor", "aswan", "alexandria"].includes(tourSlug);
 
   useEffect(() => {
     setPassportFiles((previous) =>
@@ -862,7 +863,7 @@ export default function LuxuryBookingForm({
     allChildAgesSet &&
     allInfantAgesSet &&
     pricingValid &&
-    isPassportsValid;
+    (!passportRequired || isPassportsValid);
   const inputClass = (invalid: boolean) =>
     `h-[54px] w-full rounded-2xl border bg-white px-4 text-[15px] font-medium text-slate-800 placeholder:text-slate-400 transition-all duration-200 outline-none ${
       invalid
@@ -932,6 +933,7 @@ ${notes.trim() || "-"}
   try {
     const bookingFormData = new FormData();
     bookingFormData.append("subject", `New Luxury Tour Booking - ${displayTourName}`);
+    bookingFormData.append("tourSlug", tourSlug);
     bookingFormData.append(
       "html",
       `
@@ -2067,13 +2069,15 @@ ${notes.trim() || "-"}
                   />
                 </div>
 
-                <PassportUploadSection
-                  passengerCount={recordedGuests}
-                  files={passportFiles}
-                  onChange={setPassportFiles}
-                  showErrors={submitAttempted}
-                  locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
-                />
+                {passportRequired && (
+                  <PassportUploadSection
+                    passengerCount={recordedGuests}
+                    files={passportFiles}
+                    onChange={setPassportFiles}
+                    showErrors={submitAttempted}
+                    locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
+                  />
+                )}
 
                 {submitAttempted && !isFormValid && (
                   <div className="mt-6 flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 p-4">
