@@ -933,7 +933,7 @@ ${notes.trim() || "-"}
   try {
     const bookingFormData = new FormData();
     bookingFormData.append("subject", `New Luxury Tour Booking - ${displayTourName}`);
-    bookingFormData.append("tourSlug", tourSlug);
+    bookingFormData.append("tourSlug", tourSlug || "");
     bookingFormData.append(
       "html",
       `
