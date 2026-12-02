@@ -287,14 +287,18 @@ function renderSection(
 export async function POST(request: Request) {
   try {
     const contentType = request.headers.get("content-type") || "";
-    if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+    const isJsonRequest = /^application\/json(?:\s*;|$)/i.test(contentType);
+    const isMultipartRequest = /^multipart\/form-data(?:\s*;|$)/i.test(contentType);
+    if (!isJsonRequest && !isMultipartRequest) {
       return Response.json(
         { success: false, error: "Invalid booking request format." },
         { status: 415 },
       );
     }
 
-    const maxBodyBytes = 64 * 1024;
+    // Keep multipart uploads below the serverless request-body limit. Files are
+    // processed in memory only and are never written to disk or object storage.
+    const maxBodyBytes = isMultipartRequest ? 4 * 1024 * 1024 : 64 * 1024;
     const contentLength = Number(request.headers.get("content-length") || 0);
     if (contentLength > maxBodyBytes) {
       return Response.json(
@@ -345,17 +349,42 @@ export async function POST(request: Request) {
       offset += chunk.byteLength;
     }
 
-    let body: unknown;
-    try {
-      body = JSON.parse(new TextDecoder().decode(bytes));
-    } catch {
-      return Response.json(
-        { success: false, error: "Invalid JSON request." },
-        { status: 400 },
-      );
-    }
+    let body: Record<string, unknown>;
+    let passportFiles: File[] = [];
 
-    if (!body || typeof body !== "object" || Array.isArray(body)) {
+    try {
+      if (isMultipartRequest) {
+        const formData = await new Response(bytes.slice().buffer as ArrayBuffer, {
+          headers: { "Content-Type": contentType },
+        }).formData();
+
+        const readText = (key: string) => {
+          const value = formData.get(key);
+          return typeof value === "string" ? value : null;
+        };
+
+        body = {
+          subject: readText("subject"),
+          html: readText("html"),
+          accessToken: readText("accessToken"),
+          tourSlug: readText("tourSlug"),
+          couponCode: readText("couponCode"),
+        };
+
+        passportFiles = formData
+          .getAll("passports")
+          .filter((value): value is File => value instanceof File);
+      } else {
+        const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          return Response.json(
+            { success: false, error: "Invalid booking request." },
+            { status: 400 },
+          );
+        }
+        body = parsed as Record<string, unknown>;
+      }
+    } catch {
       return Response.json(
         { success: false, error: "Invalid booking request." },
         { status: 400 },
@@ -368,7 +397,7 @@ export async function POST(request: Request) {
       accessToken,
       tourSlug,
       couponCode,
-    } = body as Record<string, unknown>;
+    } = body;
 
     const bookingEmailValidationIssues: string[] = [];
 
@@ -467,6 +496,83 @@ export async function POST(request: Request) {
       title,
       fields,
     } = parseBookingHtml(validHtml);
+
+    const isPassengerTourBooking =
+      /^New (?:Tour|Luxury Tour) Booking/i.test(validSubject);
+
+    const passportAttachments: Array<{
+      filename: string;
+      content: Buffer;
+      contentType: string;
+    }> = [];
+
+    if (isPassengerTourBooking) {
+      const passengerCounts = ["Adults", "Children", "Infants"].map((label) => {
+        const rawValue = getField(fields, label);
+        return rawValue ? Number.parseInt(rawValue, 10) : 0;
+      });
+
+      if (passengerCounts.some((count) => !Number.isInteger(count) || count < 0)) {
+        return Response.json(
+          { success: false, error: "Invalid passenger count in booking." },
+          { status: 400 },
+        );
+      }
+
+      const expectedPassengerCount = passengerCounts.reduce((sum, count) => sum + count, 0);
+      if (expectedPassengerCount < 1 || expectedPassengerCount > 30 || passportFiles.length !== expectedPassengerCount) {
+        return Response.json(
+          {
+            success: false,
+            error: "Please upload one passport copy for every passenger before submitting your booking.",
+          },
+          { status: 400 },
+        );
+      }
+
+      const totalPassportBytes = passportFiles.reduce((sum, file) => sum + file.size, 0);
+      if (totalPassportBytes > 3.7 * 1024 * 1024) {
+        return Response.json(
+          { success: false, error: "Passport files are too large. Please upload smaller files and try again." },
+          { status: 413 },
+        );
+      }
+
+      for (let index = 0; index < passportFiles.length; index++) {
+        const file = passportFiles[index];
+        if (file.size <= 0 || file.size > 1.2 * 1024 * 1024) {
+          return Response.json(
+            { success: false, error: "Each passport file must be no larger than 1.2 MB." },
+            { status: 413 },
+          );
+        }
+
+        const content = Buffer.from(await file.arrayBuffer());
+        const isJpeg = content.length >= 3 && content[0] === 0xff && content[1] === 0xd8 && content[2] === 0xff;
+        const isPng = content.length >= 8 && content.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+        const isPdf = content.length >= 5 && content.subarray(0, 5).toString("ascii") === "%PDF-";
+
+        if (!isJpeg && !isPng && !isPdf) {
+          return Response.json(
+            { success: false, error: "Passport files must be valid JPG, PNG or PDF documents." },
+            { status: 400 },
+          );
+        }
+
+        const extension = isJpeg ? "jpg" : isPng ? "png" : "pdf";
+        const contentType = isJpeg ? "image/jpeg" : isPng ? "image/png" : "application/pdf";
+        passportAttachments.push({
+          filename: `passport-passenger-${index + 1}.${extension}`,
+          content,
+          contentType,
+        });
+      }
+    } else if (passportFiles.length > 0) {
+      return Response.json(
+        { success: false, error: "Passport uploads are only accepted with tour bookings." },
+        { status: 400 },
+      );
+    }
 
     const emailForRateLimit = getField(fields, "Email").trim();
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailForRateLimit) &&
@@ -1264,6 +1370,7 @@ export async function POST(request: Request) {
         to: ["viabluetours@gmail.com"],
         subject: validSubject,
         html: emailHtml,
+        ...(passportAttachments.length > 0 ? { attachments: passportAttachments } : {}),
         ...(validCustomerEmail
           ? {
               replyTo: validCustomerEmail,
