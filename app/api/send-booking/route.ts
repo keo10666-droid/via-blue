@@ -514,6 +514,17 @@ export async function POST(request: Request) {
       typeof tourSlug === "string" &&
       passportEligibleSlugs.has(tourSlug);
 
+    const guideLanguageEligibleSlugs = new Set(["cairo-over-day", "luxor-over-day", "aswan-over-day", "alexandria-over-day", "cairo", "luxor", "aswan", "alexandria"]);
+    const guideLanguageEligible = typeof tourSlug === "string" && guideLanguageEligibleSlugs.has(tourSlug);
+    const guideLanguageValue = getField(fields, "Preferred Guide Language");
+    const allowedGuideLanguages = new Set(["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese"]);
+    if (guideLanguageEligible && !allowedGuideLanguages.has(guideLanguageValue)) {
+      return Response.json({ success: false, error: "Please select a valid preferred guide language." }, { status: 400 });
+    }
+    if (!guideLanguageEligible && guideLanguageValue && guideLanguageValue !== "Not requested") {
+      return Response.json({ success: false, error: "Guide language selection is not available for this booking." }, { status: 400 });
+    }
+
     const passportAttachments: Array<{
       filename: string;
       content: Buffer;
@@ -664,6 +675,7 @@ export async function POST(request: Request) {
         "Transfer Type",
         "Museum",
         "Vehicle",
+        "Preferred Guide Language",
       ]
     );
 
