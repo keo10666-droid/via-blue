@@ -8,6 +8,7 @@ import { useParams, notFound } from "next/navigation";
 
 import { tours } from "@/data/tours";
 import BookingSuccessModal from "@/app/components/BookingSuccessModal";
+import PassportUploadSection from "@/app/components/PassportUploadSection";
 import HomeText from "@/app/components/HomeText";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 import { germanTourCopy } from "@/lib/germanTourCopy";
@@ -140,6 +141,8 @@ const FlagIcon = ({
     className="inline-block rounded-sm object-cover"
   />
 );
+
+const guideLanguages = ["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese"];
 
 const EMAIL_REGEX = /^(?!.*\.\.)[a-zA-Z0-9](?:[a-zA-Z0-9.]{4,28}[a-zA-Z0-9])@gmail\.com$/i;
 
@@ -275,6 +278,8 @@ const [selectedMuseum, setSelectedMuseum] =
   useState<"oldMuseum" | "newMuseum">("oldMuseum");
 
   const [notes, setNotes] = useState("");
+  const [passportFiles, setPassportFiles] = useState<Array<File | null>>([]);
+  const [guideLanguage, setGuideLanguage] = useState("");
   const [promoCode, setPromoCode] = useState("");
   const [promoDiscountPercent, setPromoDiscountPercent] = useState<number | null>(null);
   const [promoFixedAmount, setPromoFixedAmount] = useState<number | null>(null);
@@ -309,6 +314,23 @@ const [selectedMuseum, setSelectedMuseum] =
     Number(adults || 0) +
     Number(children || 0) +
     Number(infants || 0);
+
+  const passportRequired = [
+    "cairo-over-day",
+    "luxor-over-day",
+    "aswan-over-day",
+    "alexandria-over-day",
+  ].includes(String(slug));
+
+  useEffect(() => {
+    setPassportFiles((previous) =>
+      Array.from({ length: totalGuests }, (_, index) => previous[index] ?? null)
+    );
+  }, [totalGuests]);
+
+  const isPassportsValid =
+    passportFiles.length === totalGuests &&
+    passportFiles.every((file) => file instanceof File);
 
   const chargeableGuests =
     Number(adults || 0) +
@@ -632,7 +654,8 @@ const selectedCairoVehicleOption =
     isEmailValid &&
     isDateValid &&
     allChildAgesSet &&
-    allInfantAgesSet;
+    allInfantAgesSet &&
+    (!passportRequired || (isPassportsValid && Boolean(guideLanguage)));
 
   const inputClass = (
     invalid: boolean
@@ -664,6 +687,8 @@ const selectedCairoVehicleOption =
 NEW BOOKING REQUEST
 
 Tour: ${isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name}
+
+${passportRequired ? `Preferred Guide Language: ${guideLanguage}\n\n` : ""}
 
 Museum: ${
     (slug === "cairo-over-day" ||
@@ -752,28 +777,31 @@ ${notes.trim() || "-"}
   const { data: { session } } = await supabase.auth.getSession();
 
   try {
-    const response = await fetch(
-      "/api/send-booking",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          subject: `New Tour Booking - ${tour.name}`,
-          tourSlug: slug,
-          couponCode: promoDiscountPercent !== null ? promoCode.trim().toUpperCase() : null,
-          html: `
-            <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;">
-              <h2 style="color: #0f172a;">New Tour Booking Request</h2>
-              <div>${html}</div>
-            </div>
-          `,
-          replyTo: email.trim(),
-          accessToken: session?.access_token || null,
-        }),
-      }
+    const bookingFormData = new FormData();
+    bookingFormData.append("subject", `New Tour Booking - ${tour.name}`);
+    bookingFormData.append("tourSlug", String(slug));
+    if (promoDiscountPercent !== null) {
+      bookingFormData.append("couponCode", promoCode.trim().toUpperCase());
+    }
+    bookingFormData.append(
+      "html",
+      `
+        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;">
+          <h2 style="color: #0f172a;">New Tour Booking Request</h2>
+          <div>${html}</div>
+        </div>
+      `
     );
+    bookingFormData.append("replyTo", email.trim());
+    bookingFormData.append("accessToken", session?.access_token || "");
+    passportFiles.slice(0, totalGuests).forEach((file) => {
+      if (file) bookingFormData.append("passports", file, file.name);
+    });
+
+    const response = await fetch("/api/send-booking", {
+      method: "POST",
+      body: bookingFormData,
+    });
 
     const result = await response.json();
 
@@ -2290,6 +2318,27 @@ ${notes.trim() || "-"}
                 {(promoDiscountPercent !== null || promoFixedAmount !== null) && <><div className="mt-4 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-3"><span className="text-sm font-semibold text-emerald-800">{promoCode} · {promoDiscountPercent !== null ? `${promoDiscountPercent}% off` : `${formatCurrency(Number(promoFixedAmount))} off`}</span><button type="button" onClick={() => { setPromoCode(""); setPromoDiscountPercent(null); setPromoFixedAmount(null); setPromoMessage(""); setPromoMessageType(""); }} className="text-xs font-bold text-emerald-800 underline underline-offset-2"><HomeText en="Remove" de="Entfernen" /></button></div><div className="mt-4 space-y-2 border-t border-dashed border-slate-200 pt-4 text-sm"><div className="flex items-center justify-between text-slate-500"><span><HomeText en="Subtotal" de="Zwischensumme" /></span><span>{formatCurrency(totalPrice)}</span></div><div className="flex items-center justify-between font-semibold text-emerald-700"><span>{promoCode} ({promoDiscountPercent !== null ? `${promoDiscountPercent}%` : `${formatCurrency(Number(promoFixedAmount))}`} <HomeText en="off" de="Rabatt" />)</span><span>−{formatCurrency(promoDiscountAmount)}</span></div></div></>}
               </div>
             </section>
+
+            {passportRequired && (
+              <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                <label htmlFor="preferred-guide-language" className={labelClass}>Preferred Guide Language</label>
+                <select id="preferred-guide-language" value={guideLanguage} onChange={(event) => setGuideLanguage(event.target.value)} className={inputClass(submitAttempted && !guideLanguage)}>
+                  <option value="">Select your preferred guide language</option>
+                  {guideLanguages.map((language) => <option key={language} value={language}>{language}</option>)}
+                </select>
+                {submitAttempted && !guideLanguage && errorText("Please select your preferred guide language.")}
+              </div>
+            )}
+
+            {passportRequired && (
+              <PassportUploadSection
+                passengerCount={totalGuests}
+                files={passportFiles}
+                onChange={setPassportFiles}
+                showErrors={submitAttempted}
+                locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
+              />
+            )}
 
             {/* Additional Information */}
 
