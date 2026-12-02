@@ -224,7 +224,7 @@ export default function PassportUploadSection({
         </div>
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-600">
           <span className="text-[#0b2b5c]">{selectedCount}/{passengerCount}</span>
-          <span>{t.passenger.toLowerCase()}s</span>
+          <span>{locale === "ru" ? "пассажиров" : locale === "fr" ? "voyageurs" : locale === "de" ? "Reisende" : locale === "ro" ? "pasageri" : "passengers"}</span>
         </div>
       </div>
 
@@ -276,6 +276,9 @@ export default function PassportUploadSection({
                     {file ? `${(file.size / 1024).toFixed(0)} KB` : t.accepted}
                   </span>
                 </span>
+                {file && (
+                  <span className="text-[10px] font-bold text-orange-600">{t.replace}</span>
+                )}
               </label>
 
               {file && (
@@ -286,8 +289,6 @@ export default function PassportUploadSection({
                 >
                   <X className="h-3.5 w-3.5" />
                   {locale === "ru" ? "Удалить" : locale === "fr" ? "Supprimer" : locale === "de" ? "Entfernen" : locale === "ro" ? "Elimină" : "Remove"}
-                  <span className="mx-1 text-slate-300">·</span>
-                  {t.replace}
                 </button>
               )}
 
