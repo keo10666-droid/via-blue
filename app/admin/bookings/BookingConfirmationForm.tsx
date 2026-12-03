@@ -35,7 +35,7 @@ export default function BookingConfirmationForm({ booking }: Props) {
   const [paymentArrangement, setPaymentArrangement] = useState<PaymentArrangement | "">("");
   const [amountDue, setAmountDue] = useState(booking.total_price || "");
   const [currency, setCurrency] = useState(
-    fieldValue(booking.fields, "Currency") || "EUR"
+    fieldValue(booking.fields, "Payment Currency", "Currency") || "EUR"
   );
   const [additionalNote, setAdditionalNote] = useState("");
   const [loading, setLoading] = useState(false);
