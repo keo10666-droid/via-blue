@@ -517,7 +517,7 @@ export async function POST(request: Request) {
     const guideLanguageEligibleSlugs = new Set(["cairo-over-day", "luxor-over-day", "aswan-over-day", "alexandria-over-day", "cairo", "luxor", "aswan", "alexandria"]);
     const guideLanguageEligible = typeof tourSlug === "string" && guideLanguageEligibleSlugs.has(tourSlug);
     const guideLanguageValue = getField(fields, "Preferred Guide Language");
-    const allowedGuideLanguages = new Set(["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese"]);
+    const allowedGuideLanguages = new Set(["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese", "Lithuanian"]);
     if (guideLanguageEligible && !allowedGuideLanguages.has(guideLanguageValue)) {
       return Response.json({ success: false, error: "Please select a valid preferred guide language." }, { status: 400 });
     }
