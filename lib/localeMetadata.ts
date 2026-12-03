@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 const BASE_URL = "https://www.viabluetours.com";
-const LOCALES = ["de", "fr", "ro", "ru"] as const;
+const LOCALES = ["de", "fr", "ro", "ru", "it"] as const;
 type Locale = "en" | (typeof LOCALES)[number];
 const SEO_COPY: Record<string, Record<Locale, [string, string]>> = {
   "/": {
@@ -179,6 +179,7 @@ export function getOpenGraphLocale(locale: string): string {
     fr: "fr_FR",
     ro: "ro_RO",
     ru: "ru_RU",
+    it: "it_IT",
   };
   return locales[locale] ?? "en_US";
 }
@@ -195,6 +196,7 @@ export async function getLocalizedAlternates(pathname: string) {
   fr: `${BASE_URL}${localizedPath("fr")}`,
   ro: `${BASE_URL}${localizedPath("ro")}`,
   ru: `${BASE_URL}${localizedPath("ru")}`,
+  it: `${BASE_URL}${localizedPath("it")}`,
   "x-default": `${BASE_URL}${localizedPath("en")}`,
  };
  return { canonical: `${BASE_URL}${canonicalPath}`, languages };
