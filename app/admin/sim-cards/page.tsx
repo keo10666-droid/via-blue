@@ -63,14 +63,14 @@ export default async function AdminSimCardsPage() {
         <div className="relative mx-auto max-w-[1400px]">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-orange-300">Via Blue · Admin</p>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">SIM Card Orders</h1>
-              <p className="mt-3 text-sm text-blue-100">Review SIM orders, network selection, delivery details and customer contact information</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-orange-300">{adminT("Via Blue · Admin")}</p>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">{adminT("SIM Card Orders")}</h1>
+              <p className="mt-3 text-sm text-blue-100">{adminT("Review SIM orders, network selection, delivery details and customer contact information")}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href="/admin" className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold">Dashboard</a>
-              <a href="/admin/bookings" className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold">All bookings</a>
-              <form action={logoutAdmin}><button type="submit" className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold">Log Out</button></form>
+              <a href="/admin" className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold">{adminT("Dashboard")}</a>
+              <a href="/admin/bookings" className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold">{adminT("All bookings")}</a>
+              <form action={logoutAdmin}><button type="submit" className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold">{adminT("Log Out")}</button></form>
             </div>
           </div>
         </div>
@@ -78,17 +78,17 @@ export default async function AdminSimCardsPage() {
 
       <section className="mx-auto max-w-[1400px] px-4 py-8 md:px-8">
         <div className="mb-5 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total SIM orders</p><p className="mt-2 text-3xl font-black text-blue-950">{orders.length}</p></div>
-          <div className="rounded-2xl border border-orange-100 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">New orders</p><p className="mt-2 text-3xl font-black text-orange-500">{orders.filter((order) => order.status === "received").length}</p></div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{adminT("Total SIM orders")}</p><p className="mt-2 text-3xl font-black text-blue-950">{orders.length}</p></div>
+          <div className="rounded-2xl border border-orange-100 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{adminT("New orders")}</p><p className="mt-2 text-3xl font-black text-orange-500">{orders.filter((order) => order.status === "received").length}</p></div>
           <div className="rounded-2xl border border-emerald-100 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{adminT("Confirmed")}</p><p className="mt-2 text-3xl font-black text-emerald-600">{orders.filter((order) => order.status === "confirmed").length}</p></div>
         </div>
 
         {loadError ? (
-          <div className="rounded-2xl border border-red-200 bg-white p-6 text-sm font-semibold text-red-700">Could not load SIM orders. Check the Supabase server configuration and try again.</div>
+          <div className="rounded-2xl border border-red-200 bg-white p-6 text-sm font-semibold text-red-700">{adminT("Could not load SIM orders. Check the Supabase server configuration and try again.")}</div>
         ) : orders.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
-            <h2 className="text-xl font-extrabold text-blue-950">No SIM orders yet</h2>
-            <p className="mt-2 text-sm text-slate-500">New customer orders will appear here automatically</p>
+            <h2 className="text-xl font-extrabold text-blue-950">{adminT("No SIM orders yet")}</h2>
+            <p className="mt-2 text-sm text-slate-500">{adminT("New customer orders will appear here automatically")}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -104,7 +104,7 @@ export default async function AdminSimCardsPage() {
                     <p className="mt-1 text-xs text-slate-400">{new Date(order.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</p>
                   </div>
                   <div className="rounded-xl bg-blue-950 px-5 py-3 text-right text-white">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Order total</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{adminT("Order total")}</p>
                     <p className="mt-1 text-2xl font-black text-orange-300">{order.total_price || "—"}</p>
                   </div>
                 </div>
@@ -118,7 +118,7 @@ export default async function AdminSimCardsPage() {
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
                   <span className="text-xs font-semibold text-slate-500">{order.customer_name || "Guest"}</span>
-                  {order.customer_whatsapp && <a className="text-xs font-bold text-emerald-700 underline" href={"https://wa.me/" + order.customer_whatsapp.replace(/[^0-9]/g, "")}>WhatsApp customer</a>}
+                  {order.customer_whatsapp && <a className="text-xs font-bold text-emerald-700 underline" href={"https://wa.me/" + order.customer_whatsapp.replace(/[^0-9]/g, "")}>{adminT("WhatsApp customer")}</a>}
                   {order.trip_date && <span className="text-xs text-slate-500">Arrival: {order.trip_date}</span>}
                 </div>
               </article>
