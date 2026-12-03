@@ -738,6 +738,12 @@ const italianCopy: Record<string, string> = {
   "Enjoy a freshly prepared private lunch served onboard your boat. Choose between a seafood or BBQ-style meal prepared especially for your group, accompanied by drinks throughout the day.": "Gusta a bordo un pranzo privato appena preparato. Scegli tra un menu di pesce o barbecue, preparato appositamente per il tuo gruppo e accompagnato da bevande durante la giornata.",
   "Spend time relaxing on board, enjoying free swimming or trying your hand at fishing. With the entire boat reserved for your group, you can control the pace of your day and enjoy complete privacy at sea.": "Rilassati a bordo, fai una nuotata o prova a pescare. Con l'intera barca riservata al tuo gruppo, potrai gestire i ritmi della giornata e goderti la massima privacy in mare.",
   "After approximately eight hours at sea, return to Hurghada Marina. Your private vehicle will then take you comfortably back to your hotel.": "Dopo circa otto ore in mare, rientra alla Marina di Hurghada. Il tuo veicolo privato ti accompagnerà comodamente in hotel.",
+  "Keep booking to unlock future gifts": "Continua a prenotare per sbloccare i prossimi premi",
+  "Your completed adventures with us": "Le tue avventure completate con noi",
+  "Save photos from your favorite trips": "Salva le foto delle tue escursioni preferite",
+  "Your confirmed and upcoming trips will appear here": "Qui appariranno le tue prenotazioni confermate e le prossime escursioni",
+  "Add up to 25 photos from your trips. Only you can see them": "Aggiungi fino a 25 foto dei tuoi viaggi. Solo tu puoi vederle",
+  "Upload your first Hurghada memory above": "Carica qui sopra il tuo primo ricordo di Hurghada",
 };
 
 export function italianHomeText(value: string): string {
