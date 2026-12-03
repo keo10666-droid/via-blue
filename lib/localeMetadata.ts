@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 const BASE_URL = "https://www.viabluetours.com";
 const LOCALES = ["de", "fr", "ro", "ru", "it"] as const;
 type Locale = "en" | (typeof LOCALES)[number];
-const SEO_COPY: Record<string, Record<Locale, [string, string]>> = {
+const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
   "/": {
     "en": [
       "Hurghada Tours & Private Transfers",
