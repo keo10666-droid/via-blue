@@ -387,7 +387,7 @@ const selectedCairoVehicleOption =
   const hotelAreaSurcharge =
     (Number(adults || 0) + Number(children || 0)) * hotelAreaSurchargePerPerson;
 
-  const hasLionPhotoOption = ["desert-safari", "quad-bike", "super-safari"].includes(String(slug)) || /safari/i.test(String(tour.type || tour.name || ""));
+  const hasLionPhotoOption = tour.category === "desert-adventures" && /safari/i.test(`${String(tour.name || "")} ${String(tour.type || "")}`);
   const effectiveLionPhotoCount = hasLionPhotoOption && lionPhotoSelected ? Math.min(lionPhotoCount, totalGuests) : 0;
   const lionPhotoTotal = effectiveLionPhotoCount * 10;
   const totalPrice = baseTotalPrice + hotelAreaSurcharge + lionPhotoTotal;
