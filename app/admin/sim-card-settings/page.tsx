@@ -48,7 +48,7 @@ export default async function SimCardSettingsPage() {
           <div className="flex gap-2">
             <a href="/admin" className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">{''}{adminT("Dashboard")}{''}</a>
             <a href="/admin/sim-cards" className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">SIM orders</a>
-            <form action={logoutAdmin}><button className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold">{''}{adminT("Log out")}{''}</button></form>
+            <form action={logoutAdmin}><button className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold">{adminT("Log out")}</button></form>
           </div>
         </div>
       </header>
