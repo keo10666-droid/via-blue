@@ -19,6 +19,7 @@ import {
 
 import BookingSuccessModal from "@/app/components/BookingSuccessModal";
 import PassportUploadSection from "@/app/components/PassportUploadSection";
+import GuideLanguageSelect from "@/app/components/GuideLanguageSelect";
 import HomeText from "@/app/components/HomeText";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 import type { LuxuryPricing } from "@/lib/luxuryPricing";
@@ -32,7 +33,6 @@ type LuxuryBookingFormProps = {
   pricing: LuxuryPricing;
 };
 
-const guideLanguages = ["English", "German", "Russian", "French", "Italian", "Spanish", "Polish", "Romanian", "Dutch", "Czech", "Turkish", "Portuguese"];
 
 const privatePrices: Record<number, number> = {
   2: 150,
@@ -2076,12 +2076,14 @@ ${notes.trim() || "-"}
 
                 {passportRequired && (
                   <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-                    <label htmlFor="luxury-preferred-guide-language" className={labelClass}>Preferred Guide Language</label>
-                    <select id="luxury-preferred-guide-language" value={guideLanguage} onChange={(event) => setGuideLanguage(event.target.value)} className={inputClass(submitAttempted && !guideLanguage)}>
-                      <option value="">Select your preferred guide language</option>
-                      {guideLanguages.map((language) => <option key={language} value={language}>{language}</option>)}
-                    </select>
-                    {submitAttempted && !guideLanguage && errorText("Please select your preferred guide language.")}
+                    <label htmlFor="luxury-preferred-guide-language" className={labelClass}>Guide Language</label>
+                    <GuideLanguageSelect
+                      id="luxury-preferred-guide-language"
+                      value={guideLanguage}
+                      onChange={setGuideLanguage}
+                      invalid={submitAttempted && !guideLanguage}
+                    />
+                    {submitAttempted && !guideLanguage && errorText("Please choose a guide language.")}
                   </div>
                 )}
 
