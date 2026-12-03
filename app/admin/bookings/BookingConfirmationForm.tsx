@@ -35,12 +35,18 @@ export default function BookingConfirmationForm({ booking }: Props) {
   const [paymentArrangement, setPaymentArrangement] = useState<PaymentArrangement | "">("");
   const [amountDue, setAmountDue] = useState(booking.total_price || "");
   const [currency, setCurrency] = useState(
-    fieldValue(booking.fields, "Currency") || "EUR"
+    fieldValue(booking.fields, "Payment Currency", "Currency") || "EUR"
   );
   const [additionalNote, setAdditionalNote] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [cashOpen, setCashOpen] = useState(false);
+  const [cashAmount, setCashAmount] = useState(booking.total_price || "");
+  const [cashCurrency, setCashCurrency] = useState(fieldValue(booking.fields, "Currency") || "EUR");
+  const [cashLoading, setCashLoading] = useState(false);
+  const [cashError, setCashError] = useState("");
+  const [cashSent, setCashSent] = useState(fieldValue(booking.fields, "Payment Status") === "FULLY PAID");
 
   const needsCollection = paymentArrangement === "collect_at_hotel";
   const canSubmit = useMemo(
@@ -115,17 +121,57 @@ export default function BookingConfirmationForm({ booking }: Props) {
             Send the final trip details to {booking.customer_email}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setOpen((value) => !value);
-            setError("");
-          }}
-          className="rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-900"
-        >
-          {sent || booking.status === "confirmed" ? "Send Confirmation Again" : "Send Confirmation"}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => { setOpen((value) => !value); setError(""); setCashOpen(false); }} className="rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-900">
+            {sent || booking.status === "confirmed" ? "Send Confirmation Again" : "Send Confirmation"}
+          </button>
+          <button type="button" disabled={cashSent} onClick={() => { setCashOpen((value) => !value); setCashError(""); setOpen(false); }} className="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-default disabled:bg-emerald-100 disabled:text-emerald-800">
+            {cashSent ? "✓ Payment Fully Paid" : "Confirm Cash Payment"}
+          </button>
+        </div>
       </div>
+
+      {cashOpen && (
+        <form onSubmit={async (event) => {
+          event.preventDefault();
+          if (cashLoading || !cashAmount.trim() || !Number.isFinite(Number(cashAmount)) || Number(cashAmount) <= 0) return;
+          setCashLoading(true); setCashError("");
+          try {
+            const response = await fetch(`/api/admin/bookings/${encodeURIComponent(booking.id)}/cash-payment`, {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ amountReceived: cashAmount.trim(), currency: cashCurrency.trim().toUpperCase() }),
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.error || "The payment receipt could not be sent.");
+            setCashSent(true); setCashOpen(false); router.refresh();
+          } catch (caught) {
+            setCashError(caught instanceof Error ? caught.message : "The payment receipt could not be sent. Please try again.");
+          } finally { setCashLoading(false); }
+        }} className="mt-4 grid gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-emerald-800">Cash payment receipt</p>
+            <p className="mt-1 text-xs leading-5 text-emerald-700">Use this only after you have physically received the full payment from the guest.</p>
+          </div>
+          <label className="block">
+            <span className="text-xs font-bold text-slate-700">Amount received *</span>
+            <input type="number" min="0.01" step="0.01" required value={cashAmount} onChange={(event) => setCashAmount(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-500" />
+          </label>
+          <label className="block">
+            <span className="text-xs font-bold text-slate-700">Currency *</span>
+            <input type="text" required maxLength={8} value={cashCurrency} onChange={(event) => setCashCurrency(event.target.value)} placeholder="EUR" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-500" />
+          </label>
+          <div className="sm:col-span-2 rounded-xl border border-emerald-200 bg-white px-3 py-3 text-xs leading-5 text-emerald-900">
+            The guest will receive a branded Via Blue email confirming <strong>FULLY PAID</strong>, cash received, and an outstanding balance of <strong>0.00</strong>.
+          </div>
+          {cashError && <p role="alert" className="sm:col-span-2 rounded-xl bg-red-50 px-3 py-2.5 text-xs font-semibold text-red-700">{cashError}</p>}
+          <div className="flex flex-wrap justify-end gap-2 sm:col-span-2">
+            <button type="button" onClick={() => setCashOpen(false)} disabled={cashLoading} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600">Cancel</button>
+            <button type="submit" disabled={cashLoading || !cashAmount.trim() || !Number.isFinite(Number(cashAmount)) || Number(cashAmount) <= 0} className="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+              {cashLoading ? "Sending..." : "Send Payment Receipt"}
+            </button>
+          </div>
+        </form>
+      )}
 
       {open && (
         <form
@@ -234,6 +280,8 @@ export default function BookingConfirmationForm({ booking }: Props) {
           </div>
         </form>
       )}
+
+      {cashSent && !cashOpen && <p className="mt-3 text-xs font-semibold text-emerald-700">Cash payment receipt sent — booking marked fully paid.</p>}
 
       {sent && !open && (
         <p className="mt-3 text-xs font-semibold text-emerald-700">
