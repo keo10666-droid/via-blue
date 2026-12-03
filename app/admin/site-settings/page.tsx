@@ -27,7 +27,7 @@ export default async function AdminSiteSettingsPage({ searchParams }: { searchPa
   const supabase = createSupabaseAdminClient();
 
   if (!supabase) {
-    return <main className="min-h-screen bg-slate-50 p-6 text-slate-900"><div className="mx-auto max-w-3xl rounded-2xl bg-white p-8"><h1 className="text-2xl font-bold">Site Settings</h1><p className="mt-3 text-red-600">Supabase admin connection is not configured. Check the server-side Supabase admin key in Vercel.</p><Link className="mt-5 inline-block text-blue-700 underline" href="/admin">{''}{adminT("Back to dashboard")}{''}</Link></div></main>;
+    return <main className="min-h-screen bg-slate-50 p-6 text-slate-900"><div className="mx-auto max-w-3xl rounded-2xl bg-white p-8"><h1 className="text-2xl font-bold">Site Settings</h1><p className="mt-3 text-red-600">Supabase admin connection is not configured. Check the server-side Supabase admin key in Vercel.</p><Link className="mt-5 inline-block text-blue-700 underline" href="/admin">{adminT("Back to dashboard")}</Link></div></main>;
   }
 
   const { data, error } = await supabase.from("website_content_overrides").select("content").eq("section", "site-settings").maybeSingle();
