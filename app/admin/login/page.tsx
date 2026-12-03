@@ -1,4 +1,6 @@
 import { loginAdmin } from "./actions";
+import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 
 type AdminLoginPageProps = {
   searchParams: Promise<{
@@ -10,6 +12,8 @@ export default async function AdminLoginPage({
   searchParams,
 }: AdminLoginPageProps) {
   const params = await searchParams;
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
 
   const configured =
     Boolean(
@@ -31,27 +35,19 @@ export default async function AdminLoginPage({
                 Via Blue
               </p>
 
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight">
-                Admin Dashboard
-              </h1>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{adminT("Admin Dashboard")}</h1>
 
-              <p className="mt-3 text-sm leading-6 text-blue-100">
-                Secure access to your Via Blue management workspace
-              </p>
+              <p className="mt-3 text-sm leading-6 text-blue-100">{adminT("Secure access to your Via Blue management workspace")}</p>
             </div>
           </div>
 
           <div className="p-6 sm:p-8">
             {params.error ? (
-              <div className="mb-5 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-                Incorrect admin password
-              </div>
+              <div className="mb-5 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{adminT("Incorrect admin password")}</div>
             ) : null}
 
             {!configured ? (
-              <div className="mb-5 rounded-2xl border border-orange-100 bg-orange-50 px-4 py-4 text-sm leading-6 text-orange-800">
-                Admin dashboard password is not configured yet
-              </div>
+              <div className="mb-5 rounded-2xl border border-orange-100 bg-orange-50 px-4 py-4 text-sm leading-6 text-orange-800">{adminT("Admin dashboard password is not configured yet")}</div>
             ) : null}
 
             <form
@@ -62,9 +58,7 @@ export default async function AdminLoginPage({
                 <label
                   htmlFor="password"
                   className="text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500"
-                >
-                  Admin Password
-                </label>
+                >{adminT("Admin Password")}</label>
 
                 <input
                   id="password"
@@ -73,7 +67,7 @@ export default async function AdminLoginPage({
                   autoComplete="current-password"
                   required
                   className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-semibold text-blue-950 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                  placeholder="Enter your admin password"
+                  placeholder={adminT("Enter your admin password")}
                 />
               </div>
 
@@ -81,14 +75,10 @@ export default async function AdminLoginPage({
                 type="submit"
                 disabled={!configured}
                 className="w-full rounded-2xl bg-orange-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Open Dashboard
-              </button>
+              >{adminT("Open Dashboard")}</button>
             </form>
 
-            <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-              Via Blue · Tours & Transfers in Egypt
-            </p>
+            <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">{adminT("Via Blue · Tours & Transfers in Egypt")}</p>
           </div>
         </div>
       </div>
