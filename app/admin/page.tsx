@@ -203,22 +203,20 @@ export default async function AdminDashboardPage() {
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-950 text-sm font-black tracking-wide text-white">VB</span>
             <span>
               <span className="block text-base font-extrabold tracking-tight text-blue-950">Via Blue</span>
-              <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">{''}{adminT("Management dashboard")}{''}</span>
+              <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">{adminT("Management dashboard")}</span>
             </span>
           </a>
 
           <div className="mt-9">
-            <p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">{''}{adminT("Workspace")}{''}</p>
+            <p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">{adminT("Workspace")}</p>
             <a href="/admin" className="mt-3 flex items-center gap-3 rounded-2xl bg-blue-50 px-3 py-3 text-sm font-bold text-blue-950">
-              <Activity size={18} />{' '}{adminT("Overview")}{'
-            '}</a>
+              <Activity size={18} />{adminT("Overview")}</a>
             <a href="/admin/bookings" className="mt-1 flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-blue-950">
-              <CalendarCheck size={18} />{' '}{adminT("Booking requests")}{'
-            '}</a>
+              <CalendarCheck size={18} />{adminT("Booking requests")}</a>
           </div>
 
           <div className="mt-8">
-            <p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">{''}{adminT("Manage website")}{''}</p>
+            <p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">{adminT("Manage website")}</p>
             <div className="mt-3 space-y-1">
               {modules.slice(1).map((module) => module.available ? (
                 <a key={adminT(module.title)} href={module.href} className="mt-1 flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-blue-950">
@@ -235,9 +233,8 @@ export default async function AdminDashboardPage() {
 
           <div className="mt-auto rounded-2xl bg-slate-50 p-4">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-              <ShieldCheck size={16} className="text-emerald-600" />{' '}{adminT("Private admin area")}{'
-            '}</div>
-            <p className="mt-2 text-xs leading-5 text-slate-500">{''}{adminT("Only signed-in administrators can access this workspace.")}{''}</p>
+              <ShieldCheck size={16} className="text-emerald-600" />{adminT("Private admin area")}</div>
+            <p className="mt-2 text-xs leading-5 text-slate-500">{adminT("Only signed-in administrators can access this workspace.")}</p>
           </div>
         </aside>
 
@@ -248,15 +245,15 @@ export default async function AdminDashboardPage() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950 text-xs font-black text-white lg:hidden">VB</span>
                 <div>
                   <p className="text-xs font-semibold text-slate-400">Via Blue / Admin</p>
-                  <h1 className="mt-0.5 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">{''}{adminT("Overview")}{''}</h1>
+                  <h1 className="mt-0.5 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">{adminT("Overview")}</h1>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <a href="https://viabluetours.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 sm:px-4 sm:text-sm">
-                  <ExternalLink size={15} /> <span className="hidden sm:inline">{''}{adminT("View website")}{''}</span>
+                  <ExternalLink size={15} /> <span className="hidden sm:inline">{adminT("View website")}</span>
                 </a>
                 <form action={logoutAdmin}>
-                  <button type="submit" className="rounded-xl bg-blue-950 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-blue-900 sm:px-4 sm:text-sm">{''}{adminT("Log out")}{''}</button>
+                  <button type="submit" className="rounded-xl bg-blue-950 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-blue-900 sm:px-4 sm:text-sm">{adminT("Log out")}</button>
                 </form>
               </div>
             </div>
