@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
   const [isItalian, setIsItalian] = useState(false);
 
   useEffect(() => {
-    try { const language = window.localStorage.getItem("via-blue-language");
+    try { const language = window.localStorage.getItem("via-blue-language") || document.cookie.split("; ").find((item) => item.startsWith("via-blue-language="))?.split("=")[1] || "en";
       setIsGerman(language === "de");
       setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it"); } catch { /* English fallback */ }
     const handleLanguageChange = (event: Event) => {
