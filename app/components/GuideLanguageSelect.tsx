@@ -14,7 +14,8 @@ type GuideLanguage =
   | "Dutch"
   | "Czech"
   | "Turkish"
-  | "Portuguese";
+  | "Portuguese"
+  | "Lithuanian";
 
 type Props = {
   id: string;
@@ -36,6 +37,7 @@ const languages: Array<{ name: GuideLanguage; country: string }> = [
   { name: "Czech", country: "cz" },
   { name: "Turkish", country: "tr" },
   { name: "Portuguese", country: "pt" },
+  { name: "Lithuanian", country: "lt" },
 ];
 
 function CountryFlag({ country, name }: { country: string; name: string }) {
