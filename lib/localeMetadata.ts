@@ -177,6 +177,10 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "SIM-карта и мобильный интернет в Египте",
       "Оставайтесь на связи в Египте с местной SIM-картой, 25 ГБ интернета и звонками, с получением в аэропорту или доставкой в отель."
+    ],
+    "it": [
+      "SIM egiziana e internet mobile",
+      "Resta connesso in Egitto con una SIM locale, 25 GB di dati e chiamate, con ritiro in aeroporto o consegna in hotel."
     ]
   }
 };
