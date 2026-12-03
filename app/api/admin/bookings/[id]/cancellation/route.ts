@@ -64,7 +64,7 @@ export async function POST(
   }
 
   const customerEmail = typeof booking.customer_email === "string" ? booking.customer_email.trim() : "";
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail) || customerEmail.length > 254) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) || customerEmail.length > 254) {
     return Response.json({ success: false, error: "This booking does not have a valid customer email." }, { status: 400 });
   }
 
