@@ -171,6 +171,7 @@ const italianCopy: Record<string, string> = {
   "person": "persona",
   "Secure your place and enjoy a professionally organized experience in Hurghada": "Assicurati il tuo posto e goditi un'esperienza organizzata professionalmente a Hurghada",
   "Type": "Tipo",
+  "Destination": "Destinazione",
   "Ready To Explore?": "Pronto a esplorare?",
   "Ready to Book Your": "Pronto a prenotare la tua",
   "Adventure?": "avventura?",
