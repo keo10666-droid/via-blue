@@ -260,9 +260,7 @@ export default async function AdminBookingsPage() {
           </div>
 
           <div className="rounded-[24px] border border-orange-100 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{'
-              '}{adminT("Received")}{'
-            '}</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{adminT("Received")}</p>
 
             <p className="mt-2 text-3xl font-extrabold text-orange-500">
               {receivedCount}
@@ -280,9 +278,7 @@ export default async function AdminBookingsPage() {
           </div>
 
           <div className="rounded-[24px] border border-green-100 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{'
-              '}{adminT("Confirmed")}{'
-            '}</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{adminT("Confirmed")}</p>
 
             <p className="mt-2 text-3xl font-extrabold text-green-600">
               {confirmedCount}
@@ -298,9 +294,7 @@ export default async function AdminBookingsPage() {
                   Latest Requests
                 </p>
 
-                <h2 className="mt-1 text-2xl font-extrabold text-blue-950">{'
-                  '}{adminT("Bookings")}{'
-                '}</h2>
+                <h2 className="mt-1 text-2xl font-extrabold text-blue-950">{adminT("Bookings")}</h2>
               </div>
 
               <p className="text-xs font-semibold text-slate-400">
@@ -311,9 +305,7 @@ export default async function AdminBookingsPage() {
 
           {bookings.length === 0 ? (
             <div className="px-6 py-16 text-center">
-              <p className="text-lg font-extrabold text-blue-950">{'
-                '}{adminT("No bookings yet")}{'
-              '}</p>
+              <p className="text-lg font-extrabold text-blue-950">{adminT("No bookings yet")}</p>
 
               <p className="mt-2 text-sm text-slate-500">
                 New booking requests will appear here automatically
@@ -441,9 +433,7 @@ export default async function AdminBookingsPage() {
 
                           {booking.notes ? (
                             <div className="mt-4 rounded-xl border border-orange-100 bg-orange-50 p-3">
-                              <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-orange-600">{'
-                                '}{adminT("Notes")}{'
-                              '}</p>
+                              <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-orange-600">{adminT("Notes")}</p>
 
                               <p className="mt-1 text-xs leading-5 text-orange-900">
                                 {booking.notes}
