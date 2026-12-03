@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import BookingConfirmationForm from "./BookingConfirmationForm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -448,6 +449,14 @@ export default async function AdminBookingsPage() {
                       </details>
                     </div>
                   </div>
+                  <BookingConfirmationForm booking={{
+                    id: booking.id,
+                    status: booking.status,
+                    customer_email: booking.customer_email,
+                    total_price: booking.total_price,
+                    pickup_time: booking.pickup_time,
+                    fields: booking.fields,
+                  }} />
                 </article>
               ))}
             </div>
