@@ -188,7 +188,7 @@ export default async function ThingsToDoInHurghadaPage() {
         </div>
       </section>
 
-      <nav aria-label="Guide sections" className="border-b border-slate-100 bg-slate-50 px-5 py-4">
+      <nav aria-label={seo.locale === "it" ? "Sezioni della guida" : "Guide sections"} className="border-b border-slate-100 bg-slate-50 px-5 py-4">
         <div className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-blue-900">
           {sections.map((section, index) => <a key={section.key} href={`#${section.key}`} className="hover:text-orange-600">{sectionCopy[index].title}</a>)}
           <a href="#choose" className="hover:text-orange-600">{t.chooseTitle}</a>
