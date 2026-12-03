@@ -317,11 +317,11 @@ export default async function AdminBookingsPage() {
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="grid gap-4 bg-[#f4f7fb] p-4 md:gap-5 md:p-6">
               {bookings.map((booking) => (
                 <article
                   key={booking.id}
-                  className="p-5 transition hover:bg-slate-50/70 md:p-7"
+                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md md:p-7"
                 >
                   <div className="grid gap-6 xl:grid-cols-[1.2fr_1.1fr_1fr_auto] xl:items-start">
                     <div className="min-w-0">
