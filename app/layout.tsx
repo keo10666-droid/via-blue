@@ -38,7 +38,9 @@ export async function generateMetadata(): Promise<Metadata> {
         ? ["excursii Hurghada", "plimbări cu barca Marea Roșie", "snorkeling Hurghada", "safari în deșert Egipt", "transferuri private Hurghada"]
         : seoLocale === "ru"
           ? ["экскурсии Хургада", "морские прогулки Красное море", "снорклинг Хургада", "сафари Египет", "частные трансферы Хургада"]
-          : settings.seo_keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean);
+          : seoLocale === "it"
+            ? ["escursioni Hurghada", "gite in barca Mar Rosso", "snorkeling Hurghada", "safari nel deserto Egitto", "trasferimenti privati Hurghada"]
+            : settings.seo_keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean);
 
   return {
     metadataBase: new URL("https://www.viabluetours.com"),
