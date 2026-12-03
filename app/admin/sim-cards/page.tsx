@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 import { redirect } from "next/navigation";
 import { logoutAdmin } from "@/app/admin/login/actions";
 import { createSupabaseAdminClient } from "@/lib/supabaseAdmin";
@@ -36,6 +37,8 @@ function statusStyle(status: string) {
 
 export default async function AdminSimCardsPage() {
   await requireAdmin();
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
   const supabase = createSupabaseAdminClient();
   let orders: OrderRow[] = [];
   let loadError = false;
@@ -77,7 +80,7 @@ export default async function AdminSimCardsPage() {
         <div className="mb-5 grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total SIM orders</p><p className="mt-2 text-3xl font-black text-blue-950">{orders.length}</p></div>
           <div className="rounded-2xl border border-orange-100 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">New orders</p><p className="mt-2 text-3xl font-black text-orange-500">{orders.filter((order) => order.status === "received").length}</p></div>
-          <div className="rounded-2xl border border-emerald-100 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">Confirmed</p><p className="mt-2 text-3xl font-black text-emerald-600">{orders.filter((order) => order.status === "confirmed").length}</p></div>
+          <div className="rounded-2xl border border-emerald-100 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{''}{adminT("Confirmed")}{''}</p><p className="mt-2 text-3xl font-black text-emerald-600">{orders.filter((order) => order.status === "confirmed").length}</p></div>
         </div>
 
         {loadError ? (
