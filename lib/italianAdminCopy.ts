@@ -1,4 +1,12 @@
 const copy: Record<string, string> = {
+  "Admin Dashboard": "Dashboard amministrativo",
+  "Secure access to your Via Blue management workspace": "Accesso sicuro all'area di gestione Via Blue",
+  "Incorrect admin password": "Password amministratore non corretta",
+  "Admin dashboard password is not configured yet": "La password della dashboard amministrativa non è ancora configurata",
+  "Admin Password": "Password amministratore",
+  "Enter your admin password": "Inserisci la password amministratore",
+  "Open Dashboard": "Apri la dashboard",
+  "Via Blue · Tours & Transfers in Egypt": "Via Blue · Escursioni e trasferimenti in Egitto",
   "Management dashboard": "Dashboard di gestione",
   "Booking requests": "Richieste di prenotazione",
   "Review customer requests, contact details and trip information.": "Esamina le richieste dei clienti, i contatti e i dettagli delle escursioni.",
