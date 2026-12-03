@@ -244,7 +244,7 @@ export default async function AdminDashboardPage() {
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950 text-xs font-black text-white lg:hidden">VB</span>
                 <div>
-                  <p className="text-xs font-semibold text-slate-400">Via Blue / Admin</p>
+                  <p className="text-xs font-semibold text-slate-400">{adminT("Via Blue / Admin")}</p>
                   <h1 className="mt-0.5 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">{adminT("Overview")}</h1>
                 </div>
               </div>
@@ -267,13 +267,13 @@ export default async function AdminDashboardPage() {
               <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div className="max-w-2xl">
                   <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-blue-100">
-                    <Sparkles size={14} className="text-orange-300" /> Your business at a glance
+                    <Sparkles size={14} className="text-orange-300" /> {adminT("Your business at a glance")}
                   </div>
-                  <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome to your workspace</h2>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100 sm:text-base">A simple place to monitor requests and, step by step, manage your Via Blue website without editing code.</p>
+                  <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">{adminT("Welcome to your workspace")}</h2>
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100 sm:text-base">{adminT("A simple place to monitor requests and, step by step, manage your Via Blue website without editing code.")}</p>
                 </div>
                 <a href="/admin/bookings" className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-950/20 transition hover:bg-orange-400 md:self-auto">
-                  Open bookings <ArrowRight size={17} />
+                  {adminT("Open bookings")} <ArrowRight size={17} />
                 </a>
               </div>
             </section>
@@ -281,10 +281,10 @@ export default async function AdminDashboardPage() {
             <section>
               <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h2 className="text-lg font-extrabold text-slate-950">Business overview</h2>
-                  <p className="mt-1 text-sm text-slate-500">Live counts from your current catalog and booking database.</p>
+                  <h2 className="text-lg font-extrabold text-slate-950">{adminT("Business overview")}</h2>
+                  <p className="mt-1 text-sm text-slate-500">{adminT("Live counts from your current catalog and booking database.")}</p>
                 </div>
-                {!supabase && <p className="text-xs font-semibold text-orange-600">Database admin connection is not configured.</p>}
+                {!supabase && <p className="text-xs font-semibold text-orange-600">{adminT("Database admin connection is not configured.")}</p>}
               </div>
               <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
                 <MetricCard label="Booking requests" value={totalBookings ?? "—"} note="All requests received through the website" icon={CalendarCheck} tone="orange" />
@@ -296,8 +296,8 @@ export default async function AdminDashboardPage() {
 
             <section>
               <div className="mb-4">
-                <h2 className="text-lg font-extrabold text-slate-950">Management tools</h2>
-                <p className="mt-1 text-sm text-slate-500">Your main controls, grouped by task.</p>
+                <h2 className="text-lg font-extrabold text-slate-950">{adminT("Management tools")}</h2>
+                <p className="mt-1 text-sm text-slate-500">{adminT("Your main controls, grouped by task.")}</p>
               </div>
               <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
                 {modules.map((module) => (
@@ -309,9 +309,9 @@ export default async function AdminDashboardPage() {
                     <h3 className="mt-5 text-base font-extrabold text-slate-950">{module.title}</h3>
                     <p className="mt-2 min-h-10 text-sm leading-6 text-slate-500">{adminT(module.description)}</p>
                     {module.available ? (
-                      <a href={module.href} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-800 hover:text-orange-600">Open section <ArrowRight size={16} /></a>
+                      <a href={module.href} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-800 hover:text-orange-600">{adminT("Open section")} <ArrowRight size={16} /></a>
                     ) : (
-                      <p className="mt-5 text-xs font-semibold text-slate-400">Being prepared for the next build phase</p>
+                      <p className="mt-5 text-xs font-semibold text-slate-400">{adminT("Being prepared for the next build phase")}</p>
                     )}
                   </article>
                 ))}
@@ -322,11 +322,11 @@ export default async function AdminDashboardPage() {
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><BookOpen size={19} /></span>
                 <div>
-                  <h3 className="text-sm font-extrabold text-slate-900">Built to be easy to use</h3>
-                  <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">The booking inbox is already connected. The next step is moving tour prices and website content into editable, secure settings so changes here appear on the public site.</p>
+                  <h3 className="text-sm font-extrabold text-slate-900">{adminT("Built to be easy to use")}</h3>
+                  <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">{adminT("The booking inbox is already connected. The next step is moving tour prices and website content into editable, secure settings so changes here appear on the public site.")}</p>
                 </div>
               </div>
-              <a href="/admin/bookings" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600">Manage requests <ArrowDownRight size={16} /></a>
+              <a href="/admin/bookings" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600">{adminT("Manage requests")} <ArrowDownRight size={16} /></a>
             </section>
           </div>
         </div>
