@@ -31,6 +31,7 @@ export default function LoginPage() {
       const language = window.localStorage.getItem("via-blue-language");
       setIsGerman(language === "de");
       setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it");
+      if (language === "it") document.documentElement.lang = "it";
     } catch {
       // Keep English as the safe fallback.
     }
@@ -51,7 +52,7 @@ export default function LoginPage() {
       "Please enter your email address first.": "Bitte gib zuerst deine E-Mail-Adresse ein.",
       "A new confirmation email has been sent.": "Eine neue Bestätigungs-E-Mail wurde gesendet."
     };
-    return isGerman ? (messages[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : value;
+    return isGerman ? (messages[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
   };
 
   useEffect(() => {
