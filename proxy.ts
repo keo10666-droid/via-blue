@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const locales = ["de", "fr", "ro", "ru"] as const;
+const locales = ["de", "fr", "ro", "ru", "it"] as const;
 const excluded = ["/api", "/admin", "/_next", "/account", "/login", "/forgot-password"];
 
 export function proxy(request: NextRequest) {
