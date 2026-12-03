@@ -165,7 +165,6 @@ export async function POST(
 
   const tourName = booking.booking_name || "Your selected tour";
   const guestName = booking.customer_name || "Guest";
-  const currencyFromBooking = getField(fields, "Currency") || currency;
   const payment = paymentCopy(arrangement, amountDue, currency);
   const hotel = getField(fields, "Hotel", "Hotel Name", "Accommodation");
   const guests = [
