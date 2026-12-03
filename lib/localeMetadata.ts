@@ -146,7 +146,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "de": ["KI-Reiseplaner für Hurghada", "Erstellen Sie einen individuellen Urlaubsplan für Hurghada mit Bootstouren, Inseln, Schnorcheln, Wüstensafaris und Ägypten-Ausflügen passend zu Ihrem Budget."],
     "fr": ["Planificateur de voyage IA à Hurghada", "Créez un programme personnalisé à Hurghada avec sorties en bateau, îles, snorkeling, safaris dans le désert et excursions en Égypte selon votre budget."],
     "ro": ["Planificator AI de călătorie în Hurghada", "Creați un itinerar personalizat în Hurghada cu excursii cu barca, insule, snorkeling, safari în deșert și tururi în Egipt, în funcție de buget."],
-    "ru": ["AI-планировщик путешествия по Хургаде", "Составьте индивидуальный план отдыха в Хургаде: морские прогулки, острова, снорклинг, сафари по пустыне и экскурсии по Египту с учётом бюджета."]
+    "ru": ["AI-планировщик путешествия по Хургаде", "Составьте индивидуальный план отдыха в Хургаде: морские прогулки, острова, снорклинг, сафари по пустыне и экскурсии по Египту с учётом бюджета."],
     "it": ["Pianificatore di viaggio AI per Hurghada", "Crea un itinerario personalizzato a Hurghada con gite in barca, isole, snorkeling, safari nel deserto ed escursioni in Egitto in base al tuo budget."]
   },
   "/things-to-do-in-hurghada": {
@@ -154,7 +154,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "de": ["Aktivitäten in Hurghada | Reiseführer", "Entdecken Sie Aktivitäten in Hurghada: Insel- und Bootsausflüge, Schnorcheln, Wüstensafaris, Reiten und Tagesausflüge in Ägypten mit Via Blue."],
     "fr": ["Que faire à Hurghada | Guide local", "Découvrez les activités à Hurghada : îles et sorties en bateau, snorkeling, safaris dans le désert, équitation et excursions en Égypte avec Via Blue."],
     "ro": ["Ce poți face în Hurghada | Ghid de activități", "Descoperă activități în Hurghada: excursii cu barca și pe insule, snorkeling, safari în deșert, călărie și excursii în Egipt cu Via Blue."],
-    "ru": ["Чем заняться в Хургаде | Путеводитель", "Откройте развлечения Хургады: морские прогулки и острова, снорклинг, сафари по пустыне, верховая езда и поездки по Египту с Via Blue."]
+    "ru": ["Чем заняться в Хургаде | Путеводитель", "Откройте развлечения Хургады: морские прогулки и острова, снорклинг, сафари по пустыне, верховая езда и поездки по Египту с Via Blue."],
     "it": ["Cosa fare a Hurghada | Guida locale", "Scopri cosa fare a Hurghada: gite in barca e alle isole del Mar Rosso, snorkeling, safari nel deserto, passeggiate a cavallo ed escursioni in Egitto con Via Blue."]
   },
   "/sim-card": {
