@@ -516,6 +516,14 @@ const italianCopy: Record<string, string> = {
   "Request a Tailored Experience": "Richiedi un'esperienza su misura",
   "Duration": "Durata",
   "We'll use your details only to respond to your enquiry": "Useremo i tuoi dati solo per rispondere alla tua richiesta",
+  "The Red Sea Is Waiting": "Il Mar Rosso ti aspetta",
+  "Swim": "Nuota",
+  "Make Memories": "Crea ricordi",
+  "From crystal-clear waters and beautiful islands to unforgettable desert landscapes, Hurghada has an experience waiting for you": "Dalle acque cristalline e le splendide isole agli indimenticabili paesaggi del deserto, a Hurghada ti aspetta un'esperienza speciale",
+  "Find Your Experience": "Trova la tua esperienza",
+  "Don't Just Visit Hurghada": "Non limitarti a visitare Hurghada",
+  "Experience It": "Vivila",
+  "Choose your next adventure, book with confidence and get ready for an unforgettable Red Sea experience": "Scegli la tua prossima avventura, prenota in tutta tranquillità e preparati a vivere un'esperienza indimenticabile sul Mar Rosso",
 };
 
 export function italianHomeText(value: string): string {
