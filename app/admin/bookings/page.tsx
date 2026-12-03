@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import BookingConfirmationForm from "./BookingConfirmationForm";
+import DeleteBookingButton from "./DeleteBookingButton";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -449,6 +450,7 @@ export default async function AdminBookingsPage() {
                       </details>
                     </div>
                   </div>
+                  <DeleteBookingButton bookingId={booking.id} bookingName={booking.booking_name} referenceCode={booking.reference_code} />
                   <BookingConfirmationForm booking={{
                     id: booking.id,
                     status: booking.status,
