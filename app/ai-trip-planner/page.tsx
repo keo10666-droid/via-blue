@@ -609,7 +609,7 @@ export default function AITripPlannerPage() {
                 <span className="h-px w-10 bg-orange-500" />
 
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-500">
-                  <HomeText en={`Step 0${step}`} de={`Schritt 0${step}`} />
+                  <HomeText en={`Step 0${step}`} de={`Schritt 0${step}`} it={`Passaggio 0${step}`} />
                 </p>
               </div>
 
@@ -939,7 +939,7 @@ export default function AITripPlannerPage() {
                               <div key={day.day}>
                                 <div className="mb-2 flex items-center gap-2">
                                   <span className="rounded-full bg-blue-950 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-                                    <HomeText en={`Day ${day.day}`} de={`Tag ${day.day}`} />
+                                    <HomeText en={`Day ${day.day}`} de={`Tag ${day.day}`} it={`Giorno ${day.day}`} />
                                   </span>
                                 </div>
 
