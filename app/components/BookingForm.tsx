@@ -826,7 +826,7 @@ ${notes.trim() || "-"}`;
                             }}
                             className="block w-full px-4 py-3 text-left text-gray-900 transition hover:bg-blue-50"
                           >
-                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian)}
+                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian)}
                           </button>
                         )
                       )}
@@ -883,7 +883,7 @@ ${notes.trim() || "-"}`;
                     >
                       <FlagIcon
                         iso={selectedCountry.iso}
-                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian)}
+                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
                       />
 
                       <span className="font-bold">
@@ -932,7 +932,7 @@ ${notes.trim() || "-"}`;
                                 />
 
                                 <span className="flex-1">
-                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian)}
+                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
                                 </span>
 
                                 <span className="font-bold text-gray-500">
