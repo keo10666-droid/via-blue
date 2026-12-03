@@ -24,6 +24,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
       "Экскурсии в Хургаде и частные трансферы",
       "Откройте экскурсии в Хургаде, морские прогулки по Красному морю, снорклинг, сафари по пустыне и частные трансферы с Via Blue."
     ]
+    "it": ["Escursioni a Hurghada e trasferimenti privati", "Scopri escursioni a Hurghada, gite in barca sul Mar Rosso, snorkeling, safari nel deserto e trasferimenti privati in Egitto con Via Blue."]
   },
   "/about": {
     "en": [
@@ -46,6 +47,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
       "О Via Blue | Туризм и трансферы в Хургаде",
       "Познакомьтесь с Via Blue — местной туристической компанией в Хургаде, предлагающей экскурсии по Красному морю и частные трансферы в Египте."
     ]
+    "it": ["Chi è Via Blue | Turismo e trasferimenti a Hurghada", "Scopri Via Blue, azienda turistica e di trasporti con sede a Hurghada, specializzata in escursioni sul Mar Rosso, trasferimenti privati e assistenza locale in Egitto."]
   },
   "/contact": {
     "en": [
@@ -68,6 +70,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
       "Контакты Via Blue | Экскурсии в Хургаде",
       "Свяжитесь с Via Blue, чтобы спланировать экскурсии в Хургаде, отдых на Красном море и частные трансферы из аэропорта или отеля."
     ]
+    "it": ["Contatta Via Blue | Escursioni e trasferimenti a Hurghada", "Contatta Via Blue per organizzare escursioni a Hurghada, esperienze sul Mar Rosso e trasferimenti privati da e per aeroporti e hotel in Egitto."]
   },
   "/tours": {
     "en": [
@@ -90,6 +93,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
       "Туры и экскурсии в Хургаде",
       "Откройте экскурсии в Хургаде: морские прогулки к островам, снорклинг, дайвинг, сафари по пустыне и поездки по Египту."
     ]
+    "it": ["Escursioni e tour a Hurghada", "Scopri le migliori escursioni a Hurghada, in Egitto: gite in barca, isole, snorkeling, immersioni, safari nel deserto e tour giornalieri."]
   },
   "/transfers": {
     "en": [
@@ -112,6 +116,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
       "Трансферы из аэропорта и отелей Хургады",
       "Закажите частный трансфер из аэропорта, между отелями и по Хургаде, Сахл-Хашиш, Макади-Бей, Эль-Гуне, Сома-Бей и Сафаге."
     ]
+    "it": ["Trasferimenti aeroportuali e hotel a Hurghada", "Prenota trasferimenti privati da e per aeroporti e hotel a Hurghada, Sahl Hasheesh, Makadi Bay, El Gouna, Soma Bay e Safaga."]
   },
   "/luxury-tours": {
     "en": [
@@ -134,6 +139,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
       "Индивидуальные VIP-туры по Египту",
       "Откройте частные поездки из Хургады: Луксор и Каир, прогулки на частной яхте по Красному морю и приключения в пустыне."
     ]
+    "it": ["Tour privati di lusso in Egitto", "Scopri esperienze private da Hurghada, inclusi tour a Luxor e al Cairo, crociere private sul Mar Rosso e avventure nel deserto."]
   },
   "/ai-trip-planner": {
     "en": ["AI Trip Planner for Hurghada", "Build a personalized Hurghada holiday plan with boat trips, islands, snorkeling, desert safaris and Egypt excursions matched to your budget."],
@@ -141,6 +147,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "fr": ["Planificateur de voyage IA à Hurghada", "Créez un programme personnalisé à Hurghada avec sorties en bateau, îles, snorkeling, safaris dans le désert et excursions en Égypte selon votre budget."],
     "ro": ["Planificator AI de călătorie în Hurghada", "Creați un itinerar personalizat în Hurghada cu excursii cu barca, insule, snorkeling, safari în deșert și tururi în Egipt, în funcție de buget."],
     "ru": ["AI-планировщик путешествия по Хургаде", "Составьте индивидуальный план отдыха в Хургаде: морские прогулки, острова, снорклинг, сафари по пустыне и экскурсии по Египту с учётом бюджета."]
+    "it": ["Pianificatore di viaggio AI per Hurghada", "Crea un itinerario personalizzato a Hurghada con gite in barca, isole, snorkeling, safari nel deserto ed escursioni in Egitto in base al tuo budget."]
   },
   "/things-to-do-in-hurghada": {
     "en": ["Things to Do in Hurghada | Local Guide", "Explore things to do in Hurghada, from Red Sea island boat trips and snorkeling to desert safaris, horse riding and Egypt day trips with Via Blue."],
@@ -148,6 +155,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "fr": ["Que faire à Hurghada | Guide local", "Découvrez les activités à Hurghada : îles et sorties en bateau, snorkeling, safaris dans le désert, équitation et excursions en Égypte avec Via Blue."],
     "ro": ["Ce poți face în Hurghada | Ghid de activități", "Descoperă activități în Hurghada: excursii cu barca și pe insule, snorkeling, safari în deșert, călărie și excursii în Egipt cu Via Blue."],
     "ru": ["Чем заняться в Хургаде | Путеводитель", "Откройте развлечения Хургады: морские прогулки и острова, снорклинг, сафари по пустыне, верховая езда и поездки по Египту с Via Blue."]
+    "it": ["Cosa fare a Hurghada | Guida locale", "Scopri cosa fare a Hurghada: gite in barca e alle isole del Mar Rosso, snorkeling, safari nel deserto, passeggiate a cavallo ed escursioni in Egitto con Via Blue."]
   },
   "/sim-card": {
     "en": [
