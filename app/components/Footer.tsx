@@ -507,7 +507,7 @@ export default function Footer() {
                   href={localizedHref("/things-to-do-in-hurghada")}
                   className="group flex items-center gap-2 text-[15px] text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-orange-400"
                 >
-                  <span>{language === "ru" ? "Путеводитель по Хургаде" : language === "ro" ? "Ghid Hurghada" : language === "fr" ? "Guide de Hurghada" : language === "de" ? "Hurghada-Reiseführer" : "Things to Do in Hurghada"}</span>
+                  <span>{language === "it" ? "Cosa fare a Hurghada" : language === "ru" ? "Путеводитель по Хургаде" : language === "ro" ? "Ghid Hurghada" : language === "fr" ? "Guide de Hurghada" : language === "de" ? "Hurghada-Reiseführer" : "Things to Do in Hurghada"}</span>
                   <ArrowIcon />
                 </Link>
               </li>
@@ -579,7 +579,7 @@ export default function Footer() {
 
                   <div className="min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                      Location
+                      {text.location}
                     </p>
 
                     <p className="mt-1 text-sm font-medium leading-6 text-white">
