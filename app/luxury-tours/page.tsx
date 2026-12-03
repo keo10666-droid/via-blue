@@ -380,7 +380,7 @@ export default async function LuxuryToursPage() {
               <div className="flex flex-1 flex-col p-6">
                   <Link href={localizedHref(`/luxury-tours/${tour.slug}`)}>
                   <h3 className="mt-3 text-2xl font-semibold tracking-tight text-blue-950 transition duration-300 group-hover:text-orange-500">
-                    <HomeText en={tour.name} de={germanTourContent[tour.slug]?.name ?? tour.name} fr={localizedLuxuryTourContent.fr[tour.slug]?.name ?? tour.name} ro={localizedLuxuryTourContent.ro[tour.slug]?.name ?? tour.name} ru={localizedLuxuryTourContent.ru[tour.slug]?.name ?? tour.name} />
+                    <HomeText en={tour.name} de={germanTourContent[tour.slug]?.name ?? tour.name} fr={localizedLuxuryTourContent.fr[tour.slug]?.name ?? tour.name} ro={localizedLuxuryTourContent.ro[tour.slug]?.name ?? tour.name} ru={localizedLuxuryTourContent.ru[tour.slug]?.name ?? tour.name} it={italianLuxuryTourContent[tour.slug]?.name ?? tour.name} />
                   </h3>
                 </Link>
 
