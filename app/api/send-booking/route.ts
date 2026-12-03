@@ -450,7 +450,9 @@ export async function POST(request: Request) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tourSlug)) {
         return Response.json({ success: false, error: "Invalid tour." }, { status: 400 });
       }
-      const isBuiltInTour = Object.prototype.hasOwnProperty.call(tours, tourSlug);
+      const isBuiltInTour =
+        Object.prototype.hasOwnProperty.call(tours, tourSlug) ||
+        ["luxor", "cairo", "alexandria", "aswan", "speed-boat", "quad-safari", "buggy-safari", "private-boat"].includes(tourSlug);
       const catalog = createSupabaseAdminClient();
       if (!catalog) {
         // Preserve built-in tour bookings when the optional admin database client is not configured.
