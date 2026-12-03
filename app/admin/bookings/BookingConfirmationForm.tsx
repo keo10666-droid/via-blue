@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import type { FormEvent } from "react";
 import { useMemo, useState } from "react";
 
 type BookingField = { label: string; value: string };
@@ -53,7 +54,7 @@ export default function BookingConfirmationForm({ booking }: Props) {
     [pickupTime, paymentArrangement, needsCollection, amountDue]
   );
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSubmit || loading) return;
 
