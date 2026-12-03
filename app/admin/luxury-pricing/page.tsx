@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 import { redirect } from "next/navigation";
 import { getLuxuryPricing, type LuxuryPricing } from "@/lib/luxuryPricing";
 import { saveLuxuryPricing } from "./actions";
@@ -16,6 +17,8 @@ async function requireAdmin() {
 export const dynamic = "force-dynamic";
 export default async function AdminLuxuryPricingPage({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin();
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
   const params = await searchParams;
   const pricing: LuxuryPricing = await getLuxuryPricing();
   const groups = [
