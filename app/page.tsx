@@ -12,6 +12,7 @@ import { supabase } from "@/lib/supabase";
 import { createSupabaseAdminClient } from "@/lib/supabaseAdmin";
 import { mergeHomepageContent } from "@/lib/websiteContent";
 import { getLocalizedSeo, getOpenGraphLocale } from "@/lib/localeMetadata";
+import { italianHomeText } from "@/lib/italianHomeCopy";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getLocalizedSeo("/");
@@ -849,27 +850,27 @@ export default async function Home() {
               <span className="h-px w-10 bg-orange-400" />
 
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
-                <HomeText en={homepageContent.experience_badge} de="Das Rote Meer wartet auf Sie" />
+                <HomeText en={homepageContent.experience_badge} de="Das Rote Meer wartet auf Sie" it={italianHomeText(homepageContent.experience_badge)} />
               </p>
 
             </div>
 
             <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-              <HomeText en={homepageContent.experience_title_first} de="Schwimmen" />
-              <span className="text-orange-400"> <HomeText en={homepageContent.experience_title_highlight} de="Entdecken" /></span>
+              <HomeText en={homepageContent.experience_title_first} de="Schwimmen" it={italianHomeText(homepageContent.experience_title_first)} />
+              <span className="text-orange-400"> <HomeText en={homepageContent.experience_title_highlight} de="Entdecken" it={italianHomeText(homepageContent.experience_title_highlight)} /></span>
               <br />
-              <HomeText en={homepageContent.experience_title_last} de="Erinnerungen schaffen" />
+              <HomeText en={homepageContent.experience_title_last} de="Erinnerungen schaffen" it={italianHomeText(homepageContent.experience_title_last)} />
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-blue-100">
-              <HomeText en={homepageContent.experience_description} de="Von kristallklarem Wasser und wunderschönen Inseln bis hin zu unvergesslichen Wüstenlandschaften – in Hurghada wartet ein Erlebnis auf Sie." />
+              <HomeText en={homepageContent.experience_description} de="Von kristallklarem Wasser und wunderschönen Inseln bis hin zu unvergesslichen Wüstenlandschaften – in Hurghada wartet ein Erlebnis auf Sie." it={italianHomeText(homepageContent.experience_description)} />
             </p>
 
             <Link
               href={localizedHref("/tours")}
               className="group mt-8 inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 py-4 font-bold text-white shadow-xl shadow-orange-950/30 transition hover:-translate-y-1 hover:from-orange-400 hover:to-amber-400"
             >
-              <HomeText en={homepageContent.experience_button} de="Erlebnis finden" />
+              <HomeText en={homepageContent.experience_button} de="Erlebnis finden" it={italianHomeText(homepageContent.experience_button)} />
 
               <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -1038,17 +1039,17 @@ export default async function Home() {
         <div className="mx-auto grid max-w-7xl gap-8 rounded-[32px] border border-slate-200 bg-slate-50 p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-orange-500">
-              {seo.locale === "de" ? "Planen Sie Ihre Tage in Hurghada" : seo.locale === "fr" ? "Préparez vos journées à Hurghada" : seo.locale === "ro" ? "Planifică-ți zilele în Hurghada" : seo.locale === "ru" ? "Планируйте дни в Хургаде" : "Plan your days in Hurghada"}
+              {seo.locale === "it" ? "Organizza le tue giornate a Hurghada" : seo.locale === "de" ? "Planen Sie Ihre Tage in Hurghada" : seo.locale === "fr" ? "Préparez vos journées à Hurghada" : seo.locale === "ro" ? "Planifică-ți zilele în Hurghada" : seo.locale === "ru" ? "Планируйте дни в Хургаде" : "Plan your days in Hurghada"}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-blue-950 sm:text-4xl">
-              {seo.locale === "de" ? "Ein Reiseführer zu den schönsten Aktivitäten in Hurghada" : seo.locale === "fr" ? "Guide des meilleures activités à Hurghada" : seo.locale === "ro" ? "Ghid cu cele mai frumoase activități din Hurghada" : seo.locale === "ru" ? "Путеводитель по лучшим развлечениям Хургады" : "A guide to the best things to do in Hurghada"}
+              {seo.locale === "it" ? "Guida alle migliori attività da fare a Hurghada" : seo.locale === "de" ? "Ein Reiseführer zu den schönsten Aktivitäten in Hurghada" : seo.locale === "fr" ? "Guide des meilleures activités à Hurghada" : seo.locale === "ro" ? "Ghid cu cele mai frumoase activități din Hurghada" : seo.locale === "ru" ? "Путеводитель по лучшим развлечениям Хургады" : "A guide to the best things to do in Hurghada"}
             </h2>
             <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-              {seo.locale === "de" ? "Sie wissen noch nicht, welchen Ausflug Sie wählen sollen? Entdecken Sie unseren Reiseführer zu Bootstouren am Roten Meer, Inselbesuchen, Schnorcheln, Tauchen, Wüstensafaris und Tagesausflügen ab Hurghada." : seo.locale === "fr" ? "Vous hésitez sur l’excursion à choisir ? Consultez notre guide local des sorties en bateau sur la mer Rouge, des îles, du snorkeling, de la plongée, des safaris dans le désert et des excursions au départ de Hurghada." : seo.locale === "ro" ? "Nu știi ce experiență să alegi? Descoperă ghidul nostru local despre excursii cu barca pe Marea Roșie, insule, snorkeling, scufundări, safari în deșert și excursii de o zi din Hurghada." : seo.locale === "ru" ? "Не знаете, какую экскурсию выбрать? Изучите наш путеводитель по морским прогулкам, островам, снорклингу, дайвингу, сафари по пустыне и поездкам из Хургады." : "Not sure which experience to choose? Explore our local guide to Red Sea boat trips, island visits, snorkeling, diving, desert safaris and day trips from Hurghada."}
+              {seo.locale === "it" ? "Non sai quale escursione scegliere? Consulta la nostra guida locale alle gite in barca sul Mar Rosso, alle isole, allo snorkeling, alle immersioni, ai safari nel deserto e alle escursioni giornaliere da Hurghada." : seo.locale === "de" ? "Sie wissen noch nicht, welchen Ausflug Sie wählen sollen? Entdecken Sie unseren Reiseführer zu Bootstouren am Roten Meer, Inselbesuchen, Schnorcheln, Tauchen, Wüstensafaris und Tagesausflügen ab Hurghada." : seo.locale === "fr" ? "Vous hésitez sur l’excursion à choisir ? Consultez notre guide local des sorties en bateau sur la mer Rouge, des îles, du snorkeling, de la plongée, des safaris dans le désert et des excursions au départ de Hurghada." : seo.locale === "ro" ? "Nu știi ce experiență să alegi? Descoperă ghidul nostru local despre excursii cu barca pe Marea Roșie, insule, snorkeling, scufundări, safari în deșert și excursii de o zi din Hurghada." : seo.locale === "ru" ? "Не знаете, какую экскурсию выбрать? Изучите наш путеводитель по морским прогулкам, островам, снорклингу, дайвингу, сафари по пустыне и поездкам из Хургады." : "Not sure which experience to choose? Explore our local guide to Red Sea boat trips, island visits, snorkeling, diving, desert safaris and day trips from Hurghada."}
             </p>
           </div>
           <Link href={localizedHref("/things-to-do-in-hurghada")} className="inline-flex items-center justify-center gap-3 rounded-2xl bg-blue-950 px-7 py-4 font-bold text-white transition hover:-translate-y-0.5 hover:bg-orange-500">
-            {seo.locale === "de" ? "Hurghada-Reiseführer lesen" : seo.locale === "fr" ? "Lire le guide de Hurghada" : seo.locale === "ro" ? "Citește ghidul Hurghada" : seo.locale === "ru" ? "Читать путеводитель по Хургаде" : "Read the Hurghada Guide"}
+            {seo.locale === "it" ? "Leggi la guida di Hurghada" : seo.locale === "de" ? "Hurghada-Reiseführer lesen" : seo.locale === "fr" ? "Lire le guide de Hurghada" : seo.locale === "ro" ? "Citește ghidul Hurghada" : seo.locale === "ru" ? "Читать путеводитель по Хургаде" : "Read the Hurghada Guide"}
             <ArrowRightIcon className="h-5 w-5" />
           </Link>
         </div>
@@ -1071,7 +1072,7 @@ export default async function Home() {
             <span className="h-px w-10 bg-orange-500" />
 
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-500">
-              <HomeText en={homepageContent.cta_badge} de="Ihr Hurghada-Abenteuer beginnt hier" />
+              <HomeText en={homepageContent.cta_badge} de="Ihr Hurghada-Abenteuer beginnt hier" it={italianHomeText(homepageContent.cta_badge)} />
             </p>
 
             <span className="h-px w-10 bg-orange-500" />
@@ -1080,16 +1081,16 @@ export default async function Home() {
 
           <h2 className="mt-6 text-4xl font-bold leading-tight text-blue-950 sm:text-5xl md:text-6xl">
 
-            <HomeText en={homepageContent.cta_title_first} de="Besuchen Sie Hurghada nicht nur" />
+            <HomeText en={homepageContent.cta_title_first} de="Besuchen Sie Hurghada nicht nur" it={italianHomeText(homepageContent.cta_title_first)} />
 
             <span className="block bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
-              <HomeText en={homepageContent.cta_title_highlight} de="Erleben Sie es" />
+              <HomeText en={homepageContent.cta_title_highlight} de="Erleben Sie es" it={italianHomeText(homepageContent.cta_title_highlight)} />
             </span>
 
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-            <HomeText en={homepageContent.cta_description} de="Wählen Sie Ihr nächstes Abenteuer, buchen Sie mit Vertrauen und freuen Sie sich auf ein unvergessliches Erlebnis am Roten Meer." />
+            <HomeText en={homepageContent.cta_description} de="Wählen Sie Ihr nächstes Abenteuer, buchen Sie mit Vertrauen und freuen Sie sich auf ein unvergessliches Erlebnis am Roten Meer." it={italianHomeText(homepageContent.cta_description)} />
           </p>
 
           <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
@@ -1098,7 +1099,7 @@ export default async function Home() {
               href="#top"
               className="group flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-4 font-bold text-white shadow-xl shadow-orange-200 transition hover:-translate-y-1 hover:from-orange-400 hover:to-amber-400"
             >
-              <HomeText en={homepageContent.cta_primary_button} de="Touren entdecken" />
+              <HomeText en={homepageContent.cta_primary_button} de="Touren entdecken" it={italianHomeText(homepageContent.cta_primary_button)} />
 
               <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -1107,7 +1108,7 @@ export default async function Home() {
               href={localizedHref("/transfers")}
               className="flex items-center justify-center rounded-2xl border-2 border-blue-950 px-8 py-4 font-bold text-blue-950 transition hover:-translate-y-1 hover:bg-blue-950 hover:text-white hover:shadow-xl"
             >
-              <HomeText en={homepageContent.cta_secondary_button} de="Transfers ansehen" />
+              <HomeText en={homepageContent.cta_secondary_button} de="Transfers ansehen" it={italianHomeText(homepageContent.cta_secondary_button)} />
             </Link>
 
           </div>

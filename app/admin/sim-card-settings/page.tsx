@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 import { redirect } from "next/navigation";
 import { logoutAdmin } from "@/app/admin/login/actions";
 import { createSupabaseAdminClient } from "@/lib/supabaseAdmin";
@@ -24,6 +25,8 @@ async function requireAdmin() {
 
 export default async function SimCardSettingsPage() {
   await requireAdmin();
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
   const supabase = createSupabaseAdminClient();
   let settings: typeof defaults = defaults;
   let loadError = false;
@@ -38,14 +41,14 @@ export default async function SimCardSettingsPage() {
       <header className="bg-blue-950 px-5 py-9 text-white sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-orange-300">Via Blue · Admin</p>
-            <h1 className="mt-2 text-3xl font-extrabold">SIM Card Settings</h1>
-            <p className="mt-2 text-sm text-blue-100">Manage packages, prices, delivery and mobile networks</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-orange-300">{adminT("Via Blue · Admin")}</p>
+            <h1 className="mt-2 text-3xl font-extrabold">{adminT("SIM Card Settings")}</h1>
+            <p className="mt-2 text-sm text-blue-100">{adminT("Manage packages, prices, delivery and mobile networks")}</p>
           </div>
           <div className="flex gap-2">
-            <a href="/admin" className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">Dashboard</a>
-            <a href="/admin/sim-cards" className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">SIM orders</a>
-            <form action={logoutAdmin}><button className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold">Log out</button></form>
+            <a href="/admin" className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">{''}{adminT("Dashboard")}{''}</a>
+            <a href="/admin/sim-cards" className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold">{adminT("SIM orders")}</a>
+            <form action={logoutAdmin}><button className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold">{adminT("Log out")}</button></form>
           </div>
         </div>
       </header>

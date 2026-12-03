@@ -230,7 +230,9 @@ export default function Footer() {
 
 
 
-  const text = language === "ru"
+  const text = language === "it"
+    ? { intro: "La tua esperienza sul Mar Rosso", headline: "Scopri Hurghada in modo speciale", description: "Escursioni indimenticabili, gite in barca, snorkeling e trasferimenti privati a Hurghada", exploreEgypt: "Scopri l'Egitto", follow: "Segui Via Blue", reputation: "Recensioni dei viaggiatori", comingSoon: "Prossimamente", quickLinks: "Link rapidi", home: "Home", tours: "Escursioni", airportTransfers: "Trasferimenti aeroportuali", contact: "Contatti", experiences: "Esperienze popolari", privateTransfer: "Trasferimento privato", luxuryTours: "Tour di lusso", contactUs: "Contattaci", location: "Posizione", email: "Email", closing: "Il tuo viaggio inizia sul Mar Rosso", privacy: "Informativa sulla privacy", terms: "Termini e condizioni", rights: "Tutti i diritti riservati" }
+    : language === "ru"
     ? { intro: "Ваш отдых на Красном море", headline: "Откройте Хургаду по-новому", description: "Незабываемые экскурсии, морские прогулки, снорклинг и индивидуальные трансферы в Хургаде", exploreEgypt: "Откройте Египет", follow: "Подписывайтесь на Via Blue", reputation: "Отзывы путешественников", comingSoon: "Скоро", quickLinks: "Быстрые ссылки", home: "Главная", tours: "Экскурсии", airportTransfers: "Трансфер из аэропорта", contact: "Контакты", experiences: "Популярные впечатления", privateTransfer: "Индивидуальный трансфер", luxuryTours: "VIP-туры", contactUs: "Связаться с нами", location: "Местоположение", email: "Электронная почта", closing: "Ваше путешествие начинается на Красном море", privacy: "Политика конфиденциальности", terms: "Условия использования", rights: "Все права защищены" }
     : language === "ro"
     ? { intro: "Experiența ta la Marea Roșie", headline: "Descoperă Hurghada într-un mod special", description: "Descoperă excursii de neuitat, plimbări cu barca, aventuri de snorkeling și transferuri private în Hurghada", exploreEgypt: "Descoperă Egiptul", follow: "Urmărește Via Blue", reputation: "Păreri ale călătorilor", comingSoon: "În curând", quickLinks: "Linkuri rapide", home: "Acasă", tours: "Excursii", airportTransfers: "Transferuri de la aeroport", contact: "Contact", experiences: "Experiențe populare", privateTransfer: "Transfer privat", luxuryTours: "Excursii VIP", contactUs: "Contactează-ne", location: "Locație", email: "E-mail", closing: "Călătoria ta începe la Marea Roșie", privacy: "Politica de confidențialitate", terms: "Termeni și condiții", rights: "Toate drepturile rezervate" }
@@ -371,7 +373,7 @@ export default function Footer() {
               </p>
 
               <p className="mt-2 text-sm font-medium text-slate-200">
-                {language === "ru" ? "Экскурсии • Море • Пустыня • Трансферы" : language === "ro" ? "Excursii • Mare • Deșert • Transferuri" : language === "fr" ? "Excursions • Mer • Désert • Transferts" : language === "de" ? "Ausflüge • Meer • Wüste • Transfers" : "Tours • Sea • Desert • Transfers"}
+                {language === "it" ? "Escursioni • Mare • Deserto • Trasferimenti" : language === "ru" ? "Экскурсии • Море • Пустыня • Трансферы" : language === "ro" ? "Excursii • Mare • Deșert • Transferuri" : language === "fr" ? "Excursions • Mer • Désert • Transferts" : language === "de" ? "Ausflüge • Meer • Wüste • Transfers" : "Tours • Sea • Desert • Transfers"}
               </p>
             </div>
           </div>
@@ -435,7 +437,7 @@ export default function Footer() {
                 {/* Gmail */}
                 <a
                   href="mailto:viabluetours@gmail.com"
-                  aria-label={language === "ru" ? "Электронная почта" : language === "ro" ? "E-mail" : language === "fr" ? "E-mail" : language === "de" ? "E-Mail" : "Email"}
+                  aria-label={language === "it" ? "Email" : language === "ru" ? "Электронная почта" : language === "ro" ? "E-mail" : language === "fr" ? "E-mail" : language === "de" ? "E-Mail" : "Email"}
                   className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.045] text-slate-300 shadow-xl shadow-black/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-red-400/40 hover:bg-red-500 hover:text-white hover:shadow-red-500/20"
                 >
                   <GmailIcon />
@@ -505,7 +507,7 @@ export default function Footer() {
                   href={localizedHref("/things-to-do-in-hurghada")}
                   className="group flex items-center gap-2 text-[15px] text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-orange-400"
                 >
-                  <span>{language === "ru" ? "Путеводитель по Хургаде" : language === "ro" ? "Ghid Hurghada" : language === "fr" ? "Guide de Hurghada" : language === "de" ? "Hurghada-Reiseführer" : "Things to Do in Hurghada"}</span>
+                  <span>{language === "it" ? "Cosa fare a Hurghada" : language === "ru" ? "Путеводитель по Хургаде" : language === "ro" ? "Ghid Hurghada" : language === "fr" ? "Guide de Hurghada" : language === "de" ? "Hurghada-Reiseführer" : "Things to Do in Hurghada"}</span>
                   <ArrowIcon />
                 </Link>
               </li>
@@ -577,7 +579,7 @@ export default function Footer() {
 
                   <div className="min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                      Location
+                      {text.location}
                     </p>
 
                     <p className="mt-1 text-sm font-medium leading-6 text-white">

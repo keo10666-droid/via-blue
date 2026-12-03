@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 import { redirect } from "next/navigation";
 import { getLuxuryPricing, type LuxuryPricing } from "@/lib/luxuryPricing";
 import { saveLuxuryPricing } from "./actions";
@@ -16,6 +17,8 @@ async function requireAdmin() {
 export const dynamic = "force-dynamic";
 export default async function AdminLuxuryPricingPage({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin();
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
   const params = await searchParams;
   const pricing: LuxuryPricing = await getLuxuryPricing();
   const groups = [
@@ -55,13 +58,13 @@ export default async function AdminLuxuryPricingPage({ searchParams }: { searchP
   return (
     <main className="min-h-screen bg-[#f5f7fb] px-4 py-6 text-slate-900 sm:px-7 lg:px-10">
       <div className="mx-auto max-w-6xl space-y-5">
-        <Link href="/admin" className="text-sm font-semibold text-blue-700 hover:underline">← Dashboard</Link>
+        <Link href="/admin" className="text-sm font-semibold text-blue-700 hover:underline">{adminT("← Dashboard")}</Link>
         <header className="rounded-3xl bg-blue-950 p-6 text-white sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-300">Via Blue · Management</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight">Luxury Tours Pricing</h1>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-blue-100">Edit tour prices, vehicle prices, boat prices by group size, and optional island fees per person. These values power the luxury tour cards and booking calculator. All prices are in euros.</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-300">{adminT("Via Blue · Management")}</p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{adminT("Luxury Tours Pricing")}</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-blue-100">{adminT("Edit tour prices, vehicle prices, boat prices by group size, and optional island fees per person. These values power the luxury tour cards and booking calculator. All prices are in euros.")}</p>
         </header>
-        {params.saved && <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">Luxury prices saved. The public cards and booking calculator now use these values.</div>}
+        {params.saved && <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">{adminT("Luxury prices saved. The public cards and booking calculator now use these values.")}</div>}
         {params.error && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{params.error === "connection" ? "Supabase admin connection is unavailable." : params.error === "invalid" ? "Enter a valid price between €0 and €100,000 in every field." : "Could not save luxury prices. Please check the database connection and try again."}</div>}
         <form action={saveLuxuryPricing} className="space-y-5">
           {groups.map((group) => (
@@ -80,8 +83,8 @@ export default async function AdminLuxuryPricingPage({ searchParams }: { searchP
             </section>
           ))}
           <div className="sticky bottom-3 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-5 text-slate-500">Changes here update the corresponding Luxury Tours cards and booking calculators. All prices are in euros.</p>
-            <button type="submit" className="shrink-0 rounded-xl bg-orange-500 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600">Save luxury prices</button>
+            <p className="text-xs leading-5 text-slate-500">{adminT("Changes here update the corresponding Luxury Tours cards and booking calculators. All prices are in euros.")}</p>
+            <button type="submit" className="shrink-0 rounded-xl bg-orange-500 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600">{adminT("Save luxury prices")}</button>
           </div>
         </form>
       </div>

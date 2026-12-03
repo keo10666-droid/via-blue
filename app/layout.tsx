@@ -7,7 +7,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import { createSupabaseAdminClient } from "@/lib/supabaseAdmin";
 import { mergeSiteSettings } from "@/lib/siteSettings";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import { LocaleProvider, type SiteLocale } from "./components/LocaleProvider";
 import { getLocalizedSeo, getOpenGraphLocale } from "@/lib/localeMetadata";
 
@@ -28,7 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
     : { data: null };
   const settings = mergeSiteSettings(data?.content);
   const requestHeaders = await headers();
-  const seoLocale = requestHeaders.get("x-via-blue-locale") ?? "en";
+  const cookieStore = await cookies();
+  const seoLocale = requestHeaders.get("x-via-blue-locale") ?? cookieStore.get("via-blue-language")?.value ?? "en";
   const localizedSeo = await getLocalizedSeo("/");
   const keywords = seoLocale === "de"
     ? ["Hurghada Ausflüge", "Rotes Meer Bootstouren", "Schnorcheln Hurghada", "Wüstensafari Ägypten", "private Transfers Hurghada"]
@@ -38,7 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
         ? ["excursii Hurghada", "plimbări cu barca Marea Roșie", "snorkeling Hurghada", "safari în deșert Egipt", "transferuri private Hurghada"]
         : seoLocale === "ru"
           ? ["экскурсии Хургада", "морские прогулки Красное море", "снорклинг Хургада", "сафари Египет", "частные трансферы Хургада"]
-          : settings.seo_keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean);
+          : seoLocale === "it"
+            ? ["escursioni Hurghada", "gite in barca Mar Rosso", "snorkeling Hurghada", "safari nel deserto Egitto", "trasferimenti privati Hurghada"]
+            : settings.seo_keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean);
 
   return {
     metadataBase: new URL("https://www.viabluetours.com"),
@@ -76,8 +79,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const requestHeaders = await headers();
-  const requestedLocale = requestHeaders.get("x-via-blue-locale");
-  const locale: SiteLocale = requestedLocale === "de" || requestedLocale === "fr" || requestedLocale === "ro" || requestedLocale === "ru" ? requestedLocale : "en";
+  const cookieStore = await cookies();
+  const requestedLocale = requestHeaders.get("x-via-blue-locale") ?? cookieStore.get("via-blue-language")?.value;
+  const locale: SiteLocale = requestedLocale === "de" || requestedLocale === "fr" || requestedLocale === "ro" || requestedLocale === "ru" || requestedLocale === "it" ? requestedLocale : "en";
 
   const organizationSchema = {
     "@context": "https://schema.org",

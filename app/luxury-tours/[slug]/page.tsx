@@ -1266,13 +1266,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!tour) return { title: "Luxury Tour Not Found", robots: { index: false, follow: false } };
 
   const locale = seo.locale;
-  const localizedName = locale === "en" ? tour.name : luxurySeoNames[locale]?.[slug as LuxuryTourSlug] ?? tour.name;
+  const localizedName = locale === "en" || locale === "it" ? tour.name : luxurySeoNames[locale]?.[slug as LuxuryTourSlug] ?? tour.name;
   const title = locale === "en" ? `${tour.name} in Egypt`
     : locale === "de" ? `${localizedName} in Ägypten`
     : locale === "fr" ? `${localizedName} en Égypte`
     : locale === "ro" ? `${localizedName} în Egipt`
     : `${localizedName} в Египте`;
-  const description = locale === "en" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
+  const description = locale === "en" || locale === "it" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
   const canonical = alternates.canonical;
   const ogLocale = locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "ro" ? "ro_RO" : locale === "ru" ? "ru_RU" : "en_US";
   return {
@@ -1398,8 +1398,8 @@ export default async function LuxuryTourPage({
     : slug === "quad-safari" ? pricing.quad_single_1h
     : slug === "buggy-safari" ? pricing.buggy_2_seat
     : tour.price;
-  const localizedTourName = seo.locale === "en" ? tour.name : luxurySeoNames[seo.locale]?.[slug as LuxuryTourSlug] ?? tour.name;
-  const localizedTourDescription = seo.locale === "en" ? tour.description : luxurySeoDescriptions[seo.locale]?.[slug as LuxuryTourSlug] ?? tour.description;
+  const localizedTourName = seo.locale === "en" || seo.locale === "it" ? tour.name : luxurySeoNames[seo.locale as "de" | "fr" | "ro" | "ru"]?.[slug as LuxuryTourSlug] ?? tour.name;
+  const localizedTourDescription = seo.locale === "en" || seo.locale === "it" ? tour.description : luxurySeoDescriptions[seo.locale as "de" | "fr" | "ro" | "ru"]?.[slug as LuxuryTourSlug] ?? tour.description;
   const localizedTourUrl = `https://www.viabluetours.com${localizedHref(`/luxury-tours/${slug}`)}`;
   const tourSchema = {
     "@context": "https://schema.org",

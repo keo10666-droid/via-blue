@@ -3,6 +3,7 @@ import BookingConfirmationForm from "./BookingConfirmationForm";
 import BookingCancellationForm from "./BookingCancellationForm";
 import DeleteBookingButton from "./DeleteBookingButton";
 import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 import { redirect } from "next/navigation";
 
 import {
@@ -103,6 +104,8 @@ function formatCreatedAt(value: string) {
 
 export default async function AdminBookingsPage() {
   await requireAdmin();
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
 
   const supabase =
     createSupabaseAdminClient();
@@ -112,15 +115,15 @@ export default async function AdminBookingsPage() {
       <main className="min-h-screen bg-slate-950 px-4 py-10">
         <div className="mx-auto max-w-3xl rounded-[32px] border border-white/10 bg-white p-8 shadow-2xl">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-orange-500">
-            Via Blue Admin
+            {adminT("Via Blue Admin")}
           </p>
 
           <h1 className="mt-2 text-3xl font-extrabold text-blue-950">
-            Supabase admin access is not configured
+            {adminT("Supabase admin access is not configured")}
           </h1>
 
           <p className="mt-4 text-sm leading-7 text-slate-600">
-            Add SUPABASE_SERVICE_ROLE_KEY to the project environment variables, then reload this page
+            {adminT("Add SUPABASE_SERVICE_ROLE_KEY to the project environment variables, then reload this page")}
           </p>
         </div>
       </main>
@@ -149,7 +152,7 @@ export default async function AdminBookingsPage() {
       <main className="min-h-screen bg-slate-950 px-4 py-10">
         <div className="mx-auto max-w-3xl rounded-[32px] border border-white/10 bg-white p-8 shadow-2xl">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-orange-500">
-            Via Blue Admin
+            {adminT("Via Blue Admin")}
           </p>
 
           <h1 className="mt-2 text-3xl font-extrabold text-blue-950">
@@ -208,11 +211,11 @@ export default async function AdminBookingsPage() {
               </p>
 
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
-                Booking Dashboard
+                {adminT("Booking Dashboard")}
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-6 text-blue-100">
-                Manage and review your latest tour, luxury tour and transfer requests
+                {adminT("Manage and review your latest tour, luxury tour and transfer requests")}
               </p>
             </div>
 
@@ -221,14 +224,14 @@ export default async function AdminBookingsPage() {
                 href="/admin"
                 className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15"
               >
-                Dashboard
+                {adminT("Dashboard")}
               </a>
 
               <a
                 href="/admin/bookings"
                 className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15"
               >
-                Refresh
+                {adminT("Refresh")}
               </a>
 
               <form action={logoutAdmin}>
@@ -236,7 +239,7 @@ export default async function AdminBookingsPage() {
                   type="submit"
                   className="rounded-2xl bg-orange-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
                 >
-                  Log Out
+                  {adminT("Log Out")}
                 </button>
               </form>
             </div>
@@ -248,7 +251,7 @@ export default async function AdminBookingsPage() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
-              Total Requests
+              {adminT("Total Requests")}
             </p>
 
             <p className="mt-2 text-3xl font-extrabold text-blue-950">
@@ -257,9 +260,7 @@ export default async function AdminBookingsPage() {
           </div>
 
           <div className="rounded-[24px] border border-orange-100 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
-              Received
-            </p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{adminT("Received")}</p>
 
             <p className="mt-2 text-3xl font-extrabold text-orange-500">
               {receivedCount}
@@ -268,7 +269,7 @@ export default async function AdminBookingsPage() {
 
           <div className="rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
-              Under Review
+              {adminT("Under Review")}
             </p>
 
             <p className="mt-2 text-3xl font-extrabold text-blue-700">
@@ -277,9 +278,7 @@ export default async function AdminBookingsPage() {
           </div>
 
           <div className="rounded-[24px] border border-green-100 bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)]">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
-              Confirmed
-            </p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{adminT("Confirmed")}</p>
 
             <p className="mt-2 text-3xl font-extrabold text-green-600">
               {confirmedCount}
@@ -292,28 +291,24 @@ export default async function AdminBookingsPage() {
             <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-orange-500">
-                  Latest Requests
+                  {adminT("Latest Requests")}
                 </p>
 
-                <h2 className="mt-1 text-2xl font-extrabold text-blue-950">
-                  Bookings
-                </h2>
+                <h2 className="mt-1 text-2xl font-extrabold text-blue-950">{adminT("Bookings")}</h2>
               </div>
 
               <p className="text-xs font-semibold text-slate-400">
-                Showing up to 100 latest requests
+                {adminT("Showing up to 100 latest requests")}
               </p>
             </div>
           </div>
 
           {bookings.length === 0 ? (
             <div className="px-6 py-16 text-center">
-              <p className="text-lg font-extrabold text-blue-950">
-                No bookings yet
-              </p>
+              <p className="text-lg font-extrabold text-blue-950">{adminT("No bookings yet")}</p>
 
               <p className="mt-2 text-sm text-slate-500">
-                New booking requests will appear here automatically
+                {adminT("New booking requests will appear here automatically")}
               </p>
             </div>
           ) : (
@@ -361,7 +356,7 @@ export default async function AdminBookingsPage() {
 
                     <div>
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
-                        Guest
+                        {adminT("Guest")}
                       </p>
 
                       <p className="mt-2 text-sm font-extrabold text-slate-800">
@@ -383,7 +378,7 @@ export default async function AdminBookingsPage() {
 
                     <div>
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
-                        Trip
+                        {adminT("Trip")}
                       </p>
 
                       <p className="mt-2 text-sm font-extrabold text-slate-800">
@@ -406,12 +401,12 @@ export default async function AdminBookingsPage() {
 
                     <div className="xl:text-right">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
-                        Details
+                        {adminT("Details")}
                       </p>
 
                       <details className="mt-2 xl:min-w-[220px]">
                         <summary className="cursor-pointer text-sm font-bold text-blue-950">
-                          View booking
+                          {adminT("View booking")}
                         </summary>
 
                         <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left">
@@ -438,9 +433,7 @@ export default async function AdminBookingsPage() {
 
                           {booking.notes ? (
                             <div className="mt-4 rounded-xl border border-orange-100 bg-orange-50 p-3">
-                              <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-orange-600">
-                                Notes
-                              </p>
+                              <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-orange-600">{adminT("Notes")}</p>
 
                               <p className="mt-1 text-xs leading-5 text-orange-900">
                                 {booking.notes}

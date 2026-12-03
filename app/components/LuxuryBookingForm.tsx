@@ -3,6 +3,7 @@
 import { frenchHomeText } from "@/lib/frenchHomeCopy";
 import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
+import { italianHomeText } from "@/lib/italianHomeCopy";
 import { supabase } from "@/lib/supabase";
 import { useSiteLocale } from "./LocaleProvider";
 
@@ -587,8 +588,9 @@ export default function LuxuryBookingForm({
   const [isFrench, setIsFrench] = useState(locale === "fr");
   const [isRomanian, setIsRomanian] = useState(locale === "ro");
   const [isRussian, setIsRussian] = useState(locale === "ru");
-  const displayTourName = isGerman ? (germanLuxuryTourNames[tourName] ?? tourName) : isFrench ? frenchHomeText(tourName) : isRomanian ? romanianHomeText(tourName) : isRussian ? russianHomeText(tourName) : tourName;
-  const displayTourType = isGerman ? (germanLuxuryTourTypes[tourType] ?? tourType) : isFrench ? frenchHomeText(tourType) : isRomanian ? romanianHomeText(tourType) : isRussian ? russianHomeText(tourType) : tourType;
+  const [isItalian, setIsItalian] = useState(locale === "it");
+  const displayTourName = isGerman ? (germanLuxuryTourNames[tourName] ?? tourName) : isFrench ? frenchHomeText(tourName) : isRomanian ? romanianHomeText(tourName) : isRussian ? russianHomeText(tourName) : isItalian ? italianHomeText(tourName) : tourName;
+  const displayTourType = isGerman ? (germanLuxuryTourTypes[tourType] ?? tourType) : isFrench ? frenchHomeText(tourType) : isRomanian ? romanianHomeText(tourType) : isRussian ? russianHomeText(tourType) : isItalian ? italianHomeText(tourType) : tourType;
   const displayIncluded = isGerman
     ? included.map((item) => germanLuxuryIncluded[item] ?? item)
     : isFrench
@@ -597,8 +599,10 @@ export default function LuxuryBookingForm({
         ? included.map((item) => romanianHomeText(item))
         : isRussian
           ? included.map((item) => russianHomeText(item))
-          : included;
-  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); }, [locale]);
+          : isItalian
+            ? included.map((item) => italianHomeText(item))
+            : included;
+  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); }, [locale]);
 
   const [name, setName] = useState("");
   const [nationality, setNationality] = useState("");
