@@ -499,6 +499,21 @@ const italianCopy: Record<string, string> = {
   "Plan your holiday": "Pianifica la tua vacanza",
   "Things to Do in Hurghada: Local Guide": "Cosa fare a Hurghada: guida locale",
   "Compare boat and island trips, snorkeling, diving, desert safaris and Egypt day tours to find the right experience for your holiday.": "Confronta gite in barca e alle isole, snorkeling, immersioni, safari nel deserto ed escursioni in Egitto per trovare l'esperienza ideale per la tua vacanza.",
+  "Luxury Experiences": "Esperienze di lusso",
+  "Private Experiences": "Esperienze private",
+  "Premium Service": "Servizio premium",
+  "Fully Private": "Completamente privato",
+  "Experiences Worth Travelling For": "Esperienze che meritano il viaggio",
+  "From ancient wonders to private Red Sea adventures, every experience is designed around privacy, comfort and personal attention": "Dalle meraviglie dell'antichità alle avventure private sul Mar Rosso, ogni esperienza è pensata per offrirti privacy, comfort e attenzione personale",
+  "Exclusive Experience": "Esperienza esclusiva",
+  "Guests": "Ospiti",
+  "From 2 Guests": "A partire da 2 ospiti",
+  "Service": "Servizio",
+  "Private experience": "Esperienza privata",
+  "Reserve Now": "Prenota ora",
+  "Explore Private Experiences": "Scopri le esperienze private",
+  "Prefer complete flexibility or have a special request? Our private experiences can be tailored around your schedule and preferences.": "Desideri la massima flessibilità o hai una richiesta speciale? Le nostre esperienze private possono essere personalizzate in base ai tuoi orari e alle tue preferenze.",
+  "Request a Tailored Experience": "Richiedi un'esperienza su misura",
 };
 
 export function italianHomeText(value: string): string {
