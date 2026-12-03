@@ -96,6 +96,29 @@ const copy = {
     ],
     tours: "Descoperă excursiile potrivite", transfers: "Vezi transferurile private", allTours: "Toate excursiile din Hurghada", note: "Programele, serviciile incluse și orarele pot varia. Consultă pagina fiecărui tur pentru informațiile actualizate."
   },
+  it: {
+    eyebrow: "Pianifica la tua vacanza a Hurghada",
+    title: "Cosa fare a Hurghada: guida locale alle esperienze sul Mar Rosso",
+    intro: "Hurghada è una destinazione sul Mar Rosso dove la vacanza può includere gite in mare, spiagge sulle isole, snorkeling tra le barriere coralline, avventure nel deserto ed escursioni culturali. Questa guida presenta le principali esperienze disponibili e ti aiuta a scegliere in base al tempo e ai tuoi interessi.",
+    seaTitle: "Esplora il Mar Rosso in barca",
+    seaText: "Le gite in barca sono uno dei modi più apprezzati per vivere il Mar Rosso. A seconda dell'escursione, puoi visitare una spiaggia su un'isola, rilassarti a bordo, nuotare o fermarti presso una barriera corallina per fare snorkeling. Confronta itinerario e servizi inclusi prima di scegliere.",
+    reefTitle: "Snorkeling e immersioni",
+    reefText: "Le barriere coralline intorno a Hurghada rendono lo snorkeling e le immersioni una parte importante dell'esperienza locale. Scegli un'escursione guidata di snorkeling per osservare il mondo marino dalla superficie oppure un'immersione con istruzioni e supervisione adeguate.",
+    desertTitle: "Safari nel deserto e passeggiate a cavallo",
+    desertText: "Lontano dalla costa, le attività nel deserto mostrano un altro volto della regione del Mar Rosso. I safari possono includere escursioni in quad o programmi più ampi nel deserto; anche le passeggiate a cavallo sono un modo piacevole per stare all'aperto. Controlla programma e requisiti prima di prenotare.",
+    cityTitle: "Scopri Hurghada e viaggia oltre",
+    cityText: "Un tour della città ti permette di conoscere Hurghada oltre i resort. Se hai un'intera giornata e vuoi vedere altre zone dell'Egitto, da Hurghada sono disponibili escursioni a Luxor e al Cairo. Sono viaggi lunghi: confronta con attenzione orari e durata.",
+    chooseTitle: "Come scegliere l'escursione giusta",
+    chooseItems: ["Considera il tempo a disposizione: una gita in barca o alle isole occupa solitamente gran parte della giornata.", "Controlla attentamente i servizi inclusi, soprattutto trasferimenti, pasti, bevande, attrezzatura e biglietti d'ingresso.", "Durante le attività in mare segui le indicazioni di sicurezza dell'equipaggio o dell'istruttore e considera le condizioni meteo e del mare.", "Per le escursioni più lunghe verifica itinerario, tipo di trasporto e orario previsto di rientro."],
+    faqTitle: "Domande frequenti",
+    faqs: [
+      ["Quali sono le migliori attività da fare a Hurghada?", "Tra le opzioni più popolari ci sono gite in barca e alle isole del Mar Rosso, snorkeling, immersioni, safari nel deserto, passeggiate a cavallo e tour della città o dell'Egitto."],
+      ["Posso fare snorkeling durante una gita in barca a Hurghada?", "Molte escursioni in barca includono una sosta per lo snorkeling, ma i servizi variano. Controlla i dettagli della singola escursione per attrezzatura, guida e soste previste."],
+      ["Posso visitare Luxor o il Cairo da Hurghada?", "Sì. Sono disponibili escursioni giornaliere, ma si tratta di viaggi lunghi. Prima di prenotare controlla trasporto, itinerario e durata."],
+      ["Via Blue offre trasferimenti privati?", "Via Blue offre tratte di trasferimento privato a Hurghada e nelle zone vicine. Consulta la pagina dei trasferimenti per destinazioni e veicoli disponibili."]
+    ],
+    tours: "Scopri le escursioni consigliate", transfers: "Visualizza i trasferimenti privati", allTours: "Tutte le escursioni a Hurghada", note: "Programmi, servizi inclusi e orari possono variare. Prima di prenotare consulta sempre i dettagli aggiornati nella pagina della singola escursione."
+  },
   ru: {
     eyebrow: "Планируйте отдых в Хургаде",
     title: "Чем заняться в Хургаде: местный путеводитель по Красному морю",
