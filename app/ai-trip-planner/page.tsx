@@ -255,7 +255,7 @@ export default function AITripPlannerPage() {
   const { locale } = useSiteLocale();
   const { currency, setCurrency, rate, rates, convertFromEur } = useCurrency();
   const [step, setStep] = useState(1);
-  const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru">(locale);
+  const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru" | "it">(locale);
   const processingSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
