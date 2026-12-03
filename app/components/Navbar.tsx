@@ -15,7 +15,7 @@ export default function Navbar() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
-  const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru">(siteLocale);
+  const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru" | "it">(siteLocale);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mobileNavTarget, setMobileNavTarget] = useState<string | null>(null);
@@ -37,11 +37,11 @@ export default function Navbar() {
     try { window.localStorage.setItem("via-blue-theme", nextTheme); } catch { /* Current-page toggle remains available. */ }
   }
 
-  function changeLanguage(nextLanguage: "en" | "de" | "fr" | "ro" | "ru") {
+  function changeLanguage(nextLanguage: "en" | "de" | "fr" | "ro" | "ru" | "it") {
     setLocale(nextLanguage);
     setLanguage(nextLanguage);
     setLanguageMenuOpen(false);
-    const cleanPath = pathname.replace(/^\/(de|fr|ro|ru)(?=\/|$)/, "") || "/";
+    const cleanPath = pathname.replace(/^\/(de|fr|ro|ru|it)(?=\/|$)/, "") || "/";
     const nextPath = nextLanguage === "en" ? cleanPath : `/${nextLanguage}${cleanPath === "/" ? "" : cleanPath}`;
     router.push(nextPath);
   }
@@ -56,9 +56,12 @@ export default function Navbar() {
     { value: "fr" as const, label: "Français", flag: "🇫🇷" },
     { value: "ro" as const, label: "Română", flag: "🇷🇴" },
     { value: "ru" as const, label: "Русский", flag: "🇷🇺" },
+    { value: "it" as const, label: "Italiano", flag: "🇮🇹" },
   ];
 
-  const labels = language === "ru"
+  const labels = language === "it"
+    ? { Home: "Home", Tours: "Escursioni", Transfers: "Trasferimenti", "Luxury Tours": "Tour di lusso", "AI Trip Planner": "Pianificatore AI", "About Us": "Chi siamo", Contact: "Contatti", Register: "Registrati", "Log In": "Accedi", "Log Out": "Esci", New: "Novità", Greeting: "Ciao,", "Toggle menu": "Apri il menu", "Dark mode": "Attiva modalità scura", "Light mode": "Attiva modalità chiara" }
+    : language === "ru"
     ? { Home: "Главная", Tours: "Экскурсии", Transfers: "Трансферы", "Luxury Tours": "VIP-туры", "AI Trip Planner": "AI-планировщик", "About Us": "О нас", Contact: "Контакты", Register: "Регистрация", "Log In": "Войти", "Log Out": "Выйти", New: "Новинка", Greeting: "Здравствуйте,", "Toggle menu": "Открыть меню", "Dark mode": "Включить тёмную тему", "Light mode": "Включить светлую тему" }
     : language === "ro"
     ? { Home: "Acasă", Tours: "Excursii", Transfers: "Transferuri", "Luxury Tours": "VIP", "AI Trip Planner": "Planificator AI", "About Us": "Despre noi", Contact: "Contact", Register: "Înregistrare", "Log In": "Autentificare", "Log Out": "Deconectare", New: "Nou", Greeting: "Salut,", "Toggle menu": "Deschide meniul", "Dark mode": "Activează modul întunecat", "Light mode": "Activează modul luminos" }
@@ -229,7 +232,7 @@ export default function Navbar() {
   ];
 
   function isActive(href: string) {
-    const cleanPath = pathname.replace(/^\/(de|fr|ro|ru)(?=\/|$)/, "") || "/";
+    const cleanPath = pathname.replace(/^\/(de|fr|ro|ru|it)(?=\/|$)/, "") || "/";
     const cleanHref = href.replace(/^\/(de|fr|ro|ru)(?=\/|$)/, "") || "/";
     return cleanPath === cleanHref || cleanPath.startsWith(`${cleanHref}/`);
   }
