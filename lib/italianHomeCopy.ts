@@ -524,6 +524,7 @@ const italianCopy: Record<string, string> = {
   "Don't Just Visit Hurghada": "Non limitarti a visitare Hurghada",
   "Experience It": "Vivila",
   "Choose your next adventure, book with confidence and get ready for an unforgettable Red Sea experience": "Scegli la tua prossima avventura, prenota in tutta tranquillità e preparati a vivere un'esperienza indimenticabile sul Mar Rosso",
+  "Location": "Posizione",
 };
 
 export function italianHomeText(value: string): string {
