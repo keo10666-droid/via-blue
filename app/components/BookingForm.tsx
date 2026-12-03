@@ -11,6 +11,8 @@ import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { romanianTourValue } from "@/lib/romanianTourCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
 import { russianTourValue } from "@/lib/russianTourCopy";
+import { italianHomeText } from "@/lib/italianHomeCopy";
+import { italianTourValue } from "@/lib/italianTourCopy";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 
 type BookingFormProps = {
@@ -232,8 +234,8 @@ const germanCountryNames: Record<string, string> = {
   "Japan": "Japan",
   "South Korea": "Südkorea"
 };
-const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : value;
-const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : value;
+const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
+const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
 
 const FlagIcon = ({
   iso,
@@ -269,8 +271,9 @@ export default function BookingForm({
   const [isFrench, setIsFrench] = useState(locale === "fr");
   const [isRomanian, setIsRomanian] = useState(locale === "ro");
   const [isRussian, setIsRussian] = useState(locale === "ru");
-  const displayTourName = isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
-  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); }, [locale]);
+  const [isItalian, setIsItalian] = useState(locale === "it");
+  const displayTourName = isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
+  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); }, [locale]);
 
   const [name, setName] = useState("");
   const [nationality, setNationality] = useState("");
@@ -321,7 +324,7 @@ export default function BookingForm({
       .filter((n) =>
         n.toLowerCase().includes(nationality.toLowerCase()) ||
         (germanNationalityNames[n] || n).toLowerCase().includes(nationality.toLowerCase()) ||
-        frenchHomeText(n).toLowerCase().includes(nationality.toLowerCase()) || romanianHomeText(n).toLowerCase().includes(nationality.toLowerCase())
+        frenchHomeText(n).toLowerCase().includes(nationality.toLowerCase()) || romanianHomeText(n).toLowerCase().includes(nationality.toLowerCase()) || italianHomeText(n).toLowerCase().includes(nationality.toLowerCase())
       )
       .slice(0, 6);
   }, [nationality]);
@@ -335,7 +338,7 @@ export default function BookingForm({
       (c) =>
         c.name.toLowerCase().includes(countrySearch.toLowerCase()) ||
         (germanCountryNames[c.name] || c.name).toLowerCase().includes(countrySearch.toLowerCase()) ||
-        frenchHomeText(c.name).toLowerCase().includes(countrySearch.toLowerCase()) || romanianHomeText(c.name).toLowerCase().includes(countrySearch.toLowerCase()) ||
+        frenchHomeText(c.name).toLowerCase().includes(countrySearch.toLowerCase()) || romanianHomeText(c.name).toLowerCase().includes(countrySearch.toLowerCase()) || italianHomeText(c.name).toLowerCase().includes(countrySearch.toLowerCase()) ||
         c.dialCode.includes(countrySearch)
     );
   }, [countrySearch]);
@@ -787,8 +790,8 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : "Nationality"}
-                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian)}
+                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
+                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian)}
                   onChange={(e) => {
                     setNationality(e.target.value);
                     setIsNationalityOpen(true);
@@ -925,7 +928,7 @@ ${notes.trim() || "-"}`;
                               >
                                 <FlagIcon
                                   iso={c.iso}
-                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian)}
+                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
                                 />
 
                                 <span className="flex-1">
