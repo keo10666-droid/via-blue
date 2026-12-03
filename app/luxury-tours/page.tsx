@@ -5,6 +5,7 @@ import HomeText from "@/app/components/HomeText";
 import Link from "next/link";
 import { getLuxuryPricing } from "@/lib/luxuryPricing";
 import { getLocalizedSeo } from "@/lib/localeMetadata";
+import { italianTourValue } from "@/lib/italianTourCopy";
 
 export const dynamic = "force-dynamic";
 
@@ -82,6 +83,18 @@ const luxuryTours = [
     image: "/luxury-tours/private-boat-hero.webp",
   },
 ];
+
+
+const italianLuxuryTourContent: Record<string, { name: string; description: string }> = {
+  luxor: { name: "Tour privato a Luxor", description: "Scopri gli antichi templi, i monumenti e la storia di Luxor con un'esperienza privata premium." },
+  cairo: { name: "Tour privato al Cairo", description: "Esplora le Piramidi, la Sfinge e i luoghi più importanti del Cairo con un'esperienza completamente privata." },
+  alexandria: { name: "Tour privato ad Alessandria", description: "Scopri la storica città di Alessandria, i suoi monumenti iconici, l'atmosfera mediterranea e la sua storia affascinante." },
+  aswan: { name: "Tour privato ad Assuan", description: "Scopri la bellezza e la storia di Assuan con un tour privato premium da Hurghada." },
+  "speed-boat": { name: "Motoscafo privato", description: "Goditi un'esperienza esclusiva a bordo di un motoscafo privato sulle splendide acque del Mar Rosso." },
+  "quad-safari": { name: "Safari privato in quad", description: "Safari privato in quad con opzioni da 1 o 3 ore. Scegli un quad singolo o doppio in base al tuo gruppo." },
+  "buggy-safari": { name: "Safari privato in buggy", description: "Programma privato in buggy di 3 ore, con veicoli per 2 o 4 persone." },
+  "private-boat": { name: "Barca privata", description: "Goditi un'esperienza esclusiva in barca privata sul Mar Rosso, con privacy, comfort e flessibilità." },
+};
 
 const germanTourContent: Record<string, { name: string; description: string }> = {
   luxor: { name: "Private Luxor-Tour", description: "Entdecken Sie die antiken Tempel, Monumente und die Geschichte von Luxor bei einem exklusiven privaten Erlebnis." },
@@ -341,7 +354,7 @@ export default async function LuxuryToursPage() {
 
                   {/* DURATION */}
                   <div className="absolute right-4 top-4 rounded-full border border-white/30 bg-white/90 px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-blue-950 shadow-lg backdrop-blur-md">
-                    <HomeText en={tour.duration} de={tour.duration === "Full Day" ? "Ganztägig" : tour.duration === "Half Day" ? "Halbtägig" : tour.duration === "1–3 Hours" ? "1–3 Stunden" : tour.duration === "3 Hours" ? "3 Stunden" : tour.duration} />
+                    <HomeText en={tour.duration} de={tour.duration === "Full Day" ? "Ganztägig" : tour.duration === "Half Day" ? "Halbtägig" : tour.duration === "1–3 Hours" ? "1–3 Stunden" : tour.duration === "3 Hours" ? "3 Stunden" : tour.duration} it={italianTourValue(tour.duration)} />
                   </div>
 
                   {/* IMAGE BOTTOM */}
@@ -352,7 +365,7 @@ export default async function LuxuryToursPage() {
                       </p>
 
                       <p className="mt-1 text-lg font-bold leading-tight text-white">
-                        <HomeText en={tour.name} de={germanTourContent[tour.slug]?.name ?? tour.name} fr={localizedLuxuryTourContent.fr[tour.slug]?.name ?? tour.name} ro={localizedLuxuryTourContent.ro[tour.slug]?.name ?? tour.name} ru={localizedLuxuryTourContent.ru[tour.slug]?.name ?? tour.name} />
+                        <HomeText en={tour.name} de={germanTourContent[tour.slug]?.name ?? tour.name} fr={localizedLuxuryTourContent.fr[tour.slug]?.name ?? tour.name} ro={localizedLuxuryTourContent.ro[tour.slug]?.name ?? tour.name} ru={localizedLuxuryTourContent.ru[tour.slug]?.name ?? tour.name} it={italianLuxuryTourContent[tour.slug]?.name ?? tour.name} />
                       </p>
                     </div>
 
@@ -372,7 +385,7 @@ export default async function LuxuryToursPage() {
                 </Link>
 
                 <p className="mt-3 text-sm leading-6 text-gray-600">
-                  <HomeText en={tour.description} de={germanTourContent[tour.slug]?.description ?? tour.description} fr={localizedLuxuryTourContent.fr[tour.slug]?.description ?? tour.description} ro={localizedLuxuryTourContent.ro[tour.slug]?.description ?? tour.description} ru={localizedLuxuryTourContent.ru[tour.slug]?.description ?? tour.description} />
+                  <HomeText en={tour.description} de={germanTourContent[tour.slug]?.description ?? tour.description} fr={localizedLuxuryTourContent.fr[tour.slug]?.description ?? tour.description} ro={localizedLuxuryTourContent.ro[tour.slug]?.description ?? tour.description} ru={localizedLuxuryTourContent.ru[tour.slug]?.description ?? tour.description} it={italianLuxuryTourContent[tour.slug]?.description ?? tour.description} />
                 </p>
 
                 {/* FEATURES */}
