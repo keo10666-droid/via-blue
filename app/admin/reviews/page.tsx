@@ -46,7 +46,7 @@ export default async function AdminReviewsPage({
         <div className="mx-auto max-w-3xl rounded-3xl border border-orange-200 bg-white p-8">
           <h1 className="text-2xl font-extrabold text-blue-950">Reviews are not connected</h1>
           <p className="mt-3 text-sm leading-6 text-slate-600">Configure the server-side Supabase admin key in Vercel before managing reviews.</p>
-          <a href="/admin" className="mt-5 inline-block text-sm font-bold text-blue-800">{''}{adminT("Back to dashboard")}{''}</a>
+          <a href="/admin" className="mt-5 inline-block text-sm font-bold text-blue-800">{adminT("Back to dashboard")}</a>
         </div>
       </main>
     );
@@ -69,7 +69,7 @@ export default async function AdminReviewsPage({
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl">Customer reviews</h1>
             <p className="mt-1 text-sm text-slate-500">Choose which reviews are visible on the public website.</p>
           </div>
-          <form action={logoutAdmin}><button className="rounded-xl bg-blue-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900" type="submit">{''}{adminT("Log out")}{''}</button></form>
+          <form action={logoutAdmin}><button className="rounded-xl bg-blue-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900" type="submit">{adminT("Log out")}</button></form>
         </div>
       </header>
 
