@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { tourList } from "@/data/tours";
 import { getLocalizedSeo } from "@/lib/localeMetadata";
+import { italianTourCopy } from "@/lib/italianTourCopy";
 
 const copy = {
   en: {
@@ -207,8 +208,8 @@ export default async function ThingsToDoInHurghadaPage() {
                   <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {matchingTours.map((tour) => (
                       <Link key={tour.slug} href={localizedHref(`/tours/${tour.slug}`)} className="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg">
-                        <h3 className="font-bold text-[#092448] group-hover:text-orange-600">{tour.name}</h3>
-                        <p className="mt-2 text-sm leading-6 text-slate-500">{tour.description}</p>
+                        <h3 className="font-bold text-[#092448] group-hover:text-orange-600">{seo.locale === "it" ? italianTourCopy(tour.slug, "name", tour.name) : tour.name}</h3>
+                        <p className="mt-2 text-sm leading-6 text-slate-500">{seo.locale === "it" ? italianTourCopy(tour.slug, "description", tour.description) : tour.description}</p>
                         <span className="mt-4 inline-block text-sm font-bold text-orange-600">{t.tours} →</span>
                       </Link>
                     ))}
