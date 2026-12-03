@@ -23,7 +23,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "Экскурсии в Хургаде и частные трансферы",
       "Откройте экскурсии в Хургаде, морские прогулки по Красному морю, снорклинг, сафари по пустыне и частные трансферы с Via Blue."
-    ]
+    ],
     "it": ["Escursioni a Hurghada e trasferimenti privati", "Scopri escursioni a Hurghada, gite in barca sul Mar Rosso, snorkeling, safari nel deserto e trasferimenti privati in Egitto con Via Blue."]
   },
   "/about": {
@@ -46,7 +46,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "О Via Blue | Туризм и трансферы в Хургаде",
       "Познакомьтесь с Via Blue — местной туристической компанией в Хургаде, предлагающей экскурсии по Красному морю и частные трансферы в Египте."
-    ]
+    ],
     "it": ["Chi è Via Blue | Turismo e trasferimenti a Hurghada", "Scopri Via Blue, azienda turistica e di trasporti con sede a Hurghada, specializzata in escursioni sul Mar Rosso, trasferimenti privati e assistenza locale in Egitto."]
   },
   "/contact": {
@@ -69,7 +69,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "Контакты Via Blue | Экскурсии в Хургаде",
       "Свяжитесь с Via Blue, чтобы спланировать экскурсии в Хургаде, отдых на Красном море и частные трансферы из аэропорта или отеля."
-    ]
+    ],
     "it": ["Contatta Via Blue | Escursioni e trasferimenti a Hurghada", "Contatta Via Blue per organizzare escursioni a Hurghada, esperienze sul Mar Rosso e trasferimenti privati da e per aeroporti e hotel in Egitto."]
   },
   "/tours": {
@@ -92,7 +92,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "Туры и экскурсии в Хургаде",
       "Откройте экскурсии в Хургаде: морские прогулки к островам, снорклинг, дайвинг, сафари по пустыне и поездки по Египту."
-    ]
+    ],
     "it": ["Escursioni e tour a Hurghada", "Scopri le migliori escursioni a Hurghada, in Egitto: gite in barca, isole, snorkeling, immersioni, safari nel deserto e tour giornalieri."]
   },
   "/transfers": {
@@ -115,7 +115,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "Трансферы из аэропорта и отелей Хургады",
       "Закажите частный трансфер из аэропорта, между отелями и по Хургаде, Сахл-Хашиш, Макади-Бей, Эль-Гуне, Сома-Бей и Сафаге."
-    ]
+    ],
     "it": ["Trasferimenti aeroportuali e hotel a Hurghada", "Prenota trasferimenti privati da e per aeroporti e hotel a Hurghada, Sahl Hasheesh, Makadi Bay, El Gouna, Soma Bay e Safaga."]
   },
   "/luxury-tours": {
@@ -138,7 +138,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "ru": [
       "Индивидуальные VIP-туры по Египту",
       "Откройте частные поездки из Хургады: Луксор и Каир, прогулки на частной яхте по Красному морю и приключения в пустыне."
-    ]
+    ],
     "it": ["Tour privati di lusso in Egitto", "Scopri esperienze private da Hurghada, inclusi tour a Luxor e al Cairo, crociere private sul Mar Rosso e avventure nel deserto."]
   },
   "/ai-trip-planner": {
