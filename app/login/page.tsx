@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { frenchHomeText } from "@/lib/frenchHomeCopy";
 import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
+import { italianHomeText } from "@/lib/italianHomeCopy";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,24 +24,25 @@ export default function LoginPage() {
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isItalian, setIsItalian] = useState(false);
 
   useEffect(() => {
     try {
       const language = window.localStorage.getItem("via-blue-language");
       setIsGerman(language === "de");
-      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru");
+      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it");
     } catch {
       // Keep English as the safe fallback.
     }
     const handleLanguageChange = (event: Event) => {
-      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru">).detail;
-      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); }
+      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru" | "it">).detail;
+      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru" || next === "it") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); setIsItalian(next === "it"); }
     };
     window.addEventListener("via-blue-language-change", handleLanguageChange);
     return () => window.removeEventListener("via-blue-language-change", handleLanguageChange);
   }, []);
 
-  const text = (en: string, de: string) => isGerman ? de : isFrench ? frenchHomeText(en) : isRomanian ? romanianHomeText(en) : isRussian ? russianHomeText(en) : en;
+  const text = (en: string, de: string) => isGerman ? de : isFrench ? frenchHomeText(en) : isRomanian ? romanianHomeText(en) : isRussian ? russianHomeText(en) : isItalian ? italianHomeText(en) : en;
   const translateMessage = (value: string) => {
     const messages: Record<string, string> = {
       "We couldn’t complete this request. Please check your details and try again.": "Die Anfrage konnte nicht abgeschlossen werden. Bitte überprüfe deine Angaben und versuche es erneut.",
