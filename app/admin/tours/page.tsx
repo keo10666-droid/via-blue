@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
+import { italianAdminText } from "@/lib/italianAdminCopy";
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "@/lib/supabaseAdmin";
 import { tours, tourCategories } from "@/data/tours";
@@ -22,11 +23,13 @@ async function requireAdmin() {
 
 export default async function AdminToursPage({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin();
+  const isItalian = (await cookies()).get("via-blue-language")?.value === "it";
+  const adminT = (value: string) => isItalian ? italianAdminText(value) : value;
   const params = await searchParams;
   const searchQuery = (params.q ?? "").trim().toLowerCase();
   const supabase = createSupabaseAdminClient();
   if (!supabase) {
-    return <main className="min-h-screen bg-slate-50 p-6 text-slate-900"><div className="mx-auto max-w-4xl rounded-2xl bg-white p-8"><h1 className="text-2xl font-bold">Tours & Experiences</h1><p className="mt-3 text-red-600">Database connection is not configured. Check the server-side Supabase admin key in Vercel.</p><Link className="mt-5 inline-block text-blue-700 underline" href="/admin">Back to dashboard</Link></div></main>;
+    return <main className="min-h-screen bg-slate-50 p-6 text-slate-900"><div className="mx-auto max-w-4xl rounded-2xl bg-white p-8"><h1 className="text-2xl font-bold">Tours & Experiences</h1><p className="mt-3 text-red-600">Database connection is not configured. Check the server-side Supabase admin key in Vercel.</p><Link className="mt-5 inline-block text-blue-700 underline" href="/admin">{''}{adminT("Back to dashboard")}{''}</Link></div></main>;
   }
 
   const { data, error } = await supabase.from("tour_catalog_overrides").select("slug,category,name,description,image,price,child_price,infant_price,available,pricing_options");
@@ -70,7 +73,7 @@ export default async function AdminToursPage({ searchParams }: { searchParams: S
           <h2 className="text-xl font-extrabold text-blue-950">Add a new tour</h2>
           <p className="mt-1 text-sm text-slate-500">Create a new experience with its category, image, description, and prices.</p>
           <form action={createCustomTour} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <label className="text-xs font-bold text-slate-500">Tour name<input name="name" required maxLength={120} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" placeholder="e.g. Sunset Boat Trip" /></label>
+            <label className="text-xs font-bold text-slate-500">{''}{adminT("Tour name")}{''}<input name="name" required maxLength={120} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" placeholder="e.g. Sunset Boat Trip" /></label>
             <label className="text-xs font-bold text-slate-500">URL slug<input name="slug" required maxLength={120} pattern="[a-z0-9]+(-[a-z0-9]+)*" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" placeholder="sunset-boat-trip" /></label>
             <label className="text-xs font-bold text-slate-500">Category<select name="category" required defaultValue="islands-boat-trips" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900">{Object.entries(tourCategories).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
             <label className="text-xs font-bold text-slate-500">Cover image path or HTTPS URL<input name="image" required maxLength={500} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" placeholder="/tours/my-tour.webp" /></label><label className="text-xs font-bold text-slate-500">Upload gallery photos<input name="gallery_uploads" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-blue-900" /><span className="mt-1 block font-normal text-slate-400">Up to 10 images, 8 MB each.</span></label>
@@ -102,7 +105,7 @@ export default async function AdminToursPage({ searchParams }: { searchParams: S
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="min-w-0 lg:max-w-[280px]"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{tourCategories[tour.category]}</p><h2 className="mt-1 text-lg font-extrabold text-blue-950">{name}</h2><div className="mt-2 flex flex-wrap items-center gap-2"><p className="text-xs text-slate-400">/{tour.slug}</p><CopyReviewLink slug={tour.slug} /></div></div>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:min-w-[610px]">
-                    <label className="text-xs font-bold text-slate-500">Tour name<input name="name" type="text" maxLength={120} required defaultValue={tour.name} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-orange-400" /></label>
+                    <label className="text-xs font-bold text-slate-500">{''}{adminT("Tour name")}{''}<input name="name" type="text" maxLength={120} required defaultValue={tour.name} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-orange-400" /></label>
                     <label className="text-xs font-bold text-slate-500">Image path or URL<input name="image" type="text" maxLength={500} required defaultValue={image} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-orange-400" /></label>
                     <label className="col-span-full text-xs font-bold text-slate-500">Short description<textarea name="description" maxLength={1500} required defaultValue={description} rows={3} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-orange-400" /></label>
                     <label className="col-span-full text-xs font-bold text-slate-500">Upload gallery photos<input name="gallery_uploads" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-blue-900" /><span className="mt-1 block font-normal text-slate-400">Choose up to 10 images (8 MB each); they are added when you save.</span></label><div className="col-span-full"><GalleryImageEditor images={galleryImages} /></div>
@@ -114,7 +117,7 @@ export default async function AdminToursPage({ searchParams }: { searchParams: S
                     {cairoOptions && <fieldset className="col-span-full rounded-xl border border-blue-100 bg-blue-50/50 p-4"><legend className="px-2 text-sm font-extrabold text-blue-950">Cairo booking prices (€)</legend><p className="mb-3 text-xs text-slate-500">Set prices for each museum and transport option. These control the booking total.</p><div className="grid gap-4 sm:grid-cols-2">{(["oldMuseum", "newMuseum"] as const).map((museum) => <div key={museum} className="rounded-lg border border-slate-200 bg-white p-3"><h3 className="mb-2 font-bold text-blue-950">{museum === "oldMuseum" ? "Old Museum" : "New Museum"}</h3><div className="grid gap-3">{(["bus", "van"] as const).map((vehicle) => <div key={vehicle}><p className="mb-1 text-xs font-bold capitalize text-slate-600">{vehicle}</p><div className="grid grid-cols-3 gap-2">{(["adult", "child", "infant"] as const).map((kind) => <label key={kind} className="text-[11px] font-semibold text-slate-500">{kind}<input name={`pricing_cairo_${museum}_${vehicle}_${kind}`} type="number" min="0" max="100000" step="0.01" required defaultValue={cairoOptions[museum][vehicle][kind === "adult" ? "adultPrice" : kind === "child" ? "childPrice" : "infantPrice"]} className="mt-1 w-full rounded-md border border-slate-200 px-2 py-2 text-sm text-slate-900" /></label>)}</div></div>)}</div></div>)}</div></fieldset>}
                   </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4"><span className={`text-xs font-semibold ${saved ? "text-emerald-700" : "text-slate-400"}`}>{saved ? "Custom pricing saved" : "Using current website price"}</span><button type="submit" className="rounded-xl bg-blue-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800">Save changes</button></div>
+                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4"><span className={`text-xs font-semibold ${saved ? "text-emerald-700" : "text-slate-400"}`}>{saved ? "Custom pricing saved" : "Using current website price"}</span><button type="submit" className="rounded-xl bg-blue-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800">{''}{adminT("Save changes")}{''}</button></div>
               </form>
             );
           })}
@@ -123,7 +126,7 @@ export default async function AdminToursPage({ searchParams }: { searchParams: S
               <input type="hidden" name="slug" value={tour.slug} />
               <div className="mb-3 flex flex-wrap items-center gap-2"><p className="text-xs font-bold uppercase tracking-wider text-orange-600">Custom tour · {tourCategories[tour.category as keyof typeof tourCategories] ?? tour.category} · /{tour.slug}</p><CopyReviewLink slug={tour.slug} /></div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <label className="text-xs font-bold text-slate-500">Tour name<input name="name" required maxLength={120} defaultValue={tour.name ?? ""} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" /></label>
+                <label className="text-xs font-bold text-slate-500">{''}{adminT("Tour name")}{''}<input name="name" required maxLength={120} defaultValue={tour.name ?? ""} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" /></label>
                 <label className="text-xs font-bold text-slate-500">Image path or HTTPS URL<input name="image" required maxLength={500} defaultValue={tour.image ?? ""} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" /></label>
                 <label className="text-xs font-bold text-slate-500">Adult (€)<input name="price" type="number" min="0" max="100000" step="0.01" required defaultValue={tour.price} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" /></label>
                 <label className="text-xs font-bold text-slate-500">Child (€)<input name="child_price" type="number" min="0" max="100000" step="0.01" required defaultValue={tour.child_price} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900" /></label>
