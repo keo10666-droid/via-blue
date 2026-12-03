@@ -140,7 +140,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ThingsToDoInHurghadaPage() {
   const seo = await getLocalizedSeo("/things-to-do-in-hurghada");
-  const t = copy[seo.locale];
+  const t = copy[seo.locale as keyof typeof copy] ?? copy.en;
   const localizedHref = (path: string) => seo.locale === "en" ? path : `/${seo.locale}${path === "/" ? "" : path}`;
   const tourBySlug = new Map(tourList.filter((tour) => tour.available).map((tour) => [tour.slug, tour]));
   const sectionCopy = [
