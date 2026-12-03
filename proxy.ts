@@ -35,7 +35,9 @@ export function proxy(request: NextRequest) {
   if (excluded.some((path) => internalPath === path || internalPath.startsWith(path + "/"))) {
     const target = request.nextUrl.clone();
     target.pathname = internalPath;
-    return NextResponse.redirect(target);
+    const response = NextResponse.redirect(target);
+    response.cookies.set("via-blue-language", locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    return response;
   }
   const target = request.nextUrl.clone();
   target.pathname = internalPath === "/" ? "/" : internalPath;
