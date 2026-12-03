@@ -44,8 +44,8 @@ export default async function AdminReviewsPage({
     return (
       <main className="min-h-screen bg-slate-50 p-6">
         <div className="mx-auto max-w-3xl rounded-3xl border border-orange-200 bg-white p-8">
-          <h1 className="text-2xl font-extrabold text-blue-950">Reviews are not connected</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-600">Configure the server-side Supabase admin key in Vercel before managing reviews.</p>
+          <h1 className="text-2xl font-extrabold text-blue-950">{adminT("Reviews are not connected")}</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">{adminT("Configure the server-side Supabase admin key in Vercel before managing reviews.")}</p>
           <a href="/admin" className="mt-5 inline-block text-sm font-bold text-blue-800">{adminT("Back to dashboard")}</a>
         </div>
       </main>
@@ -65,24 +65,24 @@ export default async function AdminReviewsPage({
       <header className="border-b border-slate-200 bg-white px-4 py-5 sm:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <div>
-            <a href="/admin" className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-blue-900"><ArrowLeft size={15} /> Admin overview</a>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl">Customer reviews</h1>
-            <p className="mt-1 text-sm text-slate-500">Choose which reviews are visible on the public website.</p>
+            <a href="/admin" className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-blue-900"><ArrowLeft size={15} /> {adminT("Admin overview")}</a>
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl">{adminT("Customer reviews")}</h1>
+            <p className="mt-1 text-sm text-slate-500">{adminT("Choose which reviews are visible on the public website.")}</p>
           </div>
           <form action={logoutAdmin}><button className="rounded-xl bg-blue-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900" type="submit">{adminT("Log out")}</button></form>
         </div>
       </header>
 
       <div className="mx-auto max-w-6xl space-y-5 px-4 py-7 sm:px-8">
-        {params.saved && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">Review visibility updated.</div>}
+        {params.saved && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{adminT("Review visibility updated.")}</div>}
         {params.error && <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{params.error === "connection" ? "Supabase admin connection is not configured." : params.error === "invalid" ? "The review details were invalid." : "Could not save this change. Please try again."}</div>}
-        {error && <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">Could not load reviews. Check the database connection and permissions.</div>}
+        {error && <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{adminT("Could not load reviews. Check the database connection and permissions.")}</div>}
 
         {reviews.length === 0 && !error ? (
           <div className="rounded-3xl border border-slate-200 bg-white px-6 py-16 text-center">
             <MessageSquareText size={28} className="mx-auto text-slate-300" />
-            <h2 className="mt-4 text-lg font-extrabold text-slate-900">No reviews in the database yet</h2>
-            <p className="mt-2 text-sm text-slate-500">Customer reviews will appear here when they are stored in Supabase.</p>
+            <h2 className="mt-4 text-lg font-extrabold text-slate-900">{adminT("No reviews in the database yet")}</h2>
+            <p className="mt-2 text-sm text-slate-500">{adminT("Customer reviews will appear here when they are stored in Supabase.")}</p>
           </div>
         ) : (
           <div className="space-y-3">
