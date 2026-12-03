@@ -127,6 +127,11 @@ const values: Record<string, string> = {
   "Snorkeling Trip": "Escursione di snorkeling",
   "Diving Sea Trip": "Escursione subacquea",
   "Adventure": "Avventura",
+  "Island": "Isola",
+  "Private Boat": "Barca privata",
+  "Private Buggy Safari": "Safari privato in buggy",
+  "Private Quad Safari": "Safari privato in quad",
+  "3 Hours": "3 ore",
 };
 
 export function italianTourCopy(slug: string, field: "name" | "description", fallback: string): string {
