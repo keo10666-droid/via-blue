@@ -514,6 +514,8 @@ const italianCopy: Record<string, string> = {
   "Explore Private Experiences": "Scopri le esperienze private",
   "Prefer complete flexibility or have a special request? Our private experiences can be tailored around your schedule and preferences.": "Desideri la massima flessibilità o hai una richiesta speciale? Le nostre esperienze private possono essere personalizzate in base ai tuoi orari e alle tue preferenze.",
   "Request a Tailored Experience": "Richiedi un'esperienza su misura",
+  "Duration": "Durata",
+  "We'll use your details only to respond to your enquiry": "Useremo i tuoi dati solo per rispondere alla tua richiesta",
 };
 
 export function italianHomeText(value: string): string {
