@@ -1266,13 +1266,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!tour) return { title: "Luxury Tour Not Found", robots: { index: false, follow: false } };
 
   const locale = seo.locale;
-  const localizedName = locale === "en" ? tour.name : luxurySeoNames[locale]?.[slug as LuxuryTourSlug] ?? tour.name;
+  const localizedName = locale === "en" || locale === "it" ? tour.name : luxurySeoNames[locale]?.[slug as LuxuryTourSlug] ?? tour.name;
   const title = locale === "en" ? `${tour.name} in Egypt`
     : locale === "de" ? `${localizedName} in Ägypten`
     : locale === "fr" ? `${localizedName} en Égypte`
     : locale === "ro" ? `${localizedName} în Egipt`
     : `${localizedName} в Египте`;
-  const description = locale === "en" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
+  const description = locale === "en" || locale === "it" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
   const canonical = alternates.canonical;
   const ogLocale = locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "ro" ? "ro_RO" : locale === "ru" ? "ru_RU" : "en_US";
   return {
