@@ -28,7 +28,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     try {
-      const language = window.localStorage.getItem("via-blue-language");
+      const language = window.localStorage.getItem("via-blue-language") || document.cookie.split("; ").find((item) => item.startsWith("via-blue-language="))?.split("=")[1] || "en";
       setIsGerman(language === "de");
       setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it");
       if (language === "it") document.documentElement.lang = "it";
