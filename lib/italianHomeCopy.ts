@@ -593,6 +593,10 @@ const italianCopy: Record<string, string> = {
   "Anything else we should know": "C'è qualcos'altro che dovremmo sapere?",
   "Confirm Booking Request": "Conferma richiesta di prenotazione",
   "Your booking request will be sent securely to our reservations team.": "La tua richiesta di prenotazione sarà inviata in modo sicuro al nostro team prenotazioni.",
+  "Step 02": "Passaggio 02",
+  "Step 03": "Passaggio 03",
+  "Step 04": "Passaggio 04",
+  "Step 05": "Passaggio 05",
 };
 
 export function italianHomeText(value: string): string {
