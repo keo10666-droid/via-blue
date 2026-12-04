@@ -994,6 +994,11 @@ const italianCopy: Record<string, string> = {
   "Password Updated": "Password aggiornata",
   "Enter the 6-digit password reset code we sent to ": "Inserisci il codice di reimpostazione della password di 6 cifre che abbiamo inviato a ",
   "Experiences built around Hurghada": "Esperienze pensate per Hurghada",
+  "Egypt Tours & Excursions": "Escursioni e tour in Egitto",
+  "Family & Attractions": "Famiglia e attrazioni",
+  "Hurghada excursions": "Escursioni a Hurghada",
+  "Hurghada tours": "Tour di Hurghada",
+  "Red Sea tours": "Tour sul Mar Rosso",
 };
 
 export function italianHomeText(value: string): string {
