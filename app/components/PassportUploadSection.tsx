@@ -93,6 +93,20 @@ const copy: Record<Locale, {
     totalTooLarge: "Fișierele sunt prea mari în total. Alege fișiere mai mici (maximum 3,7 MB în total).",
     optimizing: "Se pregătește fișierul…",
   },
+  it: {
+    title: "Documenti del passaporto",
+    subtitle: "Carica una copia chiara del passaporto per ogni viaggiatore",
+    passenger: "Passeggero",
+    upload: "Scegli il file del passaporto",
+    replace: "Sostituisci file",
+    accepted: "JPG, PNG o PDF · Massimo 1,2 MB per file",
+    privacy: "I passaporti vengono inviati direttamente a Via Blue via e-mail e non vengono salvati nel nostro database o archivio file.",
+    required: "È richiesta una copia del passaporto per questo passeggero.",
+    invalid: "Scegli un file JPG, PNG o PDF.",
+    fileTooLarge: "Il file è troppo grande. La dimensione massima è 1,2 MB.",
+    totalTooLarge: "I file sono troppo grandi nel complesso. Scegli file più piccoli (massimo 3,7 MB in totale).",
+    optimizing: "Preparazione del file…",
+  },
   ru: {
     title: "Паспортные документы",
     subtitle: "Загрузите чёткую копию паспорта каждого путешественника",
@@ -157,7 +171,7 @@ export default function PassportUploadSection({
 }: Props) {
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [uploadError, setUploadError] = useState("");
-  const t = copy[locale === "it" ? "en" : locale];
+  const t = copy[locale];
   const selectedCount = Array.from({ length: passengerCount }, (_, index) => files[index])
     .filter(Boolean).length;
 
@@ -224,7 +238,7 @@ export default function PassportUploadSection({
         </div>
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-600">
           <span className="text-[#0b2b5c]">{selectedCount}/{passengerCount}</span>
-          <span>{locale === "ru" ? "пассажиров" : locale === "fr" ? "voyageurs" : locale === "de" ? "Reisende" : locale === "ro" ? "pasageri" : "passengers"}</span>
+          <span>{locale === "ru" ? "пассажиров" : locale === "fr" ? "voyageurs" : locale === "de" ? "Reisende" : locale === "ro" ? "pasageri" : locale === "it" ? "passeggeri" : "passengers"}</span>
         </div>
       </div>
 
@@ -241,11 +255,11 @@ export default function PassportUploadSection({
                 {file ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
                     <CheckCircle2 className="h-4 w-4" />
-                    {locale === "ru" ? "Готово" : locale === "fr" ? "Ajouté" : locale === "de" ? "Hinzugefügt" : locale === "ro" ? "Adăugat" : "Added"}
+                    {locale === "ru" ? "Готово" : locale === "fr" ? "Ajouté" : locale === "de" ? "Hinzugefügt" : locale === "ro" ? "Adăugat" : locale === "it" ? "Caricato" : "Added"}
                   </span>
                 ) : (
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    {locale === "ru" ? "Обязательно" : locale === "fr" ? "Obligatoire" : locale === "de" ? "Erforderlich" : locale === "ro" ? "Obligatoriu" : "Required"}
+                    {locale === "ru" ? "Обязательно" : locale === "fr" ? "Obligatoire" : locale === "de" ? "Erforderlich" : locale === "ro" ? "Obligatoriu" : locale === "it" ? "Obbligatorio" : "Required"}
                   </span>
                 )}
               </div>
@@ -288,7 +302,7 @@ export default function PassportUploadSection({
                   className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 transition hover:text-red-600"
                 >
                   <X className="h-3.5 w-3.5" />
-                  {locale === "ru" ? "Удалить" : locale === "fr" ? "Supprimer" : locale === "de" ? "Entfernen" : locale === "ro" ? "Elimină" : "Remove"}
+                  {locale === "ru" ? "Удалить" : locale === "fr" ? "Supprimer" : locale === "de" ? "Entfernen" : locale === "ro" ? "Elimină" : locale === "it" ? "Rimuovi" : "Remove"}
                 </button>
               )}
 
