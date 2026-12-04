@@ -937,6 +937,22 @@ const italianCopy: Record<string, string> = {
   "Thank you! Your review has been submitted and is awaiting moderation": "Grazie! La tua recensione è stata inviata ed è in attesa di moderazione",
   "Please enter your name and review": "Inserisci il tuo nome e la tua recensione",
   "Please choose a star rating": "Seleziona una valutazione in stelle",
+  "d": "g",
+  "Via Blue Experiences": "Esperienze Via Blue",
+  "Experience the Red Sea": "Vivi il Mar Rosso",
+  "Explore hand-picked boat trips, island escapes, snorkeling adventures, water activities, desert experiences and unforgettable Egypt excursions": "Scopri gite in barca selezionate, isole da sogno, avventure di snorkeling, attività acquatiche, esperienze nel deserto ed escursioni indimenticabili in Egitto",
+  "Explore experiences": "Scopri le esperienze",
+  "Find your next escape": "Trova la tua prossima avventura",
+  "Swipe to explore": "Scorri per esplorare",
+  "Explore Category": "Esplora la categoria",
+  "Find the perfect experience for your Hurghada holiday and make your time in the Red Sea unforgettable": "Trova l'esperienza perfetta per la tua vacanza a Hurghada e rendi indimenticabile il tuo soggiorno sul Mar Rosso",
+  "Currently unavailable": "Attualmente non disponibile",
+  "On request": "Su richiesta",
+  "New experiences are being added soon. Explore another category to discover more of Hurghada.": "Presto aggiungeremo nuove esperienze. Esplora un'altra categoria per scoprire di più su Hurghada.",
+  "Can't Decide?": "Non sai cosa scegliere?",
+  "Find the perfect experience for your holiday": "Trova l'esperienza perfetta per la tua vacanza",
+  "Browse all our experiences and choose what fits your time, budget and holiday plans": "Esplora tutte le nostre esperienze e scegli quella più adatta al tuo tempo, budget e programma di vacanza",
+  "Back to Tours": "Torna alle escursioni",
 };
 
 export function italianHomeText(value: string): string {
