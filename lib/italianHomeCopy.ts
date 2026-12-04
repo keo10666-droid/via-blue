@@ -993,6 +993,7 @@ const italianCopy: Record<string, string> = {
   "Back to login": "Torna all'accesso",
   "Password Updated": "Password aggiornata",
   "Enter the 6-digit password reset code we sent to ": "Inserisci il codice di reimpostazione della password di 6 cifre che abbiamo inviato a ",
+  "Experiences built around Hurghada": "Esperienze pensate per Hurghada",
 };
 
 export function italianHomeText(value: string): string {
