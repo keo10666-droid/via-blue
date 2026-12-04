@@ -953,6 +953,23 @@ const italianCopy: Record<string, string> = {
   "Find the perfect experience for your holiday": "Trova l'esperienza perfetta per la tua vacanza",
   "Browse all our experiences and choose what fits your time, budget and holiday plans": "Esplora tutte le nostre esperienze e scegli quella più adatta al tuo tempo, budget e programma di vacanza",
   "Back to Tours": "Torna alle escursioni",
+  "Please select a JPG, PNG, WebP or GIF image": "Seleziona un'immagine JPG, PNG, WebP o GIF",
+  "Image size must be 5 MB or smaller": "L'immagine deve avere una dimensione massima di 5 MB",
+  "Each memory image must be 5 MB or smaller": "Ogni foto dei ricordi deve avere una dimensione massima di 5 MB",
+  "Please choose a photo first": "Seleziona prima una foto",
+  "You have reached the maximum of 25 travel memories": "Hai raggiunto il limite massimo di 25 ricordi di viaggio",
+  "Could not upload your profile photo. Please try again.": "Impossibile caricare la foto del profilo. Riprova.",
+  "Your profile could not be saved. Please try again.": "Impossibile salvare il profilo. Riprova.",
+  "Your email address could not be updated. Please try again.": "Impossibile aggiornare l'indirizzo email. Riprova.",
+  "Could not upload this travel memory. Please try again.": "Impossibile caricare questo ricordo di viaggio. Riprova.",
+  "Could not save this memory. Please try again.": "Impossibile salvare questo ricordo. Riprova.",
+  "Your travel memory has been added": "Il tuo ricordo di viaggio è stato aggiunto",
+  "Are you sure you want to delete this travel memory?": "Vuoi davvero eliminare questo ricordo di viaggio?",
+  "Could not delete this memory. Please try again.": "Impossibile eliminare questo ricordo. Riprova.",
+  "Travel memory deleted": "Ricordo di viaggio eliminato",
+  "Could not delete this memory": "Impossibile eliminare questo ricordo",
+  "Your profile has been saved": "Il tuo profilo è stato salvato",
+  " Please check your email to confirm the new address": " Controlla la tua email per confermare il nuovo indirizzo",
 };
 
 export function italianHomeText(value: string): string {
