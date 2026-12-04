@@ -43,6 +43,15 @@ const tours: Record<string, ItalianTourCopy> = {
   "hurghada-city-tour": { name: "Tour della città di Hurghada", description: "Scopri i luoghi più importanti e la vita locale di Hurghada." },
   "cairo-over-day": { name: "Escursione giornaliera al Cairo", description: "Scopri le attrazioni più famose del Cairo con un'escursione di un'intera giornata." },
   "luxor-over-day": { name: "Escursione giornaliera a Luxor", description: "Scopri i magnifici templi e i tesori dell'antico Egitto a Luxor." },
+  "cairo-over-night": { name: "Escursione di due giorni al Cairo", description: "Scopri il Cairo con un ritmo rilassato: le Piramidi di Giza, la Sfinge, il Museo Egizio, la Cittadella di Saladino e un pernottamento nella capitale egiziana." },
+  "luxor-over-night": { name: "Escursione di due giorni a Luxor", description: "Scopri gli antichi tesori di Luxor in due giorni, con pernottamento e visite alla riva orientale e occidentale." },
+  "hot-air-balloon": { name: "Volo in mongolfiera", description: "Vivi un indimenticabile volo in mongolfiera all'alba sopra Luxor e ammira dall'alto i monumenti antichi, la Valle del Nilo e il paesaggio circostante." },
+  "aqua-park": { name: "Parco acquatico", description: "Trascorri una giornata divertente in un parco acquatico a Hurghada, tra scivoli emozionanti, piscine e attività per tutta la famiglia." },
+  "aquarium": { name: "Grand Aquarium di Hurghada", description: "Scopri l'affascinante mondo sottomarino del Mar Rosso al Grand Aquarium di Hurghada, con fauna marina, tunnel subacqueo in vetro, area della foresta pluviale e attrazioni per famiglie." },
+  "sand-city": { name: "Sand City Hurghada", description: "Esplora il mondo dell'arte sulla sabbia a Sand City Hurghada, con imponenti sculture ispirate alle civiltà antiche, alla mitologia, alla storia, ai film e ai personaggi dei cartoni animati." },
+  "mini-egypt-park": { name: "Mini Egypt Park", description: "Scopri in miniatura i monumenti più famosi dell'Egitto al Mini Egypt Park, con oltre 55 modelli dettagliati in un'attrazione all'aperto divertente ed educativa." },
+  "hurghada-museum": { name: "Museo di Hurghada", description: "Scopri la storia, l'arte e i reperti dell'antico Egitto al Museo di Hurghada." },
+  "spa-massage": { name: "Pacchetto spa e massaggi a Hurghada", description: "Goditi un'esperienza rilassante in una spa a Hurghada con sauna, bagno turco, jacuzzi, bagno turco o marocchino e massaggio completo." },
 };
 
 const values: Record<string, string> = {
