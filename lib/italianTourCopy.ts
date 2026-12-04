@@ -1441,6 +1441,20 @@ const values: Record<string, string> = {
   "Separate facilities are available for men and women.": "Sono disponibili aree separate per uomini e donne.",
   "Female sections are served by female specialists.": "Le aree femminili sono gestite da operatrici specializzate.",
   "Bring swimwear and comfortable flip-flops.": "Porta costume da bagno e comode ciabatte.",
+  "5-minute session: A short experience with basic interaction for one person.": "Sessione di 5 minuti: breve esperienza con interazione di base per una persona.",
+  "10-minute session: Extended swimming, interaction and Dolphin Tow; it may be shared between two people.": "Sessione di 10 minuti: più tempo per nuotare, interagire e provare il Dolphin Tow; può essere condivisa da due persone.",
+  "15-minute session: A dedicated session suitable for families or groups.": "Sessione di 15 minuti: sessione dedicata, adatta a famiglie o gruppi.",
+  "5-minute session: A quick experience with basic dolphin interaction for one person.": "Sessione di 5 minuti: esperienza breve con interazione di base con un delfino per una persona.",
+  "10-minute session: More time for swimming, Dolphin Tow and interaction; the session can be shared between two people.": "Sessione di 10 minuti: più tempo per nuotare, provare il Dolphin Tow e interagire; può essere condivisa da due persone.",
+  "15-minute session: A dedicated session suitable for families or groups to enjoy the experience together.": "Sessione di 15 minuti: sessione dedicata per permettere a famiglie o gruppi di vivere insieme l'esperienza.",
+  "The experience can be booked separately or directly after the main Dolphin Show.": "L'esperienza può essere prenotata separatamente o subito dopo lo spettacolo principale dei delfini.",
+  "Wear comfortable closed shoes suitable for desert activities.": "Indossa scarpe chiuse e comode, adatte alle attività nel deserto.",
+  "The itinerary may vary slightly depending on weather and desert conditions.": "L'itinerario può variare leggermente in base alle condizioni meteorologiche e del deserto.",
+  "Wear comfortable closed shoes.": "Indossa scarpe chiuse e comode.",
+  "Ladies can use provided abayas when visiting the mosque.": "Durante la visita alla moschea, le signore possono utilizzare gli abaya forniti.",
+  "The exact museum and shopping stops depend on the selected booking package and available time.": "Le soste esatte al museo e per lo shopping dipendono dal pacchetto prenotato e dal tempo disponibile.",
+  "The optional alabaster factory or souvenir stop depends on the selected package and available time.": "La sosta facoltativa alla fabbrica di alabastro o al centro souvenir dipende dal pacchetto scelto e dal tempo disponibile.",
+  "The exact hotel, museum and sightseeing schedule depends on the selected package.": "Il programma esatto di hotel, musei e visite turistiche dipende dal pacchetto selezionato.",
 };
 
 export function italianTourCopy(slug: string, field: "name" | "description", fallback: string): string {
