@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 
-type Locale = "en" | "de" | "fr" | "ro" | "ru";
+type Locale = "en" | "de" | "fr" | "ro" | "ru" | "it";
 
 type Props = {
   passengerCount: number;
@@ -157,7 +157,7 @@ export default function PassportUploadSection({
 }: Props) {
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [uploadError, setUploadError] = useState("");
-  const t = copy[locale];
+  const t = copy[locale === "it" ? "en" : locale];
   const selectedCount = Array.from({ length: passengerCount }, (_, index) => files[index])
     .filter(Boolean).length;
 
