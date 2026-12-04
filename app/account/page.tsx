@@ -230,6 +230,8 @@ function translateAccountMessage(message: string) {
     return Object.entries(translations).reduce((text, [english, romanian]) => text.split(english).join(romanian), message);
   }
 
+  if (language === "it") return italianHomeText(message);
+
   if (language !== "de") return message;
 
   const translations: Record<string, string> = {
