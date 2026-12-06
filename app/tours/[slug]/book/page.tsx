@@ -281,6 +281,7 @@ const [selectedMuseum, setSelectedMuseum] =
   useState<"oldMuseum" | "newMuseum">("oldMuseum");
 
   const [notes, setNotes] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [passportFiles, setPassportFiles] = useState<Array<File | null>>([]);
   const [guideLanguage, setGuideLanguage] = useState("");
   const [promoCode, setPromoCode] = useState("");
@@ -658,6 +659,7 @@ const selectedCairoVehicleOption =
     isDateValid &&
     allChildAgesSet &&
     allInfantAgesSet &&
+    termsAccepted &&
     (!passportRequired || (isPassportsValid && Boolean(guideLanguage)));
 
   const inputClass = (
@@ -746,6 +748,8 @@ Children: ${children}
 Infants: ${infants}
 
 Total Guests: ${totalGuests}
+
+Booking Terms Accepted: ${termsAccepted ? "Yes" : "No"}
 
 Lion Photo with the Lion: ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : "Not selected"}
 
@@ -2389,6 +2393,28 @@ ${notes.trim() || "-"}
                 className={inputClass(false)}
               />
 
+            </div>
+
+            <div className={`mb-6 rounded-2xl border p-4 ${submitAttempted && !termsAccepted ? "border-red-300 bg-red-50" : "border-slate-200 bg-slate-50"}`}>
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={termsAccepted}
+                  onChange={(event) => setTermsAccepted(event.target.checked)}
+                  className="mt-1 h-5 w-5 shrink-0 accent-[#071a36]"
+                />
+                <span>
+                  {isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
+                  <a href={(window.location.pathname.match(/^\/(de|fr|ru|it|ro|pl)\//)?.[1] ? `/${window.location.pathname.match(/^\/(de|fr|ru|it|ro|pl)\//)?.[1]}` : "") + "/booking-terms"} target="_blank" rel="noopener noreferrer" className="font-extrabold text-[#071a36] underline underline-offset-4 hover:text-orange-600">
+                    {isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
+                  </a>
+                </span>
+              </label>
+              {submitAttempted && !termsAccepted && (
+                <p className="mt-2 text-sm font-semibold text-red-600">
+                  {isGerman ? "Bitte akzeptieren Sie die Buchungsbedingungen." : isFrench ? "Veuillez accepter les conditions de réservation." : isRomanian ? "Vă rugăm să acceptați termenii rezervării." : isRussian ? "Пожалуйста, примите условия бронирования." : isItalian ? "Accetta i termini e le condizioni di prenotazione." : "Please accept the booking terms to continue."}
+                </p>
+              )}
             </div>
 
             {submitAttempted &&
