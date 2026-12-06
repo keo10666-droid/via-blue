@@ -465,6 +465,7 @@ function ToursPageContent() {
 
   const categoryCarouselRef = useRef<HTMLDivElement | null>(null);
   const categoryScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const categoryScrollFrameRef = useRef<number | null>(null);
   const repeatedCategoryKeys = [...categoryKeys, ...categoryKeys, ...categoryKeys];
 
   useEffect(() => {
@@ -476,38 +477,60 @@ function ToursPageContent() {
   }, []);
 
   const syncCategoryFromScroll = () => {
-    if (categoryScrollTimerRef.current) clearTimeout(categoryScrollTimerRef.current);
-    categoryScrollTimerRef.current = setTimeout(() => {
     const el = categoryCarouselRef.current;
     if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLButtonElement>("[data-carousel-index]"));
-    const center = el.getBoundingClientRect().left + el.clientWidth / 2;
-    let nearest = 0;
-    let distance = Infinity;
-    items.forEach((item, index) => {
-      const rect = item.getBoundingClientRect();
-      const d = Math.abs(rect.left + rect.width / 2 - center);
-      if (d < distance) { distance = d; nearest = index; }
-    });
-    const count = categoryKeys.length;
-    const category = categoryKeys[nearest % count];
-    startCategoryTransition(() => {
-      setActiveCategory((current) => current === category ? current : category);
-    });
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("category") !== category) {
-      params.set("category", category);
-      window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+
+    // Read the centered item once per animation frame; avoid measuring every button.
+    if (categoryScrollFrameRef.current === null) {
+      categoryScrollFrameRef.current = window.requestAnimationFrame(() => {
+        categoryScrollFrameRef.current = null;
+        const first = el.querySelector<HTMLButtonElement>('[data-carousel-index="0"]');
+        const second = el.querySelector<HTMLButtonElement>('[data-carousel-index="1"]');
+        if (!first || !second) return;
+
+        const itemWidth = first.offsetWidth;
+        const itemStep = second.offsetLeft - first.offsetLeft;
+        if (!itemStep) return;
+
+        const centeredPosition = el.scrollLeft + el.clientWidth / 2;
+        const nearest = Math.max(
+          0,
+          Math.min(
+            repeatedCategoryKeys.length - 1,
+            Math.round((centeredPosition - first.offsetLeft - itemWidth / 2) / itemStep)
+          )
+        );
+        const category = categoryKeys[nearest % categoryKeys.length];
+
+        // Update the visible category immediately while the user is swiping.
+        setActiveCategory((current) => current === category ? current : category);
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("category") !== category) {
+          params.set("category", category);
+          window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+        }
+
+        // Only do the invisible loop reset after scrolling has settled.
+        if (categoryScrollTimerRef.current) clearTimeout(categoryScrollTimerRef.current);
+        categoryScrollTimerRef.current = setTimeout(() => {
+          const currentEl = categoryCarouselRef.current;
+          if (!currentEl) return;
+          const currentItems = currentEl.querySelectorAll<HTMLButtonElement>("[data-carousel-index]");
+          if (nearest < categoryKeys.length || nearest >= categoryKeys.length * 2) {
+            const target = currentItems[categoryKeys.length + (nearest % categoryKeys.length)];
+            if (target) {
+              currentEl.scrollLeft = target.offsetLeft - (currentEl.clientWidth - target.offsetWidth) / 2;
+            }
+          }
+        }, 120);
+      });
     }
-    if (nearest < count || nearest >= count * 2) {
-      const target = items[count + (nearest % count)];
-      if (target) el.scrollLeft = target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2;
-    }
-    }, 140);
   };
 
   useEffect(() => () => {
     if (categoryScrollTimerRef.current) clearTimeout(categoryScrollTimerRef.current);
+    if (categoryScrollFrameRef.current !== null) cancelAnimationFrame(categoryScrollFrameRef.current);
   }, []);
 
   const [tourOverrides, setTourOverrides] = useState<Record<string, {
