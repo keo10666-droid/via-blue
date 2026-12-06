@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSiteLocale } from "./LocaleProvider";
 
@@ -290,6 +291,7 @@ export default function BookingForm({
   const [children, setChildren] = useState("0");
   const [infants, setInfants] = useState("0");
   const [notes, setNotes] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [childrenAgeValues, setChildrenAgeValues] = useState<string[]>([]);
   const [infantAgeValues, setInfantAgeValues] = useState<string[]>([]);
   const [submitAttempted, setSubmitAttempted] = useState(false);
@@ -380,7 +382,8 @@ export default function BookingForm({
     isEmailValid &&
     isDateValid &&
     allChildAgesSet &&
-    allInfantAgesSet;
+    allInfantAgesSet &&
+    termsAccepted;
 
   const inputClass = (invalid: boolean) =>
     `w-full rounded-2xl border bg-white px-4 py-3.5 text-gray-900 placeholder:text-gray-400 shadow-[0_4px_18px_rgba(7,26,54,0.04)] transition-all duration-200 focus:outline-none focus:ring-4 ${
@@ -519,6 +522,8 @@ export default function BookingForm({
           exchange_rate: rate,
           displayed_total_price: formatCurrency(totalPrice),
           notes: notes.trim(),
+          terms_accepted: true,
+          terms_version: "2026-12-06",
         },
       };
 
@@ -1375,6 +1380,28 @@ ${notes.trim() || "-"}`;
                   <HomeText en="Please fill in the required fields highlighted above before sending your request" de="Bitte füllen Sie vor dem Absenden alle oben markierten Pflichtfelder aus" />
                 </p>
               )}
+
+            <div className={`mt-6 rounded-2xl border p-4 ${submitAttempted && !termsAccepted ? "border-red-300 bg-red-50" : "border-slate-200 bg-slate-50"}`}>
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={termsAccepted}
+                  onChange={(event) => setTermsAccepted(event.target.checked)}
+                  className="mt-1 h-4 w-4 shrink-0 accent-[#071a36]"
+                />
+                <span>
+                  {isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
+                  <Link href={locale === "en" ? "/booking-terms" : `/${locale}/booking-terms`} target="_blank" className="font-extrabold text-[#071a36] underline underline-offset-4 hover:text-orange-600">
+                    {isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
+                  </Link>
+                </span>
+              </label>
+              {submitAttempted && !termsAccepted && (
+                <p className="mt-2 text-sm font-semibold text-red-600">
+                  {isGerman ? "Bitte akzeptieren Sie die Buchungsbedingungen." : isFrench ? "Veuillez accepter les conditions de réservation." : isRomanian ? "Vă rugăm să acceptați termenii rezervării." : isRussian ? "Пожалуйста, примите условия бронирования." : isItalian ? "Accetta i termini e le condizioni di prenotazione." : "Please accept the booking terms to continue."}
+                </p>
+              )}
+            </div>
 
             {/* Submit */}
             <button
