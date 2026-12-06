@@ -4,7 +4,7 @@ import CurrencyPrice from "@/app/components/CurrencyPrice";
 
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 
 import HomeText from "@/app/components/HomeText";
@@ -461,6 +461,7 @@ function ToursPageContent() {
     useState<keyof typeof tourCategories>(
       validUrlCategory ?? "islands-boat-trips"
     );
+  const [, startCategoryTransition] = useTransition();
 
   const categoryCarouselRef = useRef<HTMLDivElement | null>(null);
   const repeatedCategoryKeys = [...categoryKeys, ...categoryKeys, ...categoryKeys];
@@ -487,7 +488,9 @@ function ToursPageContent() {
     });
     const count = categoryKeys.length;
     const category = categoryKeys[nearest % count];
-    setActiveCategory((current) => current === category ? current : category);
+    startCategoryTransition(() => {
+      setActiveCategory((current) => current === category ? current : category);
+    });
     const params = new URLSearchParams(window.location.search);
     if (params.get("category") !== category) {
       params.set("category", category);
@@ -562,7 +565,7 @@ function ToursPageContent() {
   const handleCategoryChange = (
     category: keyof typeof tourCategories
   ) => {
-    setActiveCategory(category);
+    startCategoryTransition(() => setActiveCategory(category));
 
     const params = new URLSearchParams(
       searchParams.toString()
