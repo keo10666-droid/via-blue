@@ -1,4 +1,5 @@
 import CurrencyPrice from "@/app/components/CurrencyPrice";
+import BookingPolicyNotice from "@/app/components/BookingPolicyNotice";
 import type { Metadata } from "next";
 import { getLocalizedSeo } from "@/lib/localeMetadata";
 import Link from "next/link";
@@ -1479,6 +1480,10 @@ export default async function LuxuryTourPage({
           </div>
         </div>
       </section>
+
+      <div className="mx-auto w-full max-w-7xl px-6 pt-8 md:px-8">
+        <BookingPolicyNotice />
+      </div>
 
       {/* MAIN */}
       <section className="mx-auto max-w-7xl px-6 py-12 md:px-8 md:py-16">
