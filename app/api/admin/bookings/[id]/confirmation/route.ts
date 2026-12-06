@@ -193,7 +193,7 @@ export async function POST(
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:660px;background:#0d1728;border:1px solid #24334a;border-radius:22px;overflow:hidden;">
 <tr><td style="padding:28px 26px 24px;background:#102d55;border-bottom:4px solid #f97316;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="54" valign="middle"><img src="https://www.viabluetours.com/_next/image?url=%2Fog%2Flogo.png&w=96&q=65" width="46" height="46" alt="Via Blue logo" style="display:block;width:46px;height:46px;object-fit:contain;border:0;border-radius:13px;" /></td>
+<td width="54" valign="middle"><img src="https://www.viabluetours.com/og/logo.png" width="46" height="46" alt="Via Blue logo" style="display:block;width:46px;height:46px;object-fit:contain;border:0;border-radius:13px;" /></td>
 <td valign="middle" style="padding-left:12px;"><div style="font-size:10px;letter-spacing:3px;font-weight:800;color:#dbeafe;">VIA BLUE</div><div style="margin-top:5px;font-size:10px;color:#a9c4e7;">Your trusted tour operator in Egypt</div></td>
 <td align="right" valign="middle" style="font-size:9px;letter-spacing:1.5px;font-weight:800;color:#dbeafe;">BOOKING CONFIRMED</td>
 </tr></table>
