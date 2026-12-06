@@ -242,15 +242,15 @@ export default function PassportUploadSection({
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         {Array.from({ length: passengerCount }, (_, index) => {
           const file = files[index] ?? null;
           const isUploading = uploadingIndex === index;
           const isPdf = file?.type === "application/pdf";
 
           return (
-            <div key={index} className={`rounded-2xl border p-4 transition-colors ${showErrors && !file ? "border-red-200 bg-red-50/40" : "border-slate-200 bg-slate-50/70"}`}>
-              <div className="mb-3 flex items-center justify-between gap-3">
+            <div key={index} className={`box-border min-w-0 w-full max-w-full overflow-hidden rounded-2xl border p-4 transition-colors ${showErrors && !file ? "border-red-200 bg-red-50/40" : "border-slate-200 bg-slate-50/70"}`}>
+              <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
                 <span className="text-sm font-bold text-slate-800">{t.passenger} {index + 1}</span>
                 {file ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
@@ -266,7 +266,7 @@ export default function PassportUploadSection({
 
               <label
                 htmlFor={`passport-upload-${index}`}
-                className="flex min-h-[82px] cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-3 transition hover:border-orange-300 hover:bg-orange-50/30"
+                className="box-border flex min-h-[82px] w-full min-w-0 max-w-full cursor-pointer items-center gap-3 overflow-hidden rounded-xl border border-dashed border-slate-300 bg-white px-3 py-3 transition hover:border-orange-300 hover:bg-orange-50/30"
               >
                 <input
                   id={`passport-upload-${index}`}
@@ -282,8 +282,8 @@ export default function PassportUploadSection({
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0b2b5c]">
                   {isUploading ? <UploadCloud className="h-5 w-5 animate-pulse" /> : isPdf ? <FileText className="h-5 w-5" /> : file ? <FileImage className="h-5 w-5" /> : <UploadCloud className="h-5 w-5" />}
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-bold text-slate-700">
+                <span className="min-w-0 flex-1 overflow-hidden">
+                  <span className="block max-w-full truncate text-xs font-bold text-slate-700">
                     {isUploading ? t.optimizing : file?.name || t.upload}
                   </span>
                   <span className="mt-1 block text-[10px] leading-4 text-slate-400">
@@ -291,7 +291,7 @@ export default function PassportUploadSection({
                   </span>
                 </span>
                 {file && (
-                  <span className="text-[10px] font-bold text-orange-600">{t.replace}</span>
+                  <span className="shrink-0 whitespace-nowrap text-[10px] font-bold text-orange-600">{t.replace}</span>
                 )}
               </label>
 
