@@ -672,43 +672,49 @@ function ToursPageContent() {
           CATEGORY NAVIGATION
       ===================================================== */}
 
-      <section className="relative overflow-hidden border-b border-blue-950 bg-[#071d49] py-7 md:border-slate-200/80 md:bg-white md:py-2">
-  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(37,99,235,0.35),transparent_45%),radial-gradient(ellipse_at_90%_100%,rgba(249,115,22,0.14),transparent_42%)] md:hidden" />
-  <div className="relative mx-auto max-w-7xl">
-    <div className="mb-5 flex items-end justify-between px-4 md:hidden">
-      <div><p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-orange-300"><HomeText en="Explore experiences" de="Erlebnisse entdecken" /></p><p className="mt-1 text-xl font-bold tracking-tight text-white"><HomeText en="Find your next escape" de="Finde dein nächstes Erlebnis" /></p></div>
-      <span className="pb-1 text-[10px] font-semibold tracking-wide text-blue-200/75"><HomeText en="Swipe to explore" de="Wischen zum Entdecken" /></span>
+      <section className="relative border-b border-slate-200/80 bg-white py-5 sm:py-6">
+  <div className="mx-auto max-w-7xl">
+    <div className="mb-4 flex items-center justify-between px-4 sm:px-6">
+      <div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-teal-700"><HomeText en="Explore experiences" de="Erlebnisse entdecken" /></p>
+        <p className="mt-1 text-base font-semibold tracking-tight text-blue-950 sm:text-lg"><HomeText en="Choose your experience" de="Wählen Sie Ihr Erlebnis" /></p>
+      </div>
+      <span className="text-[11px] font-medium text-slate-400"><HomeText en="Swipe to explore" de="Wischen zum Entdecken" /></span>
     </div>
-    <div ref={categoryCarouselRef} onScroll={syncCategoryFromScroll} className="relative flex snap-x snap-mandatory items-center gap-1 overflow-x-auto px-[calc(50%-76px)] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
+    <div ref={categoryCarouselRef} onScroll={syncCategoryFromScroll} className="flex snap-x snap-mandatory items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-6 md:hidden">
       {repeatedCategoryKeys.map((category, index) => {
         const isActive = activeCategory === category && index >= categoryKeys.length && index < categoryKeys.length * 2;
         return (
-          <button
-            key={`${category}-${index}`}
-            data-carousel-index={index}
-            type="button"
+          <button key={`${category}-${index}`} data-carousel-index={index} type="button"
             onClick={() => {
               const el = categoryCarouselRef.current;
               const target = el?.querySelector<HTMLButtonElement>(`[data-carousel-index="${index}"]`);
-              if (el && target) el.scrollTo({ left: target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2, behavior: "smooth" });
+              if (el && target) el.scrollTo({ left: target.offsetLeft - 16, behavior: "smooth" });
             }}
             aria-pressed={isActive}
             className={isActive
-              ? "relative z-20 flex h-[46px] min-w-[152px] shrink-0 snap-center items-center gap-2 rounded-full border border-orange-300/80 bg-white px-2.5 text-left text-blue-950 shadow-[0_4px_14px_rgba(0,0,0,0.16)] transition-colors duration-200"
-              : "relative z-10 flex h-[46px] min-w-[152px] shrink-0 snap-center items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 text-left text-white/75 opacity-45 blur-[1px] transition-colors duration-200"}
-          >
-            <span className={isActive ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-orange-400" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white"}>
-              <TourTypeIcon tour={{ name: tourCategories[category], type: tourCategories[category], slug: category }} className="h-4 w-4" />
-            </span>
-            <span className={isActive ? "min-w-0 text-xs font-extrabold leading-tight" : "min-w-0 text-xs font-bold leading-tight"}>
-              <HomeText en={tourCategories[category]} de={germanTourCategories[category] ?? tourCategories[category]} />
-            </span>
+              ? "relative flex min-h-[48px] shrink-0 snap-start items-center gap-2 rounded-xl border border-blue-950 bg-blue-950 px-4 text-white shadow-sm"
+              : "flex min-h-[48px] shrink-0 snap-start items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-slate-600 transition-colors hover:border-teal-600/50"}>
+            <TourTypeIcon tour={{ name: tourCategories[category], type: tourCategories[category], slug: category }} className={isActive ? "h-4 w-4 text-teal-300" : "h-4 w-4 text-teal-700"} />
+            <span className="whitespace-nowrap text-xs font-semibold"><HomeText en={tourCategories[category]} de={germanTourCategories[category] ?? tourCategories[category]} /></span>
+            {isActive && <span className="absolute inset-x-4 -bottom-px h-0.5 rounded-full bg-teal-400" />}
           </button>
         );
       })}
     </div>
-    <div className="hidden grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid md:grid-cols-4 lg:grid-cols-7">
-      {categoryKeys.map((category) => { const isActive = activeCategory === category; return <button key={category} type="button" onClick={() => handleCategoryChange(category)} aria-pressed={isActive} className={isActive ? "flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-blue-950 bg-blue-950 px-3 py-2.5 text-xs font-extrabold text-white" : "flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs font-extrabold text-blue-950"}><TourTypeIcon tour={{ name: tourCategories[category], type: tourCategories[category], slug: category }} className="h-3.5 w-3.5" /><HomeText en={tourCategories[category]} de={germanTourCategories[category] ?? tourCategories[category]} /></button>; })}
+    <div className="hidden items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex md:px-6">
+      {categoryKeys.map((category) => {
+        const isActive = activeCategory === category;
+        return (
+          <button key={category} type="button" onClick={() => handleCategoryChange(category)} aria-pressed={isActive}
+            className={isActive
+              ? "flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl bg-blue-950 px-4 text-xs font-bold text-white shadow-sm"
+              : "flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-600 transition-colors hover:border-teal-600/50 hover:text-blue-950"}>
+            <TourTypeIcon tour={{ name: tourCategories[category], type: tourCategories[category], slug: category }} className={isActive ? "h-4 w-4 text-teal-300" : "h-4 w-4 text-teal-700"} />
+            <HomeText en={tourCategories[category]} de={germanTourCategories[category] ?? tourCategories[category]} />
+          </button>
+        );
+      })}
     </div>
   </div>
 </section>
