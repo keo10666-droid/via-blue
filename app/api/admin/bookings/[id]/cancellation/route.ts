@@ -85,7 +85,7 @@ export async function POST(
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;background:#0d1728;border:1px solid #24334a;border-radius:22px;overflow:hidden;">
 <tr><td style="padding:28px 26px 24px;background:#102d55;border-bottom:4px solid #dc2626;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="54" valign="middle"><div style="width:46px;height:46px;line-height:46px;text-align:center;border-radius:13px;background:#f97316;color:#fff;font-size:15px;font-weight:900;">VB</div></td>
+<td width="54" valign="middle"><img src="https://www.viabluetours.com/logo/logo.svg" width="46" height="46" alt="Via Blue logo" style="display:block;width:46px;height:46px;object-fit:contain;border-radius:10px;" /></td>
 <td valign="middle" style="padding-left:12px;"><div style="font-size:10px;letter-spacing:3px;font-weight:800;color:#dbeafe;">VIA BLUE</div><div style="margin-top:5px;font-size:10px;color:#a9c4e7;">Your trusted tour operator in Egypt</div></td>
 <td align="right" valign="middle" style="font-size:9px;letter-spacing:1.5px;font-weight:800;color:#fecaca;">BOOKING CANCELLED</td>
 </tr></table>
