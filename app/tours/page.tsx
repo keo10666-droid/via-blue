@@ -464,6 +464,7 @@ function ToursPageContent() {
   const [, startCategoryTransition] = useTransition();
 
   const categoryCarouselRef = useRef<HTMLDivElement | null>(null);
+  const categoryScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const repeatedCategoryKeys = [...categoryKeys, ...categoryKeys, ...categoryKeys];
 
   useEffect(() => {
@@ -475,6 +476,8 @@ function ToursPageContent() {
   }, []);
 
   const syncCategoryFromScroll = () => {
+    if (categoryScrollTimerRef.current) clearTimeout(categoryScrollTimerRef.current);
+    categoryScrollTimerRef.current = setTimeout(() => {
     const el = categoryCarouselRef.current;
     if (!el) return;
     const items = Array.from(el.querySelectorAll<HTMLButtonElement>("[data-carousel-index]"));
@@ -500,7 +503,12 @@ function ToursPageContent() {
       const target = items[count + (nearest % count)];
       if (target) el.scrollLeft = target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2;
     }
+    }, 140);
   };
+
+  useEffect(() => () => {
+    if (categoryScrollTimerRef.current) clearTimeout(categoryScrollTimerRef.current);
+  }, []);
 
   const [tourOverrides, setTourOverrides] = useState<Record<string, {
     name?: string; description?: string; image?: string; price?: number;
@@ -697,8 +705,8 @@ function ToursPageContent() {
             }}
             aria-pressed={isActive}
             className={isActive
-              ? "relative z-20 flex h-[46px] min-w-[152px] shrink-0 snap-center items-center gap-2 rounded-full border border-orange-300/80 bg-white px-2.5 text-left text-blue-950 shadow-[0_4px_14px_rgba(0,0,0,0.16)] transition-colors duration-200"
-              : "relative z-10 flex h-[46px] min-w-[152px] shrink-0 snap-center items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 text-left text-white/75 opacity-45 blur-[1px] transition-colors duration-200"}
+              ? "relative z-20 flex h-[46px] min-w-[152px] shrink-0 snap-center [scroll-snap-stop:always] items-center gap-2 rounded-full border border-orange-300/80 bg-white px-2.5 text-left text-blue-950 shadow-[0_4px_14px_rgba(0,0,0,0.16)] transition-colors duration-200"
+              : "relative z-10 flex h-[46px] min-w-[152px] shrink-0 snap-center [scroll-snap-stop:always] items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 text-left text-white/75 opacity-45 blur-[1px] transition-colors duration-200"}
           >
             <span className={isActive ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-orange-400" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white"}>
               <TourTypeIcon tour={{ name: tourCategories[category], type: tourCategories[category], slug: category }} className="h-4 w-4" />
