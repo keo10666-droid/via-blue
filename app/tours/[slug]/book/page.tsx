@@ -2405,7 +2405,7 @@ ${notes.trim() || "-"}
                 />
                 <span>
                   {isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
-                  <a href={(window.location.pathname.match(/^\/(de|fr|ru|it|ro|pl)\//)?.[1] ? `/${window.location.pathname.match(/^\/(de|fr|ru|it|ro|pl)\//)?.[1]}` : "") + "/booking-terms"} target="_blank" rel="noopener noreferrer" className="font-extrabold text-[#071a36] underline underline-offset-4 hover:text-orange-600">
+                  <a href={`${typeof params.locale === "string" && params.locale !== "en" ? `/${params.locale}` : ""}/booking-terms`} target="_blank" rel="noopener noreferrer" className="font-extrabold text-[#071a36] underline underline-offset-4 hover:text-orange-600">
                     {isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
                   </a>
                 </span>
