@@ -524,6 +524,16 @@ export default function Footer() {
 
               <li>
                 <Link
+                  href={localizedHref("/booking-terms")}
+                  className="group flex items-center gap-2 text-[15px] text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-orange-400"
+                >
+                  <span>{text.terms}</span>
+                  <ArrowIcon />
+                </Link>
+              </li>
+
+              <li>
+                <Link
                   href={localizedHref("/contact")}
                   className="group flex items-center gap-2 text-[15px] text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-orange-400"
                 >
