@@ -91,7 +91,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#080f1d;width:100%;"><tr><td align="center" style="padding:28px 12px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:660px;background:#0d1728;border:1px solid #24334a;border-radius:22px;overflow:hidden;">
   <tr><td style="padding:28px 26px 24px;background:#102d55;border-bottom:4px solid #f97316;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="54"><img src="https://www.viabluetours.com/og/logo.png" width="46" height="46" alt="Via Blue logo" style="display:block;width:46px;height:46px;object-fit:contain;border:0;border-radius:13px;" /></td>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="54"><img src="https://images.weserv.nl/?url=www.viabluetours.com%2Fog%2Flogo.png&w=96&h=96&fit=contain&output=png" width="46" height="46" alt="Via Blue logo" style="display:block;width:46px;height:46px;object-fit:contain;border:0;border-radius:13px;" /></td>
   <td style="padding-left:12px;"><div style="font-size:10px;letter-spacing:3px;font-weight:800;color:#dbeafe;">VIA BLUE</div><div style="margin-top:5px;font-size:10px;color:#a9c4e7;">Your trusted tour operator in Egypt</div></td>
   <td align="right" style="font-size:9px;letter-spacing:1.5px;font-weight:800;color:#86efac;">PAYMENT RECEIVED</td></tr></table>
   <h1 style="margin:25px 0 0;font-size:25px;line-height:32px;color:#fff;">Your Payment Is Confirmed!</h1>
