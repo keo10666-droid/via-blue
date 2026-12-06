@@ -1,4 +1,5 @@
 import CurrencyPrice from "@/app/components/CurrencyPrice";
+import BookingPolicyNotice from "@/app/components/BookingPolicyNotice";
 import type { Metadata } from "next";
 import { getLocalizedSeo, getOpenGraphLocale } from "@/lib/localeMetadata";
 import Image from "next/image";
@@ -1034,6 +1035,8 @@ export default async function TourDetailsPage({
           ================================================= */}
 
           <div className="min-w-0">
+
+            <BookingPolicyNotice />
 
             {/* OVERVIEW */}
 
