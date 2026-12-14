@@ -14,6 +14,8 @@ import { russianHomeText } from "@/lib/russianHomeCopy";
 import { russianTourValue } from "@/lib/russianTourCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
 import { italianTourValue } from "@/lib/italianTourCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
+import { polishTourValue } from "@/lib/polishTourCopy";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 
 type BookingFormProps = {
@@ -235,7 +237,7 @@ const germanCountryNames: Record<string, string> = {
   "Japan": "Japan",
   "South Korea": "Südkorea"
 };
-const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
+const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
 const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
 
 const FlagIcon = ({
@@ -273,8 +275,9 @@ export default function BookingForm({
   const [isRomanian, setIsRomanian] = useState(locale === "ro");
   const [isRussian, setIsRussian] = useState(locale === "ru");
   const [isItalian, setIsItalian] = useState(locale === "it");
-  const displayTourName = isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
-  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); }, [locale]);
+  const [isPolish, setIsPolish] = useState(locale === "pl");
+  const displayTourName = isPolish ? polishTourValue(tourName) : isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
+  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); setIsPolish(locale === "pl"); }, [locale]);
 
   const [name, setName] = useState("");
   const [nationality, setNationality] = useState("");
@@ -796,7 +799,7 @@ ${notes.trim() || "-"}`;
                 <input
                   type="text"
                   placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
-                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                   onChange={(e) => {
                     setNationality(e.target.value);
                     setIsNationalityOpen(true);
