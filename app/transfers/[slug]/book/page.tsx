@@ -12,6 +12,7 @@ import { useCurrency } from "@/app/components/CurrencyProvider";
 import { frenchHomeText } from "@/lib/frenchHomeCopy";
 import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -385,12 +386,13 @@ function CustomDatePicker({
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
     try {
       const language = window.localStorage.getItem("via-blue-language");
       setIsGerman(language === "de");
-      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru");
+      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl");
     } catch {
       setIsGerman(false);
     }
