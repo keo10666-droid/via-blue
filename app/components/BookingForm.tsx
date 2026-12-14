@@ -798,7 +798,7 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
+                  placeholder={isPolish ? "Narodowość" : isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
                   value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                   onChange={(e) => {
                     setNationality(e.target.value);
@@ -940,7 +940,7 @@ ${notes.trim() || "-"}`;
                                 />
 
                                 <span className="flex-1">
-                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 </span>
 
                                 <span className="font-bold text-gray-500">
