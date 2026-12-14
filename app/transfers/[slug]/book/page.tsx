@@ -392,7 +392,7 @@ function CustomDatePicker({
     try {
       const language = window.localStorage.getItem("via-blue-language");
       setIsGerman(language === "de");
-      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl");
+      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); setIsPolish(language === "pl");
     } catch {
       setIsGerman(false);
     }
