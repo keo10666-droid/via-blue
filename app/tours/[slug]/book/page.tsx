@@ -532,7 +532,7 @@ const selectedCairoVehicleOption =
 
   const monthTitle =
     calendarMonth.toLocaleDateString(
-      isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isItalian ? "it-IT" : isPolish ? polishHomeText("en-US") : "en-US",
+      isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isItalian ? "it-IT" : isPolish ? "pl-PL" : "en-US",
       {
         month: "long",
         year: "numeric",
@@ -563,7 +563,7 @@ const selectedCairoVehicleOption =
     );
 
     return d.toLocaleDateString(
-      isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isPolish ? polishHomeText("en-US") : "en-US",
+      isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isPolish ? "pl-PL" : "en-US",
       {
         weekday: "short",
         month: "short",
@@ -859,7 +859,7 @@ ${notes.trim() || "-"}
         email={email.trim()}
         emailSent={confirmationEmailSent}
         backHref="/tours"
-        backLabel={isPolish ? "Wróć do wycieczek" : isItalian ? "Torna alle escursioni" : isGerman ? "Zurück zu den Ausflügen" : isFrench ? "Retour aux excursions" : isRomanian ? "Înapoi la excursii" : isRussian ? "Назад к экскурсиям" : isPolish ? polishHomeText("Back to Tours") : "Back to Tours"}
+        backLabel={isPolish ? "Wróć do wycieczek" : isItalian ? "Torna alle escursioni" : isGerman ? "Zurück zu den Ausflügen" : isFrench ? "Retour aux excursions" : isRomanian ? "Înapoi la excursii" : isRussian ? "Назад к экскурсиям"  : "Back to Tours"}
         onClose={() => setShowSuccess(false)}
       />
       <div className="mx-auto max-w-7xl">
