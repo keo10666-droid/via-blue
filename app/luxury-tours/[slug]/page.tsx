@@ -1210,6 +1210,11 @@ const luxurySeoNames: Record<string, Record<LuxuryTourSlug, string>> = {
     "quad-safari": "Safari cu ATV", "buggy-safari": "Safari cu buggy", alexandria: "Tur privat la Alexandria",
     aswan: "Tur privat la Aswan", "private-boat": "Închiriere barcă privată",
   },
+  pl: {
+    luxor: "Prywatna wycieczka do Luksoru", cairo: "Prywatna wycieczka do Kairu", "speed-boat": "Prywatna łódź motorowa",
+    "quad-safari": "Safari na quadach", "buggy-safari": "Safari buggy", alexandria: "Prywatna wycieczka do Aleksandrii",
+    aswan: "Prywatna wycieczka do Asuanu", "private-boat": "Wynajem prywatnej łodzi",
+  },
   ru: {
     luxor: "Частная экскурсия в Луксор", cairo: "Частная экскурсия в Каир", "speed-boat": "Частный скоростной катер",
     "quad-safari": "Сафари на квадроциклах", "buggy-safari": "Сафари на багги", alexandria: "Частная экскурсия в Александрию",
@@ -1217,7 +1222,7 @@ const luxurySeoNames: Record<string, Record<LuxuryTourSlug, string>> = {
   },
 };
 
-const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru", Record<LuxuryTourSlug, string>> = {
+const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru" | "pl", Record<LuxuryTourSlug, string>> = {
   de: {
     luxor: "Entdecken Sie die Tempel von Karnak, das Tal der Könige und die berühmten Sehenswürdigkeiten von Luxor auf einer privaten Tagestour ab Hurghada.",
     cairo: "Besuchen Sie die Pyramiden von Gizeh, die Sphinx und die wichtigsten Sehenswürdigkeiten Kairos auf einer privaten Tour ab Hurghada.",
@@ -1248,6 +1253,16 @@ const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru", Record<LuxuryTour
     "buggy-safari": "Explorează deșertul din Hurghada într-un safari privat de trei ore cu buggy, cu vehicule pentru două sau patru persoane.",
     "private-boat": "Închiriază o barcă privată în Hurghada pentru o zi exclusivă pe Marea Roșie, cu traseu flexibil, opriri pentru snorkeling și echipaj dedicat.",
   },
+  pl: {
+    luxor: "Odkryj świątynie Karnak, Dolinę Królów i najważniejsze zabytki Luksoru podczas prywatnej jednodniowej wycieczki z Hurghady.",
+    cairo: "Odwiedź piramidy w Gizie, Wielkiego Sfinksa i najważniejsze atrakcje Kairu podczas prywatnej wycieczki z Hurghady.",
+    alexandria: "Poznaj śródziemnomorskie wybrzeże Aleksandrii, zabytki i słynne miejsca kultury podczas prywatnej wycieczki z Hurghady.",
+    aswan: "Odkryj świątynie Asuanu, Nil i historyczne atrakcje południowego Egiptu podczas prywatnej wycieczki z Hurghady.",
+    "speed-boat": "Wybierz się na prywatny rejs szybką łodzią po Morzu Czerwonym z Hurghady, z elastyczną trasą, kąpielą i snorkelingiem.",
+    "quad-safari": "Przeżyj prywatne safari quadami na pustyni w Hurghadzie, wybierając przejażdżkę i quada jedno- lub dwuosobowego.",
+    "buggy-safari": "Odkryj pustynię w Hurghadzie podczas prywatnego trzygodzinnego safari buggy dla dwóch lub czterech osób.",
+    "private-boat": "Wynajmij prywatną łódź w Hurghadzie na wyjątkowy dzień na Morzu Czerwonym z elastyczną trasą i postojami na snorkeling.",
+  },
   ru: {
     luxor: "Посетите храм Карнака, Долину царей и главные памятники Луксора во время индивидуальной однодневной экскурсии из Хургады.",
     cairo: "Увидьте пирамиды Гизы, Сфинкса и главные достопримечательности Каира во время индивидуальной экскурсии из Хургады.",
@@ -1276,7 +1291,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : `${localizedName} в Египте`;
   const description = locale === "en" || locale === "it" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
   const canonical = alternates.canonical;
-  const ogLocale = locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "ro" ? "ro_RO" : locale === "ru" ? "ru_RU" : "en_US";
+  const ogLocale = locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "ro" ? "ro_RO" : locale === "ru" ? "ru_RU" : locale === "pl" ? "pl_PL" : "en_US";
   return {
     title,
     description,
