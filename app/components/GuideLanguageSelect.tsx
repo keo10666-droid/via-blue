@@ -22,6 +22,7 @@ type Props = {
   value: string;
   onChange: (value: string) => void;
   invalid?: boolean;
+  locale?: "en" | "pl";
 };
 
 const languages: Array<{ name: GuideLanguage; country: string }> = [
@@ -59,9 +60,11 @@ export default function GuideLanguageSelect({
   value,
   onChange,
   invalid = false,
+  locale = "en",
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const selected = languages.find((language) => language.name === value);
+  const languageLabel = (name: GuideLanguage) => locale === "pl" ? ({ English: "Angielski", German: "Niemiecki", Russian: "Rosyjski", French: "Francuski", Italian: "Włoski", Spanish: "Hiszpański", Polish: "Polski", Romanian: "Rumuński", Dutch: "Niderlandzki", Czech: "Czeski", Turkish: "Turecki", Portuguese: "Portugalski", Lithuanian: "Litewski" }[name]) : name;
 
   return (
     <div className="relative">
@@ -79,10 +82,10 @@ export default function GuideLanguageSelect({
           {selected ? (
             <>
               <CountryFlag country={selected.country} name={selected.name} />
-              <span className="truncate">{selected.name}</span>
+              <span className="truncate">{languageLabel(selected.name)}</span>
             </>
           ) : (
-            <span className="truncate text-slate-400">Choose language</span>
+            <span className="truncate text-slate-400">{locale === "pl" ? "Wybierz język" : "Choose language"}</span>
           )}
         </span>
         <svg
@@ -120,7 +123,7 @@ export default function GuideLanguageSelect({
                 }`}
               >
                 <CountryFlag country={language.country} name={language.name} />
-                <span className="flex-1">{language.name}</span>
+                <span className="flex-1">{languageLabel(language.name)}</span>
                 {isSelected && (
                   <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 text-orange-500" aria-hidden="true">
                     <path d="m4 10 4 4 8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

@@ -5,6 +5,7 @@ import { getLocalizedSeo } from "@/lib/localeMetadata";
 import Link from "next/link";
 import HomeText from "@/app/components/HomeText";
 import { getLuxuryPricing } from "@/lib/luxuryPricing";
+import { polishLuxuryText } from "@/lib/polishLuxuryCopy";
 
 const luxuryGermanText: Record<string, string> = {
   "Quad Bike Safari": "Quad-Safari",
@@ -1209,6 +1210,11 @@ const luxurySeoNames: Record<string, Record<LuxuryTourSlug, string>> = {
     "quad-safari": "Safari cu ATV", "buggy-safari": "Safari cu buggy", alexandria: "Tur privat la Alexandria",
     aswan: "Tur privat la Aswan", "private-boat": "Închiriere barcă privată",
   },
+  pl: {
+    luxor: "Prywatna wycieczka do Luksoru", cairo: "Prywatna wycieczka do Kairu", "speed-boat": "Prywatna łódź motorowa",
+    "quad-safari": "Safari na quadach", "buggy-safari": "Safari buggy", alexandria: "Prywatna wycieczka do Aleksandrii",
+    aswan: "Prywatna wycieczka do Asuanu", "private-boat": "Wynajem prywatnej łodzi",
+  },
   ru: {
     luxor: "Частная экскурсия в Луксор", cairo: "Частная экскурсия в Каир", "speed-boat": "Частный скоростной катер",
     "quad-safari": "Сафари на квадроциклах", "buggy-safari": "Сафари на багги", alexandria: "Частная экскурсия в Александрию",
@@ -1216,7 +1222,7 @@ const luxurySeoNames: Record<string, Record<LuxuryTourSlug, string>> = {
   },
 };
 
-const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru", Record<LuxuryTourSlug, string>> = {
+const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru" | "pl", Record<LuxuryTourSlug, string>> = {
   de: {
     luxor: "Entdecken Sie die Tempel von Karnak, das Tal der Könige und die berühmten Sehenswürdigkeiten von Luxor auf einer privaten Tagestour ab Hurghada.",
     cairo: "Besuchen Sie die Pyramiden von Gizeh, die Sphinx und die wichtigsten Sehenswürdigkeiten Kairos auf einer privaten Tour ab Hurghada.",
@@ -1247,6 +1253,16 @@ const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru", Record<LuxuryTour
     "buggy-safari": "Explorează deșertul din Hurghada într-un safari privat de trei ore cu buggy, cu vehicule pentru două sau patru persoane.",
     "private-boat": "Închiriază o barcă privată în Hurghada pentru o zi exclusivă pe Marea Roșie, cu traseu flexibil, opriri pentru snorkeling și echipaj dedicat.",
   },
+  pl: {
+    luxor: "Odkryj świątynie Karnak, Dolinę Królów i najważniejsze zabytki Luksoru podczas prywatnej jednodniowej wycieczki z Hurghady.",
+    cairo: "Odwiedź piramidy w Gizie, Wielkiego Sfinksa i najważniejsze atrakcje Kairu podczas prywatnej wycieczki z Hurghady.",
+    alexandria: "Poznaj śródziemnomorskie wybrzeże Aleksandrii, zabytki i słynne miejsca kultury podczas prywatnej wycieczki z Hurghady.",
+    aswan: "Odkryj świątynie Asuanu, Nil i historyczne atrakcje południowego Egiptu podczas prywatnej wycieczki z Hurghady.",
+    "speed-boat": "Wybierz się na prywatny rejs szybką łodzią po Morzu Czerwonym z Hurghady, z elastyczną trasą, kąpielą i snorkelingiem.",
+    "quad-safari": "Przeżyj prywatne safari quadami na pustyni w Hurghadzie, wybierając przejażdżkę i quada jedno- lub dwuosobowego.",
+    "buggy-safari": "Odkryj pustynię w Hurghadzie podczas prywatnego trzygodzinnego safari buggy dla dwóch lub czterech osób.",
+    "private-boat": "Wynajmij prywatną łódź w Hurghadzie na wyjątkowy dzień na Morzu Czerwonym z elastyczną trasą i postojami na snorkeling.",
+  },
   ru: {
     luxor: "Посетите храм Карнака, Долину царей и главные памятники Луксора во время индивидуальной однодневной экскурсии из Хургады.",
     cairo: "Увидьте пирамиды Гизы, Сфинкса и главные достопримечательности Каира во время индивидуальной экскурсии из Хургады.",
@@ -1272,14 +1288,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : locale === "de" ? `${localizedName} in Ägypten`
     : locale === "fr" ? `${localizedName} en Égypte`
     : locale === "ro" ? `${localizedName} în Egipt`
+    : locale === "pl" ? `${localizedName} w Egipcie`
     : `${localizedName} в Египте`;
   const description = locale === "en" || locale === "it" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
   const canonical = alternates.canonical;
-  const ogLocale = locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "ro" ? "ro_RO" : locale === "ru" ? "ru_RU" : "en_US";
+  const ogLocale = locale === "de" ? "de_DE" : locale === "fr" ? "fr_FR" : locale === "ro" ? "ro_RO" : locale === "ru" ? "ru_RU" : locale === "pl" ? "pl_PL" : "en_US";
   return {
     title,
     description,
-    keywords: [localizedName, ...(locale === "de" ? ["Privattour Ägypten", "Hurghada Privatausflug", "Luxusausflug Ägypten"] : locale === "fr" ? ["excursion privée Égypte", "excursion privée Hurghada", "circuit de luxe Égypte"] : locale === "ro" ? ["tur privat Egipt", "excursie privată Hurghada", "tur de lux Egipt"] : locale === "ru" ? ["индивидуальные экскурсии Египет", "частная экскурсия Хургада", "VIP тур Египет"] : ["private tours Egypt", "private Hurghada tours", "luxury Egypt excursions"]), "Via Blue"],
+    keywords: [localizedName, ...(locale === "de" ? ["Privattour Ägypten", "Hurghada Privatausflug", "Luxusausflug Ägypten"] : locale === "fr" ? ["excursion privée Égypte", "excursion privée Hurghada", "circuit de luxe Égypte"] : locale === "ro" ? ["tur privat Egipt", "excursie privată Hurghada", "tur de lux Egipt"] : locale === "ru" ? ["индивидуальные экскурсии Египет", "частная экскурсия Хургада", "VIP тур Египет"] : locale === "pl" ? ["prywatne wycieczki Egipt", "prywatne wycieczki Hurghada", "wycieczki premium Egipt"] : ["private tours Egypt", "private Hurghada tours", "luxury Egypt excursions"]), "Via Blue"],
     alternates,
     openGraph: { title, description, url: canonical, siteName: "Via Blue", type: "website", locale: ogLocale },
     twitter: { card: "summary_large_image", title, description },
@@ -1399,7 +1416,7 @@ export default async function LuxuryTourPage({
     : slug === "quad-safari" ? pricing.quad_single_1h
     : slug === "buggy-safari" ? pricing.buggy_2_seat
     : tour.price;
-  const localizedTourName = seo.locale === "en" || seo.locale === "it" ? tour.name : luxurySeoNames[seo.locale as "de" | "fr" | "ro" | "ru"]?.[slug as LuxuryTourSlug] ?? tour.name;
+  const localizedTourName = seo.locale === "en" || seo.locale === "it" ? tour.name : luxurySeoNames[seo.locale as "de" | "fr" | "ro" | "ru" | "pl"]?.[slug as LuxuryTourSlug] ?? tour.name;
   const localizedTourDescription = seo.locale === "en" || seo.locale === "it" ? tour.description : luxurySeoDescriptions[seo.locale as "de" | "fr" | "ro" | "ru"]?.[slug as LuxuryTourSlug] ?? tour.description;
   const localizedTourUrl = `https://www.viabluetours.com${localizedHref(`/luxury-tours/${slug}`)}`;
   const tourSchema = {
@@ -1444,15 +1461,15 @@ export default async function LuxuryTourPage({
             </div>
 
             <h1 className="mt-7 text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-              <HomeText en={cleanText(tour.name)} de={luxuryText(cleanText(tour.name))} />
+              <HomeText en={cleanText(tour.name)} de={luxuryText(cleanText(tour.name))} pl={polishLuxuryText(cleanText(tour.name))} />
             </h1>
 
             <p className="mt-5 text-lg font-medium text-orange-300 md:text-xl">
-              <HomeText en={cleanText(tour.subtitle)} de={luxuryText(cleanText(tour.subtitle))} />
+              <HomeText en={cleanText(tour.subtitle)} de={luxuryText(cleanText(tour.subtitle))} pl={polishLuxuryText(cleanText(tour.subtitle))} />
             </p>
 
             <p className="mt-6 max-w-3xl text-base leading-8 text-blue-100 md:text-lg">
-              <HomeText en={cleanText(tour.description)} de={luxuryText(cleanText(tour.description))} />
+              <HomeText en={cleanText(tour.description)} de={luxuryText(cleanText(tour.description))} pl={polishLuxuryText(cleanText(tour.description))} />
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -1526,7 +1543,7 @@ export default async function LuxuryTourPage({
                     </span>
 
                     <span className="text-sm font-semibold text-blue-950">
-                      <HomeText en={cleanText(item)} de={luxuryText(cleanText(item))} />
+                      <HomeText en={cleanText(item)} de={luxuryText(cleanText(item))} pl={polishLuxuryText(cleanText(item))} />
                     </span>
                   </div>
                 ))}
@@ -1565,11 +1582,11 @@ export default async function LuxuryTourPage({
 
                     <div className="pt-0.5">
                       <h3 className="text-lg font-bold text-blue-950 transition duration-300 group-hover:text-orange-500">
-                        <HomeText en={cleanText(item.title)} de={luxuryText(cleanText(item.title))} />
+                        <HomeText en={cleanText(item.title)} de={luxuryText(cleanText(item.title))} pl={polishLuxuryText(cleanText(item.title))} />
                       </h3>
 
                       <p className="mt-2 text-sm leading-7 text-gray-600">
-                        <HomeText en={cleanText(item.description)} de={luxuryText(cleanText(item.description))} />
+                        <HomeText en={cleanText(item.description)} de={luxuryText(cleanText(item.description))} pl={polishLuxuryText(cleanText(item.description))} />
                       </p>
                     </div>
                   </div>
@@ -1653,7 +1670,7 @@ export default async function LuxuryTourPage({
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
 
                     <p className="text-sm leading-7 text-gray-700">
-                      <HomeText en={cleanText(note)} de={luxuryText(cleanText(note))} />
+                      <HomeText en={cleanText(note)} de={luxuryText(cleanText(note))} pl={polishLuxuryText(cleanText(note))} />
                     </p>
                   </div>
                 ))}

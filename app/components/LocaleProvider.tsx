@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState } from "react";
 
-export type SiteLocale = "en" | "de" | "fr" | "ro" | "ru" | "it";
+export type SiteLocale = "en" | "de" | "fr" | "ro" | "ru" | "it" | "pl";
 type LocaleContextValue = { locale: SiteLocale; setLocale: (locale: SiteLocale) => void };
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 

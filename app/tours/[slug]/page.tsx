@@ -19,6 +19,7 @@ import { frenchTourCopy } from "@/lib/frenchTourCopy";
 import { romanianTourCopy } from "@/lib/romanianTourCopy";
 import { russianTourCopy } from "@/lib/russianTourCopy";
 import { italianTourCopy } from "@/lib/italianTourCopy";
+import { polishTourCopy } from "@/lib/polishTourCopy";
 
 const toMetaDescription = (value: string) => {
   const normalized = value.replace(/\s+/g, " ").trim();
@@ -47,7 +48,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const seo = await getLocalizedSeo(`/tours/${slug}`);
   const alternates = seo.alternates;
-  const localizeTour = (field: "name" | "description", value: string) => seo.locale === "it" ? italianTourCopy(slug, field, value) : seo.locale === "de" ? germanTourCopy(slug, field, value) : seo.locale === "fr" ? frenchTourCopy(slug, field, value) : seo.locale === "ro" ? romanianTourCopy(slug, field, value) : seo.locale === "ru" ? russianTourCopy(slug, field, value) : value;
+  const localizeTour = (field: "name" | "description", value: string) => seo.locale === "pl" ? polishTourCopy(slug, field, value) : seo.locale === "it" ? italianTourCopy(slug, field, value) : seo.locale === "de" ? germanTourCopy(slug, field, value) : seo.locale === "fr" ? frenchTourCopy(slug, field, value) : seo.locale === "ro" ? romanianTourCopy(slug, field, value) : seo.locale === "ru" ? russianTourCopy(slug, field, value) : value;
 
   const tour = Object.values(tours).find(
     (item) => item.slug === slug
@@ -64,7 +65,7 @@ export async function generateMetadata({
     const rawTitle = custom.name || slug;
     const rawDescription = custom.description || `Book ${rawTitle} in Hurghada, Egypt with Via Blue.`;
     const localizedCustomName = localizeTour("name", rawTitle);
-    const customTitle = seo.locale === "it" ? `${localizedCustomName} a Hurghada, Egitto | Via Blue` : seo.locale === "de" ? `${localizedCustomName} in Hurghada, Ägypten | Via Blue` : seo.locale === "fr" ? `${localizedCustomName} à Hurghada, Égypte | Via Blue` : seo.locale === "ro" ? `${localizedCustomName} în Hurghada, Egipt | Via Blue` : seo.locale === "ru" ? `${localizedCustomName} в Хургаде, Египет | Via Blue` : `${localizedCustomName} in Hurghada, Egypt | Via Blue`;
+    const customTitle = seo.locale === "pl" ? `${localizedCustomName} w Hurghadzie, Egipt | Via Blue` : seo.locale === "it" ? `${localizedCustomName} a Hurghada, Egitto | Via Blue` : seo.locale === "de" ? `${localizedCustomName} in Hurghada, Ägypten | Via Blue` : seo.locale === "fr" ? `${localizedCustomName} à Hurghada, Égypte | Via Blue` : seo.locale === "ro" ? `${localizedCustomName} în Hurghada, Egipt | Via Blue` : seo.locale === "ru" ? `${localizedCustomName} в Хургаде, Египет | Via Blue` : `${localizedCustomName} in Hurghada, Egypt | Via Blue`;
     const customDescription = toMetaDescription(localizeTour("description", rawDescription));
     return {
       title: customTitle,
@@ -98,7 +99,9 @@ export async function generateMetadata({
           ? `${localizedName} în ${isLuxorExperience ? "Luxor" : "Hurghada"}, Egipt | Via Blue`
           : seo.locale === "ru"
             ? `${localizedName} в ${isLuxorExperience ? "Луксоре" : "Хургаде"}, Египет | Via Blue`
-            : isLuxorExperience
+            : seo.locale === "pl"
+              ? `${localizedName} w ${isLuxorExperience ? "Luksorze" : "Hurghadzie"}, Egipt | Via Blue`
+              : isLuxorExperience
               ? `${localizedName} in Luxor, Egypt | Via Blue`
               : `${tour.seo.title || `${localizedName} in Hurghada, Egypt`}${tour.seo.title?.includes("Via Blue") ? "" : " | Via Blue"}`;
   const sourceDescription =
@@ -123,7 +126,9 @@ export async function generateMetadata({
             ? ["excursii în Hurghada", "tururi în Hurghada", "Marea Roșie", "excursii în Egipt"]
             : seo.locale === "ru"
               ? ["экскурсии в Хургаде", "туры в Хургаде", "Красное море", "экскурсии по Египту"]
-              : ["Hurghada tours", "Hurghada excursions", "Hurghada activities", "Red Sea tours", "Egypt tours"]),
+              : seo.locale === "pl"
+                ? ["wycieczki w Hurghadzie", "atrakcje Hurghady", "Morze Czerwone", "wycieczki po Egipcie"]
+                : ["Hurghada tours", "Hurghada excursions", "Hurghada activities", "Red Sea tours", "Egypt tours"]),
       "Via Blue",
     ],
 

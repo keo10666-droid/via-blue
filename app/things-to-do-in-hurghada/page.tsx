@@ -3,6 +3,7 @@ import Link from "next/link";
 import { tourList } from "@/data/tours";
 import { getLocalizedSeo } from "@/lib/localeMetadata";
 import { italianTourCopy } from "@/lib/italianTourCopy";
+import { polishTourCopy } from "@/lib/polishTourCopy";
 
 const copy = {
   en: {
@@ -120,6 +121,29 @@ const copy = {
     ],
     tours: "Scopri le escursioni consigliate", transfers: "Visualizza i trasferimenti privati", allTours: "Tutte le escursioni a Hurghada", note: "Programmi, servizi inclusi e orari possono variare. Prima di prenotare consulta sempre i dettagli aggiornati nella pagina della singola escursione."
   },
+  pl: {
+    eyebrow: "Zaplanuj urlop w Hurghadzie",
+    title: "Co robić w Hurghadzie? Lokalny przewodnik po atrakcjach nad Morzem Czerwonym",
+    intro: "Hurghada nad Morzem Czerwonym oferuje rejsy łodzią, plaże na wyspach, snorkeling przy rafach koralowych, pustynne przygody i wycieczki kulturowe. Ten przewodnik przedstawia najważniejsze atrakcje i pomaga wybrać te, które pasują do Twojego czasu i zainteresowań.",
+    seaTitle: "Odkryj Morze Czerwone podczas rejsu",
+    seaText: "Rejs łodzią to popularny sposób na poznanie Morza Czerwonego. W zależności od wycieczki możesz odwiedzić plażę na wyspie, odpocząć na pokładzie, popływać lub zatrzymać się przy rafie na snorkeling. Przed wyborem wycieczki porównaj program i usługi wliczone w cenę.",
+    reefTitle: "Snorkeling i nurkowanie",
+    reefText: "Rafy wokół Hurghady sprawiają, że snorkeling i nurkowanie są jednymi z najpopularniejszych atrakcji regionu. Wybierz snorkeling z przewodnikiem, jeśli chcesz poznać podwodny świat z powierzchni, lub nurkowanie z odpowiednim instruktażem i nadzorem.",
+    desertTitle: "Safari na pustyni i jazda konna",
+    desertText: "Z dala od wybrzeża pustynne atrakcje pokazują inne oblicze regionu Morza Czerwonego. Safari może obejmować jazdę quadami lub rozbudowany program na pustyni. Inną możliwością jest jazda konna. Przed rezerwacją sprawdź szczegółowy program i wymagania.",
+    cityTitle: "Poznaj Hurghadę i odkrywaj dalsze okolice",
+    cityText: "Wycieczka po mieście pozwala poznać Hurghadę poza hotelowymi kurortami. Jeśli masz cały dzień i chcesz zobaczyć więcej Egiptu, z Hurghady możesz wybrać się do Luksoru lub Kairu. Są to dłuższe podróże, dlatego dokładnie sprawdź godzinę wyjazdu i czas trwania.",
+    chooseTitle: "Jak wybrać odpowiednią wycieczkę?",
+    chooseItems: ["Zacznij od czasu, którym dysponujesz: rejs lub wycieczka na wyspę zwykle zajmuje większą część dnia, a zwiedzanie miasta może trwać krócej.", "Uważnie sprawdź, co obejmuje cena, zwłaszcza transfery, posiłki, napoje, sprzęt i bilety wstępu.", "Podczas atrakcji morskich stosuj się do wskazówek bezpieczeństwa załogi lub instruktora i uwzględnij pogodę oraz stan morza.", "Przy dalszych wycieczkach jednodniowych sprawdź program, rodzaj transportu i przewidywaną godzinę powrotu."],
+    faqTitle: "Często zadawane pytania",
+    faqs: [
+      ["Jakie atrakcje w Hurghadzie są najlepsze?", "Popularne propozycje to rejsy i wycieczki na wyspy Morza Czerwonego, snorkeling, nurkowanie, safari na pustyni, jazda konna oraz wycieczki po mieście i Egipcie. Najlepszy wybór zależy od Twoich zainteresowań i ilości wolnego czasu."],
+      ["Czy podczas rejsu z Hurghady można uprawiać snorkeling?", "Wiele rejsów obejmuje postój na snorkeling, ale szczegóły zależą od wycieczki. Sprawdź opis konkretnej oferty, aby poznać informacje o sprzęcie, opiece przewodnika i planowanych przystankach."],
+      ["Czy z Hurghady można pojechać do Luksoru lub Kairu?", "Tak. Dostępne są wycieczki jednodniowe, ale są to długie podróże. Przed rezerwacją sprawdź transport, program i czas trwania na stronie konkretnej wycieczki."],
+      ["Czy Via Blue oferuje prywatne transfery?", "Via Blue oferuje prywatne transfery w Hurghadzie i pobliskich miejscowościach. Dostępne kierunki i rodzaje pojazdów znajdziesz na stronie transferów."]
+    ],
+    tours: "Zobacz pasujące wycieczki", transfers: "Zobacz prywatne transfery", allTours: "Wszystkie wycieczki w Hurghadzie", note: "Programy, usługi w cenie i harmonogramy mogą się różnić. Przed rezerwacją sprawdź aktualne informacje na stronie wybranej wycieczki."
+  },
   ru: {
     eyebrow: "Планируйте отдых в Хургаде",
     title: "Чем заняться в Хургаде: местный путеводитель по Красному морю",
@@ -208,8 +232,8 @@ export default async function ThingsToDoInHurghadaPage() {
                   <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {matchingTours.map((tour) => (
                       <Link key={tour.slug} href={localizedHref(`/tours/${tour.slug}`)} className="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg">
-                        <h3 className="font-bold text-[#092448] group-hover:text-orange-600">{seo.locale === "it" ? italianTourCopy(tour.slug, "name", tour.name) : tour.name}</h3>
-                        <p className="mt-2 text-sm leading-6 text-slate-500">{seo.locale === "it" ? italianTourCopy(tour.slug, "description", tour.description) : tour.description}</p>
+                        <h3 className="font-bold text-[#092448] group-hover:text-orange-600">{seo.locale === "it" ? italianTourCopy(tour.slug, "name", tour.name) : seo.locale === "pl" ? polishTourCopy(tour.slug, "name", tour.name) : tour.name}</h3>
+                        <p className="mt-2 text-sm leading-6 text-slate-500">{seo.locale === "it" ? italianTourCopy(tour.slug, "description", tour.description) : seo.locale === "pl" ? polishTourCopy(tour.slug, "description", tour.description) : tour.description}</p>
                         <span className="mt-4 inline-block text-sm font-bold text-orange-600">{t.tours} →</span>
                       </Link>
                     ))}

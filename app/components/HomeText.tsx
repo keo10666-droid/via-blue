@@ -6,6 +6,7 @@ import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { germanHomeText } from "@/lib/germanHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
 
 type HomeTextProps = {
   en: string;
@@ -14,10 +15,11 @@ type HomeTextProps = {
   ro?: string;
   ru?: string;
   it?: string;
+  pl?: string;
   className?: string;
 };
 
-export default function HomeText({ en, de, fr, ro, ru, it, className }: HomeTextProps) {
+export default function HomeText({ en, de, fr, ro, ru, it, pl, className }: HomeTextProps) {
   const { locale: language } = useSiteLocale();
   const translated = (value: string, translate: (source: string) => string) => {
     const exact = translate(value);
@@ -25,7 +27,9 @@ export default function HomeText({ en, de, fr, ro, ru, it, className }: HomeText
     return translate(value.endsWith(".") ? value : `${value}.`);
   };
 
-  const result = language === "it"
+  const result = language === "pl"
+    ? (pl ?? polishHomeText(en))
+    : language === "it"
     ? (it ?? italianHomeText(en))
     : language === "de"
       ? (de ?? translated(en, germanHomeText))

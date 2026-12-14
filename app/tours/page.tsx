@@ -18,6 +18,16 @@ import {
   tourCategoryMap,
 } from "@/data/tours";
 
+const polishTourCategories: Record<string, string> = {
+  "islands-boat-trips": "Wyspy i rejsy",
+  "snorkeling-diving": "Snorkeling i nurkowanie",
+  "sea-water-activities": "Atrakcje morskie i wodne",
+  "dolphin-experiences": "Spotkania z delfinami",
+  "desert-adventures": "Przygody na pustyni",
+  "egypt-tours-excursions": "Wycieczki po Egipcie",
+  "family-attractions": "Atrakcje dla rodzin",
+};
+
 const germanTourCategories: Record<string, string> = {
   "islands-boat-trips": "Inseln & Bootsausflüge",
   "snorkeling-diving": "Schnorcheln & Tauchen",
@@ -701,7 +711,7 @@ function ToursPageContent() {
               <TourTypeIcon tour={{ name: tourCategories[category], type: tourCategories[category], slug: category }} className="h-4 w-4" />
             </span>
             <span className={isActive ? "min-w-0 text-xs font-extrabold leading-tight" : "min-w-0 text-xs font-bold leading-tight"}>
-              <HomeText en={tourCategories[category]} de={germanTourCategories[category] ?? tourCategories[category]} />
+              <HomeText en={tourCategories[category]} de={germanTourCategories[category] ?? tourCategories[category]} pl={polishTourCategories[category] ?? tourCategories[category]} />
             </span>
           </button>
         );
@@ -736,7 +746,7 @@ function ToursPageContent() {
             </div>
 
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-blue-950 sm:text-4xl">
-              <HomeText en={tourCategories[activeCategory]} de={germanTourCategories[activeCategory] ?? tourCategories[activeCategory]} />
+              <HomeText en={tourCategories[activeCategory]} de={germanTourCategories[activeCategory] ?? tourCategories[activeCategory]} pl={polishTourCategories[activeCategory] ?? tourCategories[activeCategory]} />
             </h2>
 
             <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">

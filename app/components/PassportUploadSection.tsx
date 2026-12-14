@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 
-type Locale = "en" | "de" | "fr" | "ro" | "ru" | "it";
+type Locale = "en" | "de" | "fr" | "ro" | "ru" | "it" | "pl";
 
 type Props = {
   passengerCount: number;
@@ -106,6 +106,20 @@ const copy: Record<Locale, {
     fileTooLarge: "Il file è troppo grande. La dimensione massima è 1,2 MB.",
     totalTooLarge: "I file sono troppo grandi nel complesso. Scegli file più piccoli (massimo 3,7 MB in totale).",
     optimizing: "Preparazione del file…",
+  },
+  pl: {
+    title: "Dokumenty paszportowe",
+    subtitle: "Prześlij czytelną kopię paszportu każdego podróżnego",
+    passenger: "Podróżny",
+    upload: "Wybierz plik paszportu",
+    replace: "Zastąp plik",
+    accepted: "JPG, PNG lub PDF · Maks. 1,2 MB na plik",
+    privacy: "Pliki paszportów są wysyłane bezpośrednio do Via Blue e-mailem i nie są zapisywane w naszej bazie danych ani magazynie plików.",
+    required: "Kopia paszportu tego podróżnego jest wymagana.",
+    invalid: "Wybierz plik JPG, PNG lub PDF.",
+    fileTooLarge: "Plik jest za duży. Maksymalny rozmiar to 1,2 MB.",
+    totalTooLarge: "Łączny rozmiar plików jest zbyt duży. Wybierz mniejsze pliki (maksymalnie 3,7 MB łącznie).",
+    optimizing: "Przygotowywanie pliku…",
   },
   ru: {
     title: "Паспортные документы",
@@ -302,7 +316,7 @@ export default function PassportUploadSection({
                   className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 transition hover:text-red-600"
                 >
                   <X className="h-3.5 w-3.5" />
-                  {locale === "ru" ? "Удалить" : locale === "fr" ? "Supprimer" : locale === "de" ? "Entfernen" : locale === "ro" ? "Elimină" : locale === "it" ? "Rimuovi" : "Remove"}
+                  {locale === "ru" ? "Удалить" : locale === "fr" ? "Supprimer" : locale === "de" ? "Entfernen" : locale === "ro" ? "Elimină" : locale === "it" ? "Rimuovi" : locale === "pl" ? "Usuń" : "Remove"}
                 </button>
               )}
 

@@ -12,6 +12,8 @@ import { useCurrency } from "@/app/components/CurrencyProvider";
 import { frenchHomeText } from "@/lib/frenchHomeCopy";
 import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
+import { polishTransferLocation, polishTransferRouteTitle, polishTransferVehicle } from "@/lib/polishTransferCopy";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -385,6 +387,7 @@ function CustomDatePicker({
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
     try {
@@ -396,8 +399,8 @@ function CustomDatePicker({
     }
 
     const handleLanguageChange = (event: Event) => {
-      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru">).detail;
-      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); }
+      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru" | "pl">).detail;
+      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru" || next === "pl") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); setIsPolish(next === "pl"); }
     };
 
     window.addEventListener("via-blue-language-change", handleLanguageChange);
@@ -422,7 +425,7 @@ function CustomDatePicker({
   );
 
   const monthName = visibleMonth.toLocaleDateString(
-    isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : "en-US",
+    isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-US",
     {
       month: "long",
       year: "numeric",
@@ -533,8 +536,8 @@ function CustomDatePicker({
               }
             >
               {value
-                ? formatDateForDisplay(value, isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : "en-GB")
-                : isFrench ? "Choisir la date du transfert" : isRomanian ? "Selectează data transferului" : isRussian ? "Выберите дату трансфера" : "Select transfer date"}
+                ? formatDateForDisplay(value, isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-GB")
+                : isFrench ? "Choisir la date du transfert" : isRomanian ? "Selectează data transferului" : isRussian ? "Выберите дату трансфера" : isPolish ? polishHomeText("Select transfer date") : "Select transfer date"}
             </span>
           </span>
         </div>
@@ -557,7 +560,7 @@ function CustomDatePicker({
               type="button"
               onClick={previousMonth}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white text-slate-500 transition-all hover:border-orange-100 hover:bg-orange-50 hover:text-orange-600"
-              aria-label={isGerman ? "Vorheriger Monat" : isFrench ? "Mois précédent" : isRomanian ? "Luna precedentă" : isRussian ? "Предыдущий месяц" : "Previous month"}
+              aria-label={isGerman ? "Vorheriger Monat" : isFrench ? "Mois précédent" : isRomanian ? "Luna precedentă" : isRussian ? "Предыдущий месяц" : isPolish ? polishHomeText("Previous month") : "Previous month"}
             >
               <ChevronLeftIcon />
             </button>
@@ -574,7 +577,7 @@ function CustomDatePicker({
               type="button"
               onClick={nextMonth}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white text-slate-500 transition-all hover:border-orange-100 hover:bg-orange-50 hover:text-orange-600"
-              aria-label={isGerman ? "Nächster Monat" : isFrench ? "Mois suivant" : isRomanian ? "Luna următoare" : isRussian ? "Следующий месяц" : "Next month"}
+              aria-label={isGerman ? "Nächster Monat" : isFrench ? "Mois suivant" : isRomanian ? "Luna următoare" : isRussian ? "Следующий месяц" : isPolish ? polishHomeText("Next month") : "Next month"}
             >
               <ChevronRightIcon />
             </button>
@@ -679,9 +682,10 @@ function CustomTimePicker({
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
-    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); };
+    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); };
     syncLanguage();
     window.addEventListener("via-blue-language-change", syncLanguage);
     return () => window.removeEventListener("via-blue-language-change", syncLanguage);
@@ -804,7 +808,7 @@ function CustomTimePicker({
             >
               {value
                 ? formatTimeForDisplay(value)
-                : isFrench ? "Choisir l’heure de prise en charge" : isRomanian ? "Selectează ora preluării" : isRussian ? "Выберите время подачи" : "Select pickup time"}
+                : isFrench ? "Choisir l’heure de prise en charge" : isRomanian ? "Selectează ora preluării" : isRussian ? "Выберите время подачи" : isPolish ? polishHomeText("Select pickup time") : "Select pickup time"}
             </span>
           </span>
         </div>
@@ -971,9 +975,10 @@ export default function TransferBookingPage() {
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
-    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsGerman(language === "de"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); };
+    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsGerman(language === "de"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); };
     syncLanguage();
     window.addEventListener("via-blue-language-change", syncLanguage);
     return () => window.removeEventListener("via-blue-language-change", syncLanguage);
@@ -1223,10 +1228,10 @@ Transfer Type: ${
       : "Hotel -> Hotel"
   }
 
-From: ${route.from}
-To: ${route.to}
+From: ${isPolish ? polishTransferLocation(route.from) : route.from}
+To: ${isPolish ? polishTransferLocation(route.to) : route.to}
 
-Vehicle: ${vehicle.type}
+Vehicle: ${isPolish ? polishTransferVehicle(vehicle.type) : vehicle.type}
 Price: ${formatCurrency(vehicle.price)}\n\nOriginal EUR Total: €${vehicle.price}\n\nCurrency: ${currency}\n\nExchange Rate: ${rate || "unavailable"}
 
 Full Name: ${name.trim()}
@@ -1277,6 +1282,7 @@ ${notes.trim() || "-"}
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          locale: isPolish ? "pl" : "en",
           subject: `New Transfer Booking - ${route.from} to ${route.to}`,
           html: `
             <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;">
@@ -1313,7 +1319,9 @@ ${notes.trim() || "-"}
         ? "Une erreur s’est produite lors de l’envoi de votre réservation de transfert. Veuillez réessayer."
         : isRomanian
           ? "A apărut o eroare la trimiterea rezervării transferului. Te rugăm să încerci din nou."
-          : "Something went wrong while submitting your transfer booking. Please try again"
+          : isPolish
+            ? "Wystąpił błąd podczas wysyłania rezerwacji transferu. Spróbuj ponownie."
+            : "Something went wrong while submitting your transfer booking. Please try again"
     );
   }
 };
@@ -1323,11 +1331,11 @@ ${notes.trim() || "-"}
       <BookingSuccessModal
         open={showSuccess}
         guestName={name.trim()}
-        bookingName={isGerman ? transfer?.name || "Privater Transfer" : isFrench ? frenchHomeText(transfer?.name || "Private Transfer") : isRomanian ? romanianHomeText(transfer?.name || "Private Transfer") : isRussian ? russianHomeText(transfer?.name || "Private Transfer") : transfer?.name || "Private Transfer"}
+        bookingName={isPolish ? polishTransferRouteTitle(route.from, route.to) : isGerman ? transfer?.name || "Privater Transfer" : isFrench ? frenchHomeText(transfer?.name || "Private Transfer") : isRomanian ? romanianHomeText(transfer?.name || "Private Transfer") : isRussian ? russianHomeText(transfer?.name || "Private Transfer") : transfer?.name || "Private Transfer"}
         email={email.trim()}
         emailSent={confirmationEmailSent}
         backHref="/transfers"
-        backLabel={isGerman ? "Zurück zu den Transfers" : isFrench ? "Retour aux transferts" : isRomanian ? "Înapoi la transferuri" : isRussian ? "Назад к трансферам" : "Back to Transfers"}
+        backLabel={isGerman ? "Zurück zu den Transfers" : isFrench ? "Retour aux transferts" : isRomanian ? "Înapoi la transferuri" : isRussian ? "Назад к трансферам" : isPolish ? polishHomeText("Back to Transfers") : "Back to Transfers"}
         onClose={() => setShowSuccess(false)}
       />
       {/* HEADER */}
@@ -1693,7 +1701,7 @@ ${notes.trim() || "-"}
 
                     <input
                       type="text"
-                      placeholder={isGerman ? "Vollständiger Name" : isFrench ? "Saisissez votre nom complet" : isRomanian ? "Introdu numele complet" : "Enter your full name"}
+                      placeholder={isGerman ? "Vollständiger Name" : isFrench ? "Saisissez votre nom complet" : isRomanian ? "Introdu numele complet" : isPolish ? polishHomeText("Enter your full name") : "Enter your full name"}
                       value={name}
                       onChange={(e) =>
                         setName(e.target.value)
@@ -1714,7 +1722,7 @@ ${notes.trim() || "-"}
 
                 <div>
                   <label className={labelClass}>
-                    {isGerman ? "E-Mail-Adresse *" : isFrench ? "Adresse e-mail *" : isRomanian ? "Adresă de e-mail *" : "Email Address *"}
+                    {isGerman ? "E-Mail-Adresse *" : isFrench ? "Adresse e-mail *" : isRomanian ? "Adresă de e-mail *" : isPolish ? polishHomeText("Email Address *") : "Email Address *"}
                   </label>
 
                   <div className="relative">
@@ -1724,7 +1732,7 @@ ${notes.trim() || "-"}
 
                     <input
                       type="email"
-                      placeholder={isGerman ? "ihre@email.com" : isFrench ? "vous@email.com" : isRomanian ? "nume@email.com" : "your@email.com"}
+                      placeholder={isGerman ? "ihre@email.com" : isFrench ? "vous@email.com" : isRomanian ? "nume@email.com" : isPolish ? polishHomeText("your@email.com") : "your@email.com"}
                       value={email}
                       onChange={(e) =>
                         setEmail(e.target.value)
@@ -1835,7 +1843,7 @@ ${notes.trim() || "-"}
 
                     <input
                       type="tel"
-                      placeholder={isGerman ? "WhatsApp-Nummer" : isFrench ? "Numéro WhatsApp" : isRomanian ? "Număr WhatsApp" : "WhatsApp Number"}
+                      placeholder={isGerman ? "WhatsApp-Nummer" : isFrench ? "Numéro WhatsApp" : isRomanian ? "Număr WhatsApp" : isPolish ? polishHomeText("WhatsApp Number") : "WhatsApp Number"}
                       value={phone}
                       onChange={(e) =>
                         setPhone(e.target.value)
@@ -1889,7 +1897,7 @@ ${notes.trim() || "-"}
 
                       <input
                         type="text"
-                        placeholder={isGerman ? "Name des Abholhotels" : isFrench ? "Nom de l’hôtel de prise en charge" : isRomanian ? "Numele hotelului de preluare" : "Pickup hotel name"}
+                        placeholder={isGerman ? "Name des Abholhotels" : isFrench ? "Nom de l’hôtel de prise en charge" : isRomanian ? "Numele hotelului de preluare" : isPolish ? polishHomeText("Pickup hotel name") : "Pickup hotel name"}
                         value={fromHotel}
                         onChange={(e) =>
                           setFromHotel(
@@ -1916,7 +1924,7 @@ ${notes.trim() || "-"}
 
                       <input
                         type="text"
-                        placeholder={isGerman ? "Name des Zielhotels" : isFrench ? "Nom de l’hôtel de destination" : isRomanian ? "Numele hotelului de destinație" : "Destination hotel name"}
+                        placeholder={isGerman ? "Name des Zielhotels" : isFrench ? "Nom de l’hôtel de destination" : isRomanian ? "Numele hotelului de destinație" : isPolish ? polishHomeText("Destination hotel name") : "Destination hotel name"}
                         value={toHotel}
                         onChange={(e) =>
                           setToHotel(
@@ -1944,7 +1952,7 @@ ${notes.trim() || "-"}
 
                     <input
                       type="text"
-                      placeholder={isGerman ? "Name Ihres Hotels" : isFrench ? "Nom de votre hôtel" : isRomanian ? "Numele hotelului tău" : "Your hotel name"}
+                      placeholder={isGerman ? "Name Ihres Hotels" : isFrench ? "Nom de votre hôtel" : isRomanian ? "Numele hotelului tău" : isPolish ? polishHomeText("Your hotel name") : "Your hotel name"}
                       value={hotel}
                       onChange={(e) =>
                         setHotel(e.target.value)
@@ -1972,7 +1980,7 @@ ${notes.trim() || "-"}
 
                   <input
                     type="text"
-                    placeholder={isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room number"}
+                    placeholder={isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : isPolish ? polishHomeText("Room number") : "Room number"}
                     value={roomNumber}
                     onChange={(e) =>
                       setRoomNumber(
@@ -1992,7 +2000,7 @@ ${notes.trim() || "-"}
 
                     <input
                       type="text"
-                      placeholder={isGerman ? "Beispiel: MS042" : isFrench ? "Exemple : MS042" : isRomanian ? "Exemplu: MS042" : "Example: MS042"}
+                      placeholder={isGerman ? "Beispiel: MS042" : isFrench ? "Exemple : MS042" : isRomanian ? "Exemplu: MS042" : isPolish ? polishHomeText("Example: MS042") : "Example: MS042"}
                       value={flightNumber}
                       onChange={(e) =>
                         setFlightNumber(
@@ -2162,7 +2170,7 @@ ${notes.trim() || "-"}
 
               <textarea
                 rows={4}
-                placeholder={isGerman ? "Besondere Wünsche, Kindersitze, zusätzliches Gepäck oder Sonstiges..." : isFrench ? "Demandes particulières, sièges enfants, bagages supplémentaires ou autres…" : isRomanian ? "Solicitări speciale, scaune pentru copii, bagaje suplimentare sau alte detalii..." : "Special requests, child seats, extra luggage or anything else..."}
+                placeholder={isGerman ? "Besondere Wünsche, Kindersitze, zusätzliches Gepäck oder Sonstiges..." : isFrench ? "Demandes particulières, sièges enfants, bagages supplémentaires ou autres…" : isRomanian ? "Solicitări speciale, scaune pentru copii, bagaje suplimentare sau alte detalii..." : isPolish ? polishHomeText("Special requests, child seats, extra luggage or anything else...") : "Special requests, child seats, extra luggage or anything else..."}
                 value={notes}
                 onChange={(e) =>
                   setNotes(e.target.value)
@@ -2284,7 +2292,7 @@ ${notes.trim() || "-"}
                         ] ||
                         "/vehicles/sedan.webp"
                       }
-                      alt={vehicle.type}
+                      alt={isPolish ? polishTransferVehicle(vehicle.type) : vehicle.type}
                       className="h-full w-full object-cover"
                     />
 
@@ -2360,9 +2368,9 @@ ${notes.trim() || "-"}
                           {date
                             ? formatDateForDisplay(
                                 date,
-                                isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : "en-GB"
+                                isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-GB"
                               )
-                            : isFrench ? "Non sélectionnée" : isGerman ? "Nicht ausgewählt" : isRomanian ? "Neselectat" : "Not selected"}
+                            : isFrench ? "Non sélectionnée" : isGerman ? "Nicht ausgewählt" : isRomanian ? "Neselectat" : isPolish ? polishHomeText("Not selected") : "Not selected"}
                         </p>
                       </div>
 
@@ -2377,7 +2385,7 @@ ${notes.trim() || "-"}
                                 time,
                                 isFrench
                               )
-                            : isGerman ? "Nicht ausgewählt" : isFrench ? "Non sélectionné" : isRomanian ? "Neselectat" : "Not selected"}
+                            : isGerman ? "Nicht ausgewählt" : isFrench ? "Non sélectionné" : isRomanian ? "Neselectat" : isPolish ? polishHomeText("Not selected") : "Not selected"}
                         </p>
                       </div>
                     </div>

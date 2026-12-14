@@ -41,7 +41,9 @@ export async function generateMetadata(): Promise<Metadata> {
           ? ["экскурсии Хургада", "морские прогулки Красное море", "снорклинг Хургада", "сафари Египет", "частные трансферы Хургада"]
           : seoLocale === "it"
             ? ["escursioni Hurghada", "gite in barca Mar Rosso", "snorkeling Hurghada", "safari nel deserto Egitto", "trasferimenti privati Hurghada"]
-            : settings.seo_keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean);
+            : seoLocale === "pl"
+              ? ["wycieczki Hurghada", "wycieczki łodzią Morze Czerwone", "snorkeling Hurghada", "safari na pustyni Egipt", "prywatne transfery Hurghada"]
+              : settings.seo_keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean);
 
   return {
     metadataBase: new URL("https://www.viabluetours.com"),
@@ -81,7 +83,7 @@ export default async function RootLayout({
   const requestHeaders = await headers();
   const cookieStore = await cookies();
   const requestedLocale = requestHeaders.get("x-via-blue-locale") ?? cookieStore.get("via-blue-language")?.value;
-  const locale: SiteLocale = requestedLocale === "de" || requestedLocale === "fr" || requestedLocale === "ro" || requestedLocale === "ru" || requestedLocale === "it" ? requestedLocale : "en";
+  const locale: SiteLocale = requestedLocale === "de" || requestedLocale === "fr" || requestedLocale === "ro" || requestedLocale === "ru" || requestedLocale === "it" || requestedLocale === "pl" ? requestedLocale : "en";
 
   const organizationSchema = {
     "@context": "https://schema.org",

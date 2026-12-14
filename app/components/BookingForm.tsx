@@ -14,6 +14,8 @@ import { russianHomeText } from "@/lib/russianHomeCopy";
 import { russianTourValue } from "@/lib/russianTourCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
 import { italianTourValue } from "@/lib/italianTourCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
+import { polishTourValue } from "@/lib/polishTourCopy";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 
 type BookingFormProps = {
@@ -235,8 +237,8 @@ const germanCountryNames: Record<string, string> = {
   "Japan": "Japan",
   "South Korea": "Südkorea"
 };
-const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
-const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
+const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
+const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
 
 const FlagIcon = ({
   iso,
@@ -273,8 +275,9 @@ export default function BookingForm({
   const [isRomanian, setIsRomanian] = useState(locale === "ro");
   const [isRussian, setIsRussian] = useState(locale === "ru");
   const [isItalian, setIsItalian] = useState(locale === "it");
-  const displayTourName = isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
-  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); }, [locale]);
+  const [isPolish, setIsPolish] = useState(locale === "pl");
+  const displayTourName = isPolish ? polishTourValue(tourName) : isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
+  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); setIsPolish(locale === "pl"); }, [locale]);
 
   const [name, setName] = useState("");
   const [nationality, setNationality] = useState("");
@@ -437,7 +440,7 @@ export default function BookingForm({
         );
 
         alert(
-          localStorage.getItem("via-blue-language") === "de" ? "Dein Konto konnte nicht überprüft werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de vérifier votre compte. Veuillez réessayer." : "Unable to verify your account. Please try again."
+          localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się zweryfikować Twojego konta. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Dein Konto konnte nicht überprüft werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de vérifier votre compte. Veuillez réessayer." : "Unable to verify your account. Please try again."
         );
 
         return;
@@ -470,7 +473,7 @@ export default function BookingForm({
           );
 
           alert(
-            localStorage.getItem("via-blue-language") === "de" ? "Deine Buchungssitzung konnte nicht gestartet werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de démarrer votre session de réservation. Veuillez réessayer." : "Unable to start your booking session. Please try again."
+            localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się rozpocząć sesji rezerwacji. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Deine Buchungssitzung konnte nicht gestartet werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de démarrer votre session de réservation. Veuillez réessayer." : "Unable to start your booking session. Please try again."
           );
 
           return;
@@ -501,13 +504,13 @@ export default function BookingForm({
         booking_details: {
           name: name.trim(),
           nationality:
-            nationality.trim() || "Not specified",
+            nationality.trim() || (isPolish ? "Nie podano" : "Not specified"),
           email: email.trim(),
           phone: fullPhone,
           hotel:
-            hotel.trim() || "Not specified",
+            hotel.trim() || (isPolish ? "Nie podano" : "Not specified"),
           room_number:
-            roomNumber.trim() || "Not specified",
+            roomNumber.trim() || (isPolish ? "Nie podano" : "Not specified"),
           adults: Number(adults),
           children: Number(children),
           infants: Number(infants),
@@ -583,7 +586,7 @@ export default function BookingForm({
         );
 
         alert(
-          localStorage.getItem("via-blue-language") === "de" ? "Deine Buchung konnte nicht gespeichert werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Votre réservation n’a pas pu être enregistrée. Veuillez réessayer." : "Your booking could not be saved. Please try again."
+          localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się zapisać rezerwacji. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Deine Buchung konnte nicht gespeichert werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Votre réservation n’a pas pu être enregistrée. Veuillez réessayer." : "Your booking could not be saved. Please try again."
         );
 
         return;
@@ -608,49 +611,49 @@ export default function BookingForm({
       /*
        * 7. WhatsApp message
        */
-      const message = `🌴 NEW BOOKING REQUEST
+      const message = `🌴 ${isPolish ? "NOWE ZGŁOSZENIE REZERWACJI" : "NEW BOOKING REQUEST"}
 
-🏝️ Tour: ${tourName}
+🏝️ ${isPolish ? "Wycieczka:" : "Tour:"} ${displayTourName}
 
-👤 Full Name: ${name.trim()}
+👤 ${isPolish ? "Imię i nazwisko:" : "Full Name:"} ${name.trim()}
 
-🌍 Nationality: ${nationality.trim() || "Not specified"}
+🌍 ${isPolish ? "Narodowość:" : "Nationality:"} ${nationality.trim() || (isPolish ? "Nie podano" : "Not specified")}
 
-✉️ Email: ${email.trim()}
+✉️ ${isPolish ? "E-mail:" : "Email:"} ${email.trim()}
 
-🏨 Hotel: ${hotel.trim() || "Not specified"}
+🏨 ${isPolish ? "Hotel:" : "Hotel:"} ${hotel.trim() || (isPolish ? "Nie podano" : "Not specified")}
 
-🚪 Room Number: ${roomNumber.trim() || "Not specified"}
+🚪 ${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber.trim() || (isPolish ? "Nie podano" : "Not specified")}
 
-📅 Date: ${date}
+📅 ${isPolish ? "Data:" : "Date:"} ${date}
 
-👨 Adults: ${adults}
+👨 ${isPolish ? "Dorośli:" : "Adults:"} ${adults}
 
-🧒 Children: ${children}
+🧒 ${isPolish ? "Dzieci:" : "Children:"} ${children}
 
-👶 Infants: ${infants}
+👶 ${isPolish ? "Małe dzieci:" : "Infants:"} ${infants}
 
-👥 Total Guests: ${totalGuests}
+👥 ${isPolish ? "Łączna liczba gości:" : "Total Guests:"} ${totalGuests}
 
-🧒 Children Ages: ${
+🧒 ${isPolish ? "Wiek dzieci:" : "Children Ages:"} ${
         childrenAgeValues.filter(Boolean).join(", ") || "-"
       }
 
-👶 Infant Ages: ${
+👶 ${isPolish ? "Wiek małych dzieci:" : "Infant Ages:"} ${
         infantAgeValues.filter(Boolean).join(", ") || "-"
       }
 
-💰 Adult Price: ${formatCurrency(adultPrice)}
+💰 ${isPolish ? "Cena za osobę dorosłą:" : "Adult Price:"} ${formatCurrency(adultPrice)}
 
-💰 Child Price: ${formatCurrency(childPrice)}
+💰 ${isPolish ? "Cena za dziecko:" : "Child Price:"} ${formatCurrency(childPrice)}
 
-💰 Infant Price: ${formatCurrency(infantPrice)}
+💰 ${isPolish ? "Cena za małe dziecko:" : "Infant Price:"} ${formatCurrency(infantPrice)}
 
-💰 Total Price: ${formatCurrency(totalPrice)}\n\n💶 Original EUR Total: €${totalPrice}\n\nCurrency: ${currency} (rate: ${rate || "unavailable"})
+💰 ${isPolish ? "Cena całkowita:" : "Total Price:"} ${formatCurrency(totalPrice)}\n\n💶 ${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency} (${isPolish ? "kurs" : "rate"}: ${rate || (isPolish ? "niedostępny" : "unavailable")})
 
 📱 WhatsApp: ${fullPhone}
 
-📝 Notes:
+📝 ${isPolish ? "Uwagi:" : "Notes:"}
 
 ${notes.trim() || "-"}`;
 
@@ -676,7 +679,7 @@ ${notes.trim() || "-"}`;
        * 10. Success
        */
       alert(
-        (localStorage.getItem("via-blue-language") === "de" ? "Buchung erfolgreich gespeichert!" : localStorage.getItem("via-blue-language") === "fr" ? "Réservation enregistrée avec succès !" : "Booking saved successfully!")
+        (localStorage.getItem("via-blue-language") === "pl" ? "Rezerwacja została pomyślnie zapisana!" : localStorage.getItem("via-blue-language") === "de" ? "Buchung erfolgreich gespeichert!" : localStorage.getItem("via-blue-language") === "fr" ? "Réservation enregistrée avec succès !" : "Booking saved successfully!")
       );
     } catch (error) {
       console.error(
@@ -696,7 +699,7 @@ ${notes.trim() || "-"}`;
       );
 
       alert(
-        localStorage.getItem("via-blue-language") === "de" ? "Beim Senden Ihrer Buchung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Une erreur s’est produite lors de l’envoi de votre réservation. Veuillez réessayer." : "Something went wrong while submitting your booking. Please try again."
+        localStorage.getItem("via-blue-language") === "pl" ? "Wystąpił błąd podczas wysyłania rezerwacji. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Beim Senden Ihrer Buchung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Une erreur s’est produite lors de l’envoi de votre réservation. Veuillez réessayer." : "Something went wrong while submitting your booking. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -732,7 +735,7 @@ ${notes.trim() || "-"}`;
 
             <div className="mt-7 flex flex-wrap gap-3">
               <div className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur-md">
-                {tourType}
+                {isPolish ? polishTourValue(tourType) : tourType}
               </div>
 
               <div className="rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-sm font-bold text-orange-300 backdrop-blur-md">
@@ -770,7 +773,7 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Vollständigen Namen eingeben *" : isFrench ? "Saisir le nom complet *" : isRomanian ? "Introdu numele complet *" : isRussian ? "Введите полное имя *" : "Enter full name *"}
+                  placeholder={isPolish ? "Wpisz imię i nazwisko *" : isGerman ? "Vollständigen Namen eingeben *" : isFrench ? "Saisir le nom complet *" : isRomanian ? "Introdu numele complet *" : isRussian ? "Введите полное имя *" : "Enter full name *"}
                   value={name}
                   onChange={(e) =>
                     setName(e.target.value)
@@ -795,8 +798,8 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
-                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                  placeholder={isPolish ? "Narodowość" : isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
+                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                   onChange={(e) => {
                     setNationality(e.target.value);
                     setIsNationalityOpen(true);
@@ -831,7 +834,7 @@ ${notes.trim() || "-"}`;
                             }}
                             className="block w-full px-4 py-3 text-left text-gray-900 transition hover:bg-blue-50"
                           >
-                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                           </button>
                         )
                       )}
@@ -851,7 +854,7 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="email"
-                  placeholder={isGerman ? "E-Mail *" : isFrench ? "E-mail *" : isRomanian ? "E-mail *" : isRussian ? "Электронная почта *" : "Email *"}
+                  placeholder={isPolish ? "E-mail *" : isGerman ? "E-Mail *" : isFrench ? "E-mail *" : isRomanian ? "E-mail *" : isRussian ? "Электронная почта *" : "Email *"}
                   value={email}
                   onChange={(e) =>
                     setEmail(e.target.value)
@@ -888,7 +891,7 @@ ${notes.trim() || "-"}`;
                     >
                       <FlagIcon
                         iso={selectedCountry.iso}
-                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                       />
 
                       <span className="font-bold">
@@ -904,7 +907,7 @@ ${notes.trim() || "-"}`;
                       <div className="absolute z-30 mt-2 w-72 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_20px_50px_rgba(7,26,54,0.14)]">
                         <input
                           type="text"
-                          placeholder={isGerman ? "Land suchen..." : isFrench ? "Rechercher un pays..." : isRomanian ? "Caută țara..." : isRussian ? "Поиск страны..." : "Search country..."}
+                          placeholder={isPolish ? "Szukaj kraju..." : isGerman ? "Land suchen..." : isFrench ? "Rechercher un pays..." : isRomanian ? "Caută țara..." : isRussian ? "Поиск страны..." : "Search country..."}
                           value={countrySearch}
                           onChange={(e) =>
                             setCountrySearch(
@@ -933,11 +936,11 @@ ${notes.trim() || "-"}`;
                               >
                                 <FlagIcon
                                   iso={c.iso}
-                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 />
 
                                 <span className="flex-1">
-                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 </span>
 
                                 <span className="font-bold text-gray-500">
@@ -953,7 +956,7 @@ ${notes.trim() || "-"}`;
 
                   <input
                     type="tel"
-                    placeholder={isGerman ? "Nummer" : isFrench ? "Numéro" : isRomanian ? "Număr" : isRussian ? "Номер" : "Number"}
+                    placeholder={isPolish ? "Numer" : isGerman ? "Nummer" : isFrench ? "Numéro" : isRomanian ? "Număr" : isRussian ? "Номер" : "Number"}
                     value={phone}
                     onChange={(e) =>
                       setPhone(e.target.value)
@@ -994,7 +997,7 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Hotelname" : isFrench ? "Nom de l’hôtel" : isRomanian ? "Numele hotelului" : isRussian ? "Название отеля" : "Hotel name"}
+                  placeholder={isPolish ? "Nazwa hotelu" : isGerman ? "Hotelname" : isFrench ? "Nom de l’hôtel" : isRomanian ? "Numele hotelului" : isRussian ? "Название отеля" : "Hotel name"}
                   value={hotel}
                   onChange={(e) =>
                     setHotel(e.target.value)
@@ -1010,7 +1013,7 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room number"}
+                  placeholder={isPolish ? "Numer pokoju" : isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room number"}
                   value={roomNumber}
                   onChange={(e) =>
                     setRoomNumber(e.target.value)
@@ -1200,31 +1203,31 @@ ${notes.trim() || "-"}`;
                         }}
                       >
                         <option value="">
-                          {isGerman ? `Alter für Kind ${index + 1} auswählen` : isFrench ? `Choisir l’âge de l’enfant ${index + 1}` : isRomanian ? `Alege vârsta copilului ${index + 1}` : isRussian ? `Выберите возраст ребёнка ${index + 1}` : `Select Child ${index + 1} Age`}
+                          {isPolish ? `Wybierz wiek dziecka ${index + 1}` : isGerman ? `Alter für Kind ${index + 1} auswählen` : isFrench ? `Choisir l’âge de l’enfant ${index + 1}` : isRomanian ? `Alege vârsta copilului ${index + 1}` : isRussian ? `Выберите возраст ребёнка ${index + 1}` : `Select Child ${index + 1} Age`}
                         </option>
 
                         <option value="5">
-                          {isGerman ? "5 Jahre" : isFrench ? "5 ans" : isRomanian ? "5 ani" : isRussian ? "5 лет" : "5 years"}
+                          {isPolish ? "5 lat" : isGerman ? "5 Jahre" : isFrench ? "5 ans" : isRomanian ? "5 ani" : isRussian ? "5 лет" : "5 years"}
                         </option>
 
                         <option value="6">
-                          {isGerman ? "6 Jahre" : isFrench ? "6 ans" : isRomanian ? "6 ani" : isRussian ? "6 лет" : "6 years"}
+                          {isPolish ? "6 lat" : isGerman ? "6 Jahre" : isFrench ? "6 ans" : isRomanian ? "6 ani" : isRussian ? "6 лет" : "6 years"}
                         </option>
 
                         <option value="7">
-                          {isGerman ? "7 Jahre" : isFrench ? "7 ans" : isRomanian ? "7 ani" : isRussian ? "7 лет" : "7 years"}
+                          {isPolish ? "7 lat" : isGerman ? "7 Jahre" : isFrench ? "7 ans" : isRomanian ? "7 ani" : isRussian ? "7 лет" : "7 years"}
                         </option>
 
                         <option value="8">
-                          {isGerman ? "8 Jahre" : isFrench ? "8 ans" : isRomanian ? "8 ani" : isRussian ? "8 лет" : "8 years"}
+                          {isPolish ? "8 lat" : isGerman ? "8 Jahre" : isFrench ? "8 ans" : isRomanian ? "8 ani" : isRussian ? "8 лет" : "8 years"}
                         </option>
 
                         <option value="9">
-                          {isGerman ? "9 Jahre" : isFrench ? "9 ans" : isRomanian ? "9 ani" : isRussian ? "9 лет" : "9 years"}
+                          {isPolish ? "9 lat" : isGerman ? "9 Jahre" : isFrench ? "9 ans" : isRomanian ? "9 ani" : isRussian ? "9 лет" : "9 years"}
                         </option>
 
                         <option value="10">
-                          {isGerman ? "10 Jahre" : isFrench ? "10 ans" : isRomanian ? "10 ani" : isRussian ? "10 лет" : "10 years"}
+                          {isPolish ? "10 lat" : isGerman ? "10 Jahre" : isFrench ? "10 ans" : isRomanian ? "10 ani" : isRussian ? "10 лет" : "10 years"}
                         </option>
                       </select>
 
@@ -1271,23 +1274,23 @@ ${notes.trim() || "-"}`;
                         }}
                       >
                         <option value="">
-                          {isGerman ? `Alter für Kleinkind ${index + 1} auswählen` : isFrench ? `Choisir l’âge du bébé ${index + 1}` : isRomanian ? `Alege vârsta bebelușului ${index + 1}` : isRussian ? `Выберите возраст малыша ${index + 1}` : `Select Infant ${index + 1} Age`}
+                          {isPolish ? `Wybierz wiek małego dziecka ${index + 1}` : isGerman ? `Alter für Kleinkind ${index + 1} auswählen` : isFrench ? `Choisir l’âge du bébé ${index + 1}` : isRomanian ? `Alege vârsta bebelușului ${index + 1}` : isRussian ? `Выберите возраст малыша ${index + 1}` : `Select Infant ${index + 1} Age`}
                         </option>
 
                         <option value="1">
-                          {isGerman ? "1 Jahr" : isFrench ? "1 an" : isRomanian ? "1 an" : isRussian ? "1 год" : "1 year"}
+                          {isPolish ? "1 rok" : isGerman ? "1 Jahr" : isFrench ? "1 an" : isRomanian ? "1 an" : isRussian ? "1 год" : "1 year"}
                         </option>
 
                         <option value="2">
-                          {isGerman ? "2 Jahre" : isFrench ? "2 ans" : isRomanian ? "2 ani" : isRussian ? "2 года" : "2 years"}
+                          {isPolish ? "2 lata" : isGerman ? "2 Jahre" : isFrench ? "2 ans" : isRomanian ? "2 ani" : isRussian ? "2 года" : "2 years"}
                         </option>
 
                         <option value="3">
-                          {isGerman ? "3 Jahre" : isFrench ? "3 ans" : isRomanian ? "3 ani" : isRussian ? "3 года" : "3 years"}
+                          {isPolish ? "3 lata" : isGerman ? "3 Jahre" : isFrench ? "3 ans" : isRomanian ? "3 ani" : isRussian ? "3 года" : "3 years"}
                         </option>
 
                         <option value="4">
-                          {isGerman ? "4 Jahre" : isFrench ? "4 ans" : isRomanian ? "4 ani" : isRussian ? "4 года" : "4 years"}
+                          {isPolish ? "4 lata" : isGerman ? "4 Jahre" : isFrench ? "4 ans" : isRomanian ? "4 ani" : isRussian ? "4 года" : "4 years"}
                         </option>
                       </select>
 
@@ -1366,7 +1369,7 @@ ${notes.trim() || "-"}`;
 
             <textarea
               rows={5}
-              placeholder={isGerman ? "Besondere Wünsche / Anmerkungen" : isFrench ? "Demandes particulières / remarques" : isRomanian ? "Solicitări speciale / note" : isRussian ? "Особые пожелания / примечания" : "Special requests / notes"}
+              placeholder={isPolish ? "Dodatkowe życzenia / uwagi" : isGerman ? "Besondere Wünsche / Anmerkungen" : isFrench ? "Demandes particulières / remarques" : isRomanian ? "Solicitări speciale / note" : isRussian ? "Особые пожелания / примечания" : "Special requests / notes"}
               value={notes}
               onChange={(e) =>
                 setNotes(e.target.value)
@@ -1390,15 +1393,15 @@ ${notes.trim() || "-"}`;
                   className="mt-1 h-4 w-4 shrink-0 accent-[#071a36]"
                 />
                 <span>
-                  {isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
+                  {isPolish ? "Przeczytałem(-am) i akceptuję " : isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
                   <Link href={locale === "en" ? "/booking-terms" : `/${locale}/booking-terms`} target="_blank" className="font-extrabold text-[#071a36] underline underline-offset-4 hover:text-orange-600">
-                    {isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
+                    {isPolish ? "Regulamin rezerwacji" : isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
                   </Link>
                 </span>
               </label>
               {submitAttempted && !termsAccepted && (
                 <p className="mt-2 text-sm font-semibold text-red-600">
-                  {isGerman ? "Bitte akzeptieren Sie die Buchungsbedingungen." : isFrench ? "Veuillez accepter les conditions de réservation." : isRomanian ? "Vă rugăm să acceptați termenii rezervării." : isRussian ? "Пожалуйста, примите условия бронирования." : isItalian ? "Accetta i termini e le condizioni di prenotazione." : "Please accept the booking terms to continue."}
+                  {isPolish ? "Zaakceptuj regulamin rezerwacji, aby kontynuować." : isGerman ? "Bitte akzeptieren Sie die Buchungsbedingungen." : isFrench ? "Veuillez accepter les conditions de réservation." : isRomanian ? "Vă rugăm să acceptați termenii rezervării." : isRussian ? "Пожалуйста, примите условия бронирования." : isItalian ? "Accetta i termini e le condizioni di prenotazione." : "Please accept the booking terms to continue."}
                 </p>
               )}
             </div>
@@ -1497,7 +1500,7 @@ ${notes.trim() || "-"}`;
                           </span>
 
                           <span>
-                            {isFrench ? frenchTourValue(item) : isRomanian ? romanianTourValue(item) : isRussian ? russianTourValue(item) : item}
+                            {isPolish ? polishTourValue(item) : isFrench ? frenchTourValue(item) : isRomanian ? romanianTourValue(item) : isRussian ? russianTourValue(item) : item}
                           </span>
                         </li>
                       )

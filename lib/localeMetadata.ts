@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 const BASE_URL = "https://www.viabluetours.com";
-const LOCALES = ["de", "fr", "ro", "ru", "it"] as const;
+const LOCALES = ["de", "fr", "ro", "ru", "it", "pl"] as const;
 type Locale = "en" | (typeof LOCALES)[number];
 const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
   "/": {
@@ -184,6 +184,23 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     ]
   }
 };
+
+const POLISH_SEO_COPY: Record<string, [string, string]> = {
+  "/": ["Wycieczki i prywatne transfery w Hurghadzie", "Odkryj wycieczki w Hurghadzie, rejsy po Morzu Czerwonym, snorkeling, safari na pustyni i prywatne transfery z Via Blue."],
+  "/about": ["O Via Blue | Wycieczki i transfery w Hurghadzie", "Poznaj Via Blue — lokalną firmę turystyczną z Hurghady, oferującą wycieczki po Morzu Czerwonym, prywatne transfery i pomoc na miejscu w Egipcie."],
+  "/contact": ["Kontakt z Via Blue | Wycieczki i transfery w Hurghadzie", "Skontaktuj się z Via Blue, aby zaplanować wycieczki w Hurghadzie, atrakcje nad Morzem Czerwonym oraz prywatne transfery lotniskowe i hotelowe."],
+  "/tours": ["Wycieczki i atrakcje w Hurghadzie", "Odkryj wycieczki w Hurghadzie: rejsy na wyspy, snorkeling, nurkowanie, safari na pustyni i jednodniowe wycieczki po Egipcie."],
+  "/transfers": ["Transfery lotniskowe i hotelowe w Hurghadzie", "Zarezerwuj prywatny transfer z lotniska, do hotelu lub między hotelami w Hurghadzie, Sahl Hasheesh, Makadi Bay, El Gouna, Soma Bay i Safadze."],
+  "/luxury-tours": ["Prywatne wycieczki premium po Egipcie", "Odkryj prywatne wycieczki z Hurghady do Luksoru i Kairu, rejsy po Morzu Czerwonym oraz ekskluzywne przygody na pustyni."],
+  "/ai-trip-planner": ["Planer podróży AI do Hurghady", "Stwórz indywidualny plan pobytu w Hurghadzie z rejsami, wyspami, snorkelingiem, safari na pustyni i wycieczkami po Egipcie dopasowanymi do budżetu."],
+  "/things-to-do-in-hurghada": ["Co robić w Hurghadzie | Lokalny przewodnik", "Poznaj atrakcje Hurghady: rejsy na wyspy Morza Czerwonego, snorkeling, safari na pustyni, jazdę konną i wycieczki po Egipcie z Via Blue."],
+  "/sim-card": ["Karta SIM i internet mobilny w Egipcie", "Pozostań w kontakcie w Egipcie dzięki lokalnej karcie SIM z pakietem 25 GB i połączeniami. Odbiór na lotnisku lub dostawa do hotelu."],
+  "/booking-terms": ["Warunki rezerwacji | Via Blue","Zapoznaj się z warunkami rezerwacji, płatności, anulowania i zasadami odbioru podczas wycieczek z Via Blue."],
+  "/login": ["Logowanie | Via Blue","Zaloguj się na swoje konto Via Blue, aby zarządzać rezerwacjami i danymi podróży."],
+  "/forgot-password": ["Odzyskiwanie hasła | Via Blue","Zresetuj hasło do konta Via Blue i odzyskaj dostęp do swoich rezerwacji."],
+  "/account": ["Moje konto | Via Blue","Zarządzaj swoim kontem Via Blue, danymi kontaktowymi i rezerwacjami."],
+};
+
 export function getOpenGraphLocale(locale: string): string {
   const locales: Record<string, string> = {
     en: "en_US",
@@ -192,6 +209,7 @@ export function getOpenGraphLocale(locale: string): string {
     ro: "ro_RO",
     ru: "ru_RU",
     it: "it_IT",
+    pl: "pl_PL",
   };
   return locales[locale] ?? "en_US";
 }
@@ -209,6 +227,7 @@ export async function getLocalizedAlternates(pathname: string) {
   ro: `${BASE_URL}${localizedPath("ro")}`,
   ru: `${BASE_URL}${localizedPath("ru")}`,
   it: `${BASE_URL}${localizedPath("it")}`,
+  pl: `${BASE_URL}${localizedPath("pl")}`,
   "x-default": `${BASE_URL}${localizedPath("en")}`,
  };
  return { canonical: `${BASE_URL}${canonicalPath}`, languages };
@@ -216,6 +235,7 @@ export async function getLocalizedAlternates(pathname: string) {
 export async function getLocalizedSeo(pathname: string) {
  const h = await headers(); const requested = h.get("x-via-blue-locale");
  const locale: Locale = LOCALES.includes(requested as (typeof LOCALES)[number]) ? requested as (typeof LOCALES)[number] : "en";
- const copy = SEO_COPY[pathname]?.[locale] ?? SEO_COPY[pathname]?.en;
+ const dynamicPolishCopy: [string, string] | undefined = pathname.startsWith("/tours/") ? ["Wycieczka w Hurghadzie | Via Blue", "Poznaj szczegóły wycieczki, program, zawarte usługi i dostępne terminy. Zarezerwuj online z Via Blue."] : pathname.startsWith("/luxury-tours/") ? ["Prywatna wycieczka premium | Via Blue", "Odkryj szczegóły prywatnej wycieczki premium z Hurghady i zarezerwuj komfortową podróż z Via Blue."] : pathname.startsWith("/transfers/") ? ["Prywatny transfer w Egipcie | Via Blue", "Sprawdź szczegóły prywatnego transferu lotniskowego lub hotelowego i zarezerwuj przejazd z Via Blue."] : undefined;
+ const copy = locale === "pl" ? (POLISH_SEO_COPY[pathname] ?? dynamicPolishCopy ?? SEO_COPY[pathname]?.en) : (SEO_COPY[pathname]?.[locale] ?? SEO_COPY[pathname]?.en);
  return { locale, ...(copy ? { title: copy[0], description: copy[1] } : {}), alternates: await getLocalizedAlternates(pathname) };
 }

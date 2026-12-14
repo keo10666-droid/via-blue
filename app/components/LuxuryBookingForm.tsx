@@ -4,6 +4,8 @@ import { frenchHomeText } from "@/lib/frenchHomeCopy";
 import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
+import { polishLuxuryText } from "@/lib/polishLuxuryCopy";
 import { supabase } from "@/lib/supabase";
 import { useSiteLocale } from "./LocaleProvider";
 
@@ -589,8 +591,9 @@ export default function LuxuryBookingForm({
   const [isRomanian, setIsRomanian] = useState(locale === "ro");
   const [isRussian, setIsRussian] = useState(locale === "ru");
   const [isItalian, setIsItalian] = useState(locale === "it");
-  const displayTourName = isGerman ? (germanLuxuryTourNames[tourName] ?? tourName) : isFrench ? frenchHomeText(tourName) : isRomanian ? romanianHomeText(tourName) : isRussian ? russianHomeText(tourName) : isItalian ? italianHomeText(tourName) : tourName;
-  const displayTourType = isGerman ? (germanLuxuryTourTypes[tourType] ?? tourType) : isFrench ? frenchHomeText(tourType) : isRomanian ? romanianHomeText(tourType) : isRussian ? russianHomeText(tourType) : isItalian ? italianHomeText(tourType) : tourType;
+  const [isPolish, setIsPolish] = useState(locale === "pl");
+  const displayTourName = isGerman ? (germanLuxuryTourNames[tourName] ?? tourName) : isFrench ? frenchHomeText(tourName) : isRomanian ? romanianHomeText(tourName) : isRussian ? russianHomeText(tourName) : isItalian ? italianHomeText(tourName) : isPolish ? polishLuxuryText(tourName) : tourName;
+  const displayTourType = isGerman ? (germanLuxuryTourTypes[tourType] ?? tourType) : isFrench ? frenchHomeText(tourType) : isRomanian ? romanianHomeText(tourType) : isRussian ? russianHomeText(tourType) : isItalian ? italianHomeText(tourType) : isPolish ? polishLuxuryText(tourType) : tourType;
   const displayIncluded = isGerman
     ? included.map((item) => germanLuxuryIncluded[item] ?? item)
     : isFrench
@@ -601,8 +604,10 @@ export default function LuxuryBookingForm({
           ? included.map((item) => russianHomeText(item))
           : isItalian
             ? included.map((item) => italianHomeText(item))
-            : included;
-  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); }, [locale]);
+            : isPolish
+              ? included.map((item) => polishLuxuryText(item))
+              : included;
+  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); setIsPolish(locale === "pl"); }, [locale]);
 
   const [name, setName] = useState("");
   const [nationality, setNationality] = useState("");
@@ -774,7 +779,7 @@ export default function LuxuryBookingForm({
     selectedIslands.length
       ? `Islands: ${selectedIslands.join(", ")}`
       : "",
-    effectiveLionPhotoCount > 0 ? `Photo with the lion: ${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)} (adults, children and infants charged equally)` : "",
+    effectiveLionPhotoCount > 0 ? `Photo with the lion: ${effectiveLionPhotoCount} ${isPolish ? "osób" : "people"} × €10 = ${formatCurrency(lionPhotoTotal)} (adults, children and infants charged equally)` : "",
   ].filter(Boolean).join("\n");
 
   const filteredNationalities = useMemo(() => {
@@ -896,37 +901,37 @@ export default function LuxuryBookingForm({
   const fullPhone = `${selectedCountry.dialCode} ${phone.trim()}`;
 
   const message = `
-NEW LUXURY BOOKING REQUEST
+${isPolish ? "NOWE ZGŁOSZENIE REZERWACJI PRYWATNEJ" : "NEW LUXURY BOOKING REQUEST"}
 
-Tour: ${displayTourName}
+${isPolish ? "Wycieczka:" : "Tour:"} ${displayTourName}
 
-${passportRequired ? `Preferred Guide Language: ${guideLanguage}\n\n` : ""}
+${passportRequired ? `${isPolish ? "Preferowany język przewodnika:" : "Preferred Guide Language:"} ${guideLanguage}\n\n` : ""}
 
-Type: ${displayTourType}
+${isPolish ? "Rodzaj:" : "Type:"} ${displayTourType}
 
-Full Name: ${name.trim()}
+${isPolish ? "Imię i nazwisko:" : "Full Name:"} ${name.trim()}
 
-Nationality: ${nationality || "Not specified"}
+${isPolish ? "Narodowość:" : "Nationality:"} ${nationality || (isPolish ? "Nie podano" : "Not specified")}
 
-Email: ${email.trim()}
+${isPolish ? "E-mail:" : "Email:"} ${email.trim()}
 
-Hotel: ${hotel || "Not specified"}
+${isPolish ? "Hotel:" : "Hotel:"} ${hotel || (isPolish ? "Nie podano" : "Not specified")}
 
-Room Number: ${roomNumber || "Not specified"}
+${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber || (isPolish ? "Nie podano" : "Not specified")}
 
-Date: ${date}
+${isPolish ? "Data:" : "Date:"} ${date}
 
-Adults: ${adults}\nChildren: ${children} (ages: ${childAges.join(", ") || "not specified"})\nInfants: ${infants} (ages in months: ${infantAges.join(", ") || "not specified"})\nTotal chargeable/capacity guests: ${totalGuests}\nTotal people including infants: ${recordedGuests}
+${isPolish ? "Dorośli:" : "Adults:"} ${adults}\n${isPolish ? "Dzieci:" : "Children:"} ${children} (${isPolish ? "wiek:" : "ages:"} ${childAges.join(", ") || (isPolish ? "nie podano" : "not specified")})\n${isPolish ? "Niemowlęta:" : "Infants:"} ${infants} (${isPolish ? "wiek w miesiącach:" : "ages in months:"} ${infantAges.join(", ") || (isPolish ? "nie podano" : "not specified")})\n${isPolish ? "Łączna liczba płatnych gości / miejsc:" : "Total chargeable/capacity guests:"} ${totalGuests}\n${isPolish ? "Łączna liczba osób, w tym niemowląt:" : "Total people including infants:"} ${recordedGuests}
 
-Lion photo with the lion: ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : "Not selected"}
+${isPolish ? "Zdjęcie z lwem:" : "Lion photo with the lion:"} ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} ${isPolish ? "osób" : "people"} × €10 = ${formatCurrency(lionPhotoTotal)}` : (isPolish ? "Nie wybrano" : "Not selected")}
 
 ${pricingDetails ? `${pricingDetails}; ` : ""}
 
-PRIVATE TOUR PRICE: ${formatCurrency(totalPrice)}\n\nOriginal EUR Total: €${totalPrice}\n\nCurrency: ${currency}\n\nExchange Rate (EUR to ${currency}): ${rate || "unavailable"}${pricingValid ? "" : " (Please select a vehicle/range that supports your group size)"}
+${isPolish ? "CENA WYCIECZKI PRYWATNEJ:" : "PRIVATE TOUR PRICE:"} ${formatCurrency(totalPrice)}\n\n${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency}\n\n${isPolish ? `Kurs wymiany (EUR na ${currency}):` : `Exchange Rate (EUR to ${currency}):`} ${rate || (isPolish ? "niedostępny" : "unavailable")}${pricingValid ? "" : " (${isPolish ? "Wybierz pojazd lub zakres odpowiedni dla liczebności grupy" : "Please select a vehicle/range that supports your group size"})"}
 
-WhatsApp: ${fullPhone}
+${isPolish ? "WhatsApp:" : "WhatsApp:"} ${fullPhone}
 
-Notes:
+${isPolish ? "Uwagi:" : "Notes:"}
 ${notes.trim() || "-"}
 `;
 
@@ -943,6 +948,7 @@ ${notes.trim() || "-"}
     const bookingFormData = new FormData();
     bookingFormData.append("subject", `New Luxury Tour Booking - ${displayTourName}`);
     bookingFormData.append("tourSlug", tourSlug || "");
+    bookingFormData.append("locale", locale);
     bookingFormData.append(
       "html",
       `
@@ -982,7 +988,7 @@ ${notes.trim() || "-"}
     const bookingErrorMessage =
       error instanceof Error && error.message.trim()
         ? error.message
-        : "Booking could not be submitted. Please try again or contact Via Blue directly.";
+        : isPolish ? "Nie udało się wysłać rezerwacji. Spróbuj ponownie lub skontaktuj się bezpośrednio z Via Blue." : "Booking could not be submitted. Please try again or contact Via Blue directly.";
     alert(bookingErrorMessage);
   }
 };
@@ -996,7 +1002,7 @@ ${notes.trim() || "-"}
         email={email.trim()}
         emailSent={confirmationEmailSent}
         backHref="/luxury-tours"
-        backLabel={isGerman ? "Zurück zu den Luxus-Ausflügen" : isFrench ? "Retour aux excursions VIP" : isRomanian ? "Înapoi la excursiile VIP" : isRussian ? "Назад к VIP-турам" : "Back to Luxury Tours"}
+        backLabel={isPolish ? "Wróć do wycieczek premium" : isGerman ? "Zurück zu den Luxus-Ausflügen" : isFrench ? "Retour aux excursions VIP" : isRomanian ? "Înapoi la excursiile VIP" : isRussian ? "Назад к VIP-турам" : "Back to Luxury Tours"}
         onClose={() => setShowSuccess(false)}
       />
       <main className="min-h-screen bg-[#f5f7fa] px-4 py-8 sm:px-6 lg:py-12">
@@ -1101,7 +1107,7 @@ ${notes.trim() || "-"}
 
                         <input
                           type="text"
-                          placeholder={isGerman ? "Vollständigen Namen eingeben" : isFrench ? "Saisir le nom complet" : isRomanian ? "Introdu numele complet" : isRussian ? "Введите полное имя" : "Enter full name"}
+                          placeholder={isPolish ? "Wpisz imię i nazwisko" : isGerman ? "Vollständigen Namen eingeben" : isFrench ? "Saisir le nom complet" : isRomanian ? "Introdu numele complet" : isRussian ? "Введите полное имя" : "Enter full name"}
                           value={name}
                           onChange={(e) =>
                             setName(e.target.value)
@@ -1131,7 +1137,7 @@ ${notes.trim() || "-"}
 
                         <input
                           type="text"
-                          placeholder={isGerman ? "Nationalität auswählen" : isFrench ? "Choisir la nationalité" : isRomanian ? "Selectează naționalitatea" : isRussian ? "Выберите гражданство" : "Select nationality"}
+                          placeholder={isPolish ? "Wybierz narodowość" : isGerman ? "Nationalität auswählen" : isFrench ? "Choisir la nationalité" : isRomanian ? "Selectează naționalitatea" : isRussian ? "Выберите гражданство" : "Select nationality"}
                           value={nationality}
                           onChange={(e) => {
                             setNationality(e.target.value);
@@ -1190,7 +1196,7 @@ ${notes.trim() || "-"}
 
                         <input
                           type="email"
-                          placeholder={isGerman ? "du@beispiel.de" : isFrench ? "vous@exemple.com" : isRomanian ? "nume@exemplu.ro" : isRussian ? "ваш@email.com" : "you@example.com"}
+                          placeholder={isPolish ? "ty@przyklad.pl" : isGerman ? "du@beispiel.de" : isFrench ? "vous@exemple.com" : isRomanian ? "nume@exemplu.ro" : isRussian ? "ваш@email.com" : "you@example.com"}
                           value={email}
                           onChange={(e) =>
                             setEmail(e.target.value)
@@ -1243,7 +1249,7 @@ ${notes.trim() || "-"}
                               <div className="border-b border-slate-100 p-3">
                                 <input
                                   type="text"
-                                  placeholder={isGerman ? "Land oder Vorwahl suchen..." : isFrench ? "Rechercher un pays ou un indicatif..." : isRomanian ? "Caută țara sau prefixul telefonic..." : isRussian ? "Поиск страны или кода..." : "Search country or dial code..."}
+                                  placeholder={isPolish ? "Szukaj kraju lub numeru kierunkowego..." : isGerman ? "Land oder Vorwahl suchen..." : isFrench ? "Rechercher un pays ou un indicatif..." : isRomanian ? "Caută țara sau prefixul telefonic..." : isRussian ? "Поиск страны или кода..." : "Search country or dial code..."}
                                   value={countrySearch}
                                   onChange={(e) =>
                                     setCountrySearch(
@@ -1300,7 +1306,7 @@ ${notes.trim() || "-"}
 
                           <input
                             type="tel"
-                            placeholder={isGerman ? "WhatsApp-Nummer" : isFrench ? "Numéro WhatsApp" : isRomanian ? "Număr WhatsApp" : isRussian ? "Номер WhatsApp" : "WhatsApp number"}
+                            placeholder={isPolish ? "Numer WhatsApp" : isGerman ? "WhatsApp-Nummer" : isFrench ? "Numéro WhatsApp" : isRomanian ? "Număr WhatsApp" : isRussian ? "Номер WhatsApp" : "WhatsApp number"}
                             value={phone}
                             onChange={(e) =>
                               setPhone(e.target.value)
@@ -1356,7 +1362,7 @@ ${notes.trim() || "-"}
 
                         <input
                           type="text"
-                          placeholder={isGerman ? "Name Ihres Hotels" : isFrench ? "Nom de l’hôtel" : isRomanian ? "Numele hotelului" : isRussian ? "Название отеля" : "Hotel name"}
+                          placeholder={isPolish ? "Nazwa hotelu" : isGerman ? "Name Ihres Hotels" : isFrench ? "Nom de l’hôtel" : isRomanian ? "Numele hotelului" : isRussian ? "Название отеля" : "Hotel name"}
                           value={hotel}
                           onChange={(e) =>
                             setHotel(e.target.value)
@@ -1378,7 +1384,7 @@ ${notes.trim() || "-"}
 
                         <input
                           type="text"
-                          placeholder={isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room number"}
+                          placeholder={isPolish ? "Numer pokoju" : isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room number"}
                           value={roomNumber}
                           onChange={(e) =>
                             setRoomNumber(e.target.value)
@@ -1627,14 +1633,14 @@ ${notes.trim() || "-"}
                             <p className="text-sm font-bold text-[#071a36]">{group.title}</p>
                             <p className="mt-1 text-[11px] text-slate-500">{group.subtitle}</p>
                             <div className="mt-4 flex items-center justify-between gap-3">
-                              <button type="button" aria-label={isGerman ? group.key + " entfernen" : isFrench ? "Supprimer " + group.key : isRomanian ? "Elimină " + group.key : isRussian ? "Удалить " + russianHomeText(group.key) : "Remove " + group.key} onClick={() => {
+                              <button type="button" aria-label={isPolish ? "Usuń " + polishHomeText(group.key) : isGerman ? group.key + " entfernen" : isFrench ? "Supprimer " + group.key : isRomanian ? "Elimină " + group.key : isRussian ? "Удалить " + russianHomeText(group.key) : "Remove " + group.key} onClick={() => {
                                 const next = Math.max(group.min, group.count - 1);
                                 group.set(next);
                                 if (group.key === "children") setChildAges((ages) => ages.slice(0, next));
                                 if (group.key === "infants") setInfantAges((ages) => ages.slice(0, next));
                               }} disabled={group.count <= group.min} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#071a36] disabled:opacity-30"><MinusIcon /></button>
                               <span className="text-xl font-bold tabular-nums text-[#071a36]">{group.count}</span>
-                              <button type="button" aria-label={isGerman ? group.key + " hinzufügen" : isFrench ? "Ajouter " + group.key : isRomanian ? "Adaugă " + group.key : isRussian ? "Добавить " + russianHomeText(group.key) : "Add " + group.key} onClick={() => {
+                              <button type="button" aria-label={isPolish ? "Dodaj " + polishHomeText(group.key) : isGerman ? group.key + " hinzufügen" : isFrench ? "Ajouter " + group.key : isRomanian ? "Adaugă " + group.key : isRussian ? "Добавить " + russianHomeText(group.key) : "Add " + group.key} onClick={() => {
                                 if (totalGuests >= maxGuests) return;
                                 group.set(group.count + 1);
                                 if (group.key === "children") setChildAges((ages) => [...ages, ""]);
@@ -1652,8 +1658,8 @@ ${notes.trim() || "-"}
                               <label key={index} className="text-xs font-semibold text-slate-600">
                                 <HomeText en={"Child " + (index + 1)} de={"Kind " + (index + 1)} />
                                 <select value={childAges[index] ?? ""} onChange={(e) => setChildAges((ages) => Array.from({ length: children }, (_, i) => i === index ? e.target.value : (ages[i] ?? "")))} className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800">
-                                  <option value="">{isGerman ? "Alter auswählen" : isFrench ? "Choisir l’âge" : isRomanian ? "Alege vârsta" : isRussian ? "Выберите возраст" : "Select age"}</option>
-                                  {Array.from({ length: 10 }, (_, age) => <option key={age + 2} value={String(age + 2)}>{age + 2} {isGerman ? "Jahre" : isFrench ? "ans" : isRomanian ? "ani" : isRussian ? "лет" : "years"}</option>)}
+                                  <option value="">{isPolish ? "Wybierz wiek" : isGerman ? "Alter auswählen" : isFrench ? "Choisir l’âge" : isRomanian ? "Alege vârsta" : isRussian ? "Выберите возраст" : "Select age"}</option>
+                                  {Array.from({ length: 10 }, (_, age) => <option key={age + 2} value={String(age + 2)}>{age + 2} {isPolish ? (age + 2 >= 2 && age + 2 <= 4 ? "lata" : "lat") : isGerman ? "Jahre" : isFrench ? "ans" : isRomanian ? "ani" : isRussian ? "лет" : "years"}</option>)}
                                 </select>
                               </label>
                             ))}
@@ -1669,7 +1675,7 @@ ${notes.trim() || "-"}
                                 <HomeText en={"Infant " + (index + 1)} de={"Baby " + (index + 1)} />
                                 <select value={infantAges[index] ?? ""} onChange={(e) => setInfantAges((ages) => Array.from({ length: infants }, (_, i) => i === index ? e.target.value : (ages[i] ?? "")))} className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800">
                                   <option value="">{isGerman ? "Alter auswählen" : isFrench ? "Choisir l’âge" : isRomanian ? "Alege vârsta" : isRussian ? "Выберите возраст" : "Select age"}</option>
-                                  {Array.from({ length: 24 }, (_, age) => <option key={age} value={String(age)}>{age} {isGerman ? (age === 1 ? "Monat" : "Monate") : isFrench ? "mois" : isRomanian ? "luni" : isRussian ? "мес." : "months"}</option>)}
+                                  {Array.from({ length: 24 }, (_, age) => <option key={age} value={String(age)}>{age} {isPolish ? (age === 1 ? "miesiąc" : age >= 2 && age <= 4 ? "miesiące" : "miesięcy") : isGerman ? (age === 1 ? "Monat" : "Monate") : isFrench ? "mois" : isRomanian ? "luni" : isRussian ? "мес." : "months"}</option>)}
                                 </select>
                               </label>
                             ))}
@@ -1682,7 +1688,7 @@ ${notes.trim() || "-"}
                       </div>
                     </div>
                     {submitAttempted && !isGuestsValid && errorText(
-                      <HomeText en={"Choose at least " + minGuests + " paying guest and no more than " + maxGuests + " people total."} de={"Wählen Sie mindestens " + minGuests + " zahlenden Gast und höchstens " + maxGuests + " Personen insgesamt."} />
+                      <HomeText en={"Choose at least " + minGuests + " paying guest and no more than " + maxGuests + " people total."} de={"Wählen Sie mindestens " + minGuests + " zahlenden Gast und höchstens " + maxGuests + " Personen insgesamt."} pl={"Wybierz co najmniej " + minGuests + " płacącego gościa i maksymalnie " + maxGuests + " osób łącznie."} />
                     )}
 
                     {tourSlug === "quad-safari" && (
@@ -1767,9 +1773,9 @@ ${notes.trim() || "-"}
                                   <span className="text-lg font-bold text-orange-600">{formatCurrency(option.id === "single" ? singleQuadUnitPrice : doubleQuadUnitPrice)}</span>
                                 </div>
                                 <div className="mt-4 flex items-center justify-between">
-                                  <button type="button" aria-label={isGerman ? option.id + " Quad entfernen" : isFrench ? "Retirer le quad " + option.id : isRomanian ? "Elimină quad-ul " + option.id : isRussian ? "Убрать квадроцикл " + option.id : "Remove " + option.id + " quad"} onClick={() => option.set((count) => Math.max(0, count - 1))} disabled={option.count === 0} className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-xl font-bold text-[#071a36] disabled:opacity-30">−</button>
+                                  <button type="button" aria-label={isPolish ? "Usuń quad " + option.id : isGerman ? option.id + " Quad entfernen" : isFrench ? "Retirer le quad " + option.id : isRomanian ? "Elimină quad-ul " + option.id : isRussian ? "Убрать квадроцикл " + option.id : "Remove " + option.id + " quad"} onClick={() => option.set((count) => Math.max(0, count - 1))} disabled={option.count === 0} className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-xl font-bold text-[#071a36] disabled:opacity-30">−</button>
                                   <span className="text-xl font-bold tabular-nums text-[#071a36]">{option.count}</span>
-                                  <button type="button" aria-label={isGerman ? option.id + " Quad hinzufügen" : isFrench ? "Ajouter le quad " + option.id : isRomanian ? "Adaugă quad-ul " + option.id : isRussian ? "Добавить квадроцикл " + option.id : "Add " + option.id + " quad"} onClick={() => option.set((count) => count + 1)} disabled={quadSeatsSelected + option.seats > 25} className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#071a36] text-xl font-bold text-white disabled:opacity-30">+</button>
+                                  <button type="button" aria-label={isPolish ? "Dodaj quad " + option.id : isGerman ? option.id + " Quad hinzufügen" : isFrench ? "Ajouter le quad " + option.id : isRomanian ? "Adaugă quad-ul " + option.id : isRussian ? "Добавить квадроцикл " + option.id : "Add " + option.id + " quad"} onClick={() => option.set((count) => count + 1)} disabled={quadSeatsSelected + option.seats > 25} className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#071a36] text-xl font-bold text-white disabled:opacity-30">+</button>
                                 </div>
                                 <p className="mt-2 text-right text-xs font-semibold text-slate-500">Subtotal: {formatCurrency(option.count * (option.id === "single" ? singleQuadUnitPrice : doubleQuadUnitPrice))}</p>
                               </div>
@@ -1822,9 +1828,9 @@ ${notes.trim() || "-"}
                                 <span className="text-lg font-bold text-orange-600">{formatCurrency(option.price)}</span>
                               </div>
                               <div className="mt-4 flex items-center justify-between">
-                                <button type="button" aria-label={isGerman ? option.id + " Buggy entfernen" : isFrench ? "Retirer le buggy " + option.id : isRomanian ? "Elimină buggy-ul " + option.id : isRussian ? "Убрать багги " + option.id : "Remove " + option.id + " buggy"} onClick={() => option.set((count) => Math.max(0, count - 1))} disabled={option.count === 0} className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-xl font-bold text-[#071a36] disabled:opacity-30">−</button>
+                                <button type="button" aria-label={isPolish ? "Usuń buggy " + option.id : isGerman ? option.id + " Buggy entfernen" : isFrench ? "Retirer le buggy " + option.id : isRomanian ? "Elimină buggy-ul " + option.id : isRussian ? "Убрать багги " + option.id : "Remove " + option.id + " buggy"} onClick={() => option.set((count) => Math.max(0, count - 1))} disabled={option.count === 0} className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-xl font-bold text-[#071a36] disabled:opacity-30">−</button>
                                 <span className="text-xl font-bold tabular-nums text-[#071a36]">{option.count}</span>
-                                <button type="button" aria-label={isGerman ? option.id + " Buggy hinzufügen" : isFrench ? "Ajouter le buggy " + option.id : isRomanian ? "Adaugă buggy-ul " + option.id : isRussian ? "Добавить багги " + option.id : "Add " + option.id + " buggy"} onClick={() => option.set((count) => count + 1)} disabled={buggySeatsSelected + option.seats > 25} className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#071a36] text-xl font-bold text-white disabled:opacity-30">+</button>
+                                <button type="button" aria-label={isPolish ? "Dodaj buggy " + option.id : isGerman ? option.id + " Buggy hinzufügen" : isFrench ? "Ajouter le buggy " + option.id : isRomanian ? "Adaugă buggy-ul " + option.id : isRussian ? "Добавить багги " + option.id : "Add " + option.id + " buggy"} onClick={() => option.set((count) => count + 1)} disabled={buggySeatsSelected + option.seats > 25} className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#071a36] text-xl font-bold text-white disabled:opacity-30">+</button>
                               </div>
                               <p className="mt-2 text-right text-xs font-semibold text-slate-500">Subtotal: {formatCurrency(option.count * option.price)}</p>
                             </div>
@@ -2065,7 +2071,7 @@ ${notes.trim() || "-"}
 
                   <textarea
                     rows={5}
-                    placeholder={isGerman ? "Teilen Sie uns besondere Wünsche, Vorlieben oder wichtige Details mit..." : isFrench ? "Indiquez vos demandes particulières, préférences ou toute information importante..." : isRomanian ? "Menționează solicitările speciale, preferințele sau orice detalii importante..." : isRussian ? "Укажите особые пожелания, предпочтения или важные детали..." : "Tell us any special requests, preferences, or important details..."}
+                    placeholder={isPolish ? "Napisz o szczególnych życzeniach, preferencjach lub ważnych informacjach..." : isGerman ? "Teilen Sie uns besondere Wünsche, Vorlieben oder wichtige Details mit..." : isFrench ? "Indiquez vos demandes particulières, préférences ou toute information importante..." : isRomanian ? "Menționează solicitările speciale, preferințele sau orice detalii importante..." : isRussian ? "Укажите особые пожелания, предпочтения или важные детали..." : "Tell us any special requests, preferences, or important details..."}
                     value={notes}
                     onChange={(e) =>
                       setNotes(e.target.value)
@@ -2079,11 +2085,12 @@ ${notes.trim() || "-"}
                     <label htmlFor="luxury-preferred-guide-language" className={labelClass}>Guide Language</label>
                     <GuideLanguageSelect
                       id="luxury-preferred-guide-language"
+                      locale={isPolish ? "pl" : "en"}
                       value={guideLanguage}
                       onChange={setGuideLanguage}
                       invalid={submitAttempted && !guideLanguage}
                     />
-                    {submitAttempted && !guideLanguage && errorText("Please choose a guide language.")}
+                    {submitAttempted && !guideLanguage && errorText(isPolish ? "Wybierz preferowany język przewodnika." : "Please choose a guide language.")}
                   </div>
                 )}
 
@@ -2093,7 +2100,7 @@ ${notes.trim() || "-"}
                     files={passportFiles}
                     onChange={setPassportFiles}
                     showErrors={submitAttempted}
-                    locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
+                    locale={isPolish ? "pl" : isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : "en"}
                   />
                 )}
 

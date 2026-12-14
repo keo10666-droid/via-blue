@@ -4,7 +4,7 @@ import { getLocalizedSeo } from "@/lib/localeMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getLocalizedSeo("/booking-terms");
-  const title = seo.locale === "de" ? "Buchungsbedingungen" : seo.locale === "fr" ? "Conditions de réservation" : seo.locale === "ro" ? "Termeni și condiții de rezervare" : seo.locale === "ru" ? "Условия бронирования" : seo.locale === "it" ? "Termini e condizioni di prenotazione" : "Booking Terms & Conditions";
+  const title = seo.locale === "de" ? "Buchungsbedingungen" : seo.locale === "fr" ? "Conditions de réservation" : seo.locale === "ro" ? "Termeni și condiții de rezervare" : seo.locale === "ru" ? "Условия бронирования" : seo.locale === "it" ? "Termini e condizioni di prenotazione" : seo.locale === "pl" ? "Regulamin rezerwacji" : "Booking Terms & Conditions";
   return { title: `${title} | Via Blue`, description: title };
 }
 
@@ -98,6 +98,21 @@ const content = {
       ["9. Contatti e diritti applicabili", "Per cancellazioni, ritardi, domande sul prelievo o modifiche, utilizza i recapiti nella conferma o contatta Via Blue tramite il sito. Queste condizioni non limitano i diritti inderogabili previsti dalle leggi applicabili a tutela dei consumatori."],
     ],
     back: "Torna alle escursioni", note: "Ultimo aggiornamento: 6 dicembre 2026"
+  },
+  pl: {
+    title: "Regulamin rezerwacji", intro: "Przed potwierdzeniem rezerwacji w Via Blue prosimy o uważne zapoznanie się z poniższymi warunkami.",
+    sections: [
+      ["1. Zgłoszenia rezerwacji i potwierdzenie", "Wysłanie zgłoszenia rezerwacji samo w sobie nie gwarantuje dostępności. Rezerwacja zostaje potwierdzona dopiero po otrzymaniu potwierdzenia od Via Blue. Podaj prawidłowe dane kontaktowe, nazwę hotelu, numer pokoju i wybraną datę. Sprawdź w potwierdzeniu ostateczną godzinę odbioru i miejsce spotkania."],
+      ["2. Odbiór i czas oczekiwania", "Prosimy być gotowym przy recepcji hotelu o potwierdzonej godzinie odbioru. Pojazd będzie czekał maksymalnie 10 minut od tej godziny. Jeśli nie dotrzesz do recepcji w ciągu tych 10 minut, kierowca może odjechać, a rezerwacja może zostać uznana za nieobecność pasażera. W takim przypadku usługa zasadniczo nie podlega zwrotowi. Jeśli się spóźniasz lub nie możesz dotrzeć do recepcji, natychmiast skontaktuj się z Via Blue, korzystając z danych kontaktowych w potwierdzeniu rezerwacji. Inny czas oczekiwania obowiązuje tylko wtedy, gdy Via Blue go potwierdzi."],
+      ["3. Anulowanie przez klienta", "Możesz bezpłatnie anulować rezerwację do 24 godzin przed potwierdzoną godziną odbioru. Anulowanie na mniej niż 24 godziny przed odbiorem zasadniczo nie podlega zwrotowi, chyba że Via Blue zatwierdzi wyjątek lub bezwzględnie obowiązujące przepisy prawa konsumenckiego stanowią inaczej. Wyślij prośbę o anulowanie bezpośrednio do Via Blue i poczekaj na pisemne potwierdzenie."],
+      ["4. Zmiany i nieobecność", "Zmiany daty, godziny odbioru, liczby gości lub rodzaju usługi zależą od dostępności i muszą zostać potwierdzone przez Via Blue. Jeśli gość nie pojawi się w uzgodnionym miejscu odbioru w ciągu 10-minutowego czasu oczekiwania i nie skontaktuje się z Via Blue, rezerwacja może zostać oznaczona jako nieobecność i zasadniczo nie podlega zwrotowi."],
+      ["5. Anulowanie przez Via Blue, pogoda i bezpieczeństwo", "Niektóre atrakcje zależą od pogody, warunków na morzu, decyzji operatora lub wymogów bezpieczeństwa. Via Blue lub operator atrakcji może przełożyć, zmienić albo anulować usługę, jeśli warunki sprawiają, że jest ona niebezpieczna lub niedostępna. Jeśli Via Blue anuluje usługę, a Ty nie zaakceptujesz odpowiedniego terminu lub alternatywnej usługi, otrzymasz pełny zwrot za anulowaną usługę. Via Blue poinformuje Cię o zwrocie lub alternatywie."],
+      ["6. Plan wycieczki i usługi zewnętrzne", "Godziny, trasy, kolejność atrakcji i przewidywane godziny powrotu mogą ulec zmianie z powodu ruchu drogowego, pogody, wymogów operacyjnych lub lokalnych warunków. Niektóre atrakcje są realizowane przez zewnętrznych dostawców; obowiązują również ich instrukcje bezpieczeństwa i zasady. Dodatkowe opcje nie są wliczone w cenę, chyba że zostały wyraźnie wymienione w rezerwacji."],
+      ["7. Obowiązki gości i bezpieczeństwo", "Goście muszą stosować się do poleceń przewodników, kierowców, kapitanów i personelu atrakcji, mieć przy sobie wymagane dokumenty oraz poinformować o istotnych potrzebach przed rozpoczęciem atrakcji. Via Blue może odmówić udziału, jeśli zachowanie lub stan gościa stwarza zagrożenie dla bezpieczeństwa, z uwzględnieniem obowiązujących przepisów i okoliczności."],
+      ["8. Rzeczy osobiste", "Prosimy pilnować swoich rzeczy osobistych podczas transferów i atrakcji. Via Blue nie może zagwarantować odzyskania pozostawionych przedmiotów, ale jeśli czegoś brakuje, skontaktuj się z nami jak najszybciej."],
+      ["9. Kontakt i obowiązujące prawa", "W sprawie anulowania, opóźnień, odbioru lub zmian rezerwacji skorzystaj z danych kontaktowych podanych w potwierdzeniu albo skontaktuj się z Via Blue przez stronę internetową. Niniejsze warunki nie ograniczają żadnych bezwzględnie obowiązujących praw wynikających z przepisów o ochronie konsumentów."]
+    ],
+    back: "Wróć do wycieczek", note: "Ostatnia aktualizacja: 6 grudnia 2026"
   },
 } as const;
 
