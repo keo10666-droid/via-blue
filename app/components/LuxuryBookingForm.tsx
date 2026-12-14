@@ -922,7 +922,7 @@ ${isPolish ? "Data:" : "Date:"} ${date}
 
 ${isPolish ? "Dorośli:" : "Adults:"} ${adults}\n${isPolish ? "Dzieci:" : "Children:"} ${children} (${isPolish ? "wiek:" : "ages:"} ${childAges.join(", ") || (isPolish ? "nie podano" : "not specified")})\n${isPolish ? "Niemowlęta:" : "Infants:"} ${infants} (${isPolish ? "wiek w miesiącach:" : "ages in months:"} ${infantAges.join(", ") || (isPolish ? "nie podano" : "not specified")})\n${isPolish ? "Łączna liczba płatnych gości / miejsc:" : "Total chargeable/capacity guests:"} ${totalGuests}\n${isPolish ? "Łączna liczba osób, w tym niemowląt:" : "Total people including infants:"} ${recordedGuests}
 
-${isPolish ? "Zdjęcie z lwem:" : "Lion photo with the lion:"} ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : (isPolish ? "Nie wybrano" : "Not selected")}
+${isPolish ? "Zdjęcie z lwem:" : "Lion photo with the lion:"} ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} ${isPolish ? "osób" : "people"} × €10 = ${formatCurrency(lionPhotoTotal)}` : (isPolish ? "Nie wybrano" : "Not selected")}
 
 ${pricingDetails ? `${pricingDetails}; ` : ""}
 
