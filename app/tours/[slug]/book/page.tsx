@@ -678,7 +678,7 @@ const selectedCairoVehicleOption =
 
   const errorText = (msg: string) => (
     <p className="mt-1.5 text-xs font-semibold text-red-600">
-      {isFrench ? frenchHomeText(msg) : isRomanian ? romanianHomeText(msg) : isRussian ? russianHomeText(msg) : isItalian ? italianHomeText(msg) : msg}
+      {isFrench ? frenchHomeText(msg) : isRomanian ? romanianHomeText(msg) : isRussian ? russianHomeText(msg) : isItalian ? italianHomeText(msg) : isPolish ? polishHomeText(msg) : msg}
     </p>
   );
 
@@ -693,7 +693,7 @@ const selectedCairoVehicleOption =
   const message = `
 NEW BOOKING REQUEST
 
-Tour: ${isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : isItalian ? italianTourCopy(tour.slug, "name", tour.name) : tour.name}
+Tour: ${isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : isItalian ? italianTourCopy(tour.slug, "name", tour.name) : isPolish ? polishHomeText(tour.name) : tour.name}
 
 ${passportRequired ? `Preferred Guide Language: ${guideLanguage}\n\n` : ""}
 
@@ -843,7 +843,7 @@ ${notes.trim() || "-"}
 };
 
   if (!baseTour && !tourOverride.category && catalogLoaded) notFound();
-  if (!baseTour && !tourOverride.category) return <main className="min-h-screen p-8 text-center text-blue-950">{isItalian ? "Caricamento dei dettagli dell’escursione…" : isGerman ? "Ausflugsdetails werden geladen…" : isFrench ? "Chargement des détails de l’excursion…" : isRomanian ? "Se încarcă detaliile excursiei…" : isRussian ? "Загрузка информации об экскурсии…" : "Loading tour details…"}</main>;
+  if (!baseTour && !tourOverride.category) return <main className="min-h-screen p-8 text-center text-blue-950">{isPolish ? "Ładowanie szczegółów wycieczki…" : isItalian ? "Caricamento dei dettagli dell’escursione…" : isGerman ? "Ausflugsdetails werden geladen…" : isFrench ? "Chargement des détails de l’excursion…" : isRomanian ? "Se încarcă detaliile excursiei…" : isRussian ? "Загрузка информации об экскурсии…" : "Loading tour details…"}</main>;
   if (tour.available === false) notFound();
 
   return (
@@ -851,11 +851,11 @@ ${notes.trim() || "-"}
       <BookingSuccessModal
         open={showSuccess}
         guestName={name.trim()}
-        bookingName={isGerman ? germanTourCopy(tour.slug, "name", tour.name) : isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : isItalian ? italianTourCopy(tour.slug, "name", tour.name) : tour.name}
+        bookingName={isGerman ? germanTourCopy(tour.slug, "name", tour.name) : isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : isItalian ? italianTourCopy(tour.slug, "name", tour.name) : isPolish ? polishHomeText(tour.name) : tour.name}
         email={email.trim()}
         emailSent={confirmationEmailSent}
         backHref="/tours"
-        backLabel={isItalian ? "Torna alle escursioni" : isGerman ? "Zurück zu den Ausflügen" : isFrench ? "Retour aux excursions" : isRomanian ? "Înapoi la excursii" : isRussian ? "Назад к экскурсиям" : "Back to Tours"}
+        backLabel={isPolish ? "Wróć do wycieczek" : isItalian ? "Torna alle escursioni" : isGerman ? "Zurück zu den Ausflügen" : isFrench ? "Retour aux excursions" : isRomanian ? "Înapoi la excursii" : isRussian ? "Назад к экскурсиям" : "Back to Tours"}
         onClose={() => setShowSuccess(false)}
       />
       <div className="mx-auto max-w-7xl">
@@ -951,7 +951,7 @@ ${notes.trim() || "-"}
                 <div>
 
                   <label className={labelClass}>
-                    {isItalian ? "Nome completo" : "Full Name"}{" "}
+                    {isPolish ? "Imię i nazwisko" : isItalian ? "Nome completo" : "Full Name"}{" "}
                     <span className="text-red-500">
                       *
                     </span>
@@ -959,7 +959,7 @@ ${notes.trim() || "-"}
 
                   <input
                     type="text"
-                    placeholder={isItalian ? "Inserisci il tuo nome completo" : isGerman ? "Vollständiger Name" : isFrench ? "Saisissez votre nom complet" : isRomanian ? "Introdu numele complet" : isRussian ? "Введите полное имя" : "Enter your full name"}
+                    placeholder={isPolish ? "Wpisz imię i nazwisko" : isItalian ? "Inserisci il tuo nome completo" : isGerman ? "Vollständiger Name" : isFrench ? "Saisissez votre nom complet" : isRomanian ? "Introdu numele complet" : isRussian ? "Введите полное имя" : "Enter your full name"}
                     value={name}
                     onChange={(e) =>
                       setName(e.target.value)
@@ -988,7 +988,7 @@ ${notes.trim() || "-"}
 
                   <input
                     type="text"
-                    placeholder={isItalian ? "Seleziona la nazionalità" : isGerman ? "Nationalität auswählen" : isFrench ? "Choisissez votre nationalité" : isRomanian ? "Selectează naționalitatea" : isRussian ? "Выберите гражданство" : "Select your nationality"}
+                    placeholder={isPolish ? "Wybierz narodowość" : isItalian ? "Seleziona la nazionalità" : isGerman ? "Nationalität auswählen" : isFrench ? "Choisissez votre nationalité" : isRomanian ? "Selectează naționalitatea" : isRussian ? "Выберите гражданство" : "Select your nationality"}
                     value={nationality}
                     onChange={(e) => {
                       setNationality(
@@ -1059,7 +1059,7 @@ ${notes.trim() || "-"}
                 <div>
 
                   <label className={labelClass}>
-                    {isItalian ? "Indirizzo email (solo Gmail)" : isGerman ? "E-Mail-Adresse (nur Gmail)" : isFrench ? "Adresse e-mail (Gmail uniquement)" : isRomanian ? "Adresă de e-mail (doar Gmail)" : "Email Address (Gmail only)"}{" "}
+                    {isPolish ? "Adres e-mail (tylko Gmail)" : isItalian ? "Indirizzo email (solo Gmail)" : isGerman ? "E-Mail-Adresse (nur Gmail)" : isFrench ? "Adresse e-mail (Gmail uniquement)" : isRomanian ? "Adresă de e-mail (doar Gmail)" : "Email Address (Gmail only)"}{" "}
                     <span className="text-red-500">
                       *
                     </span>
@@ -1080,7 +1080,7 @@ ${notes.trim() || "-"}
                     )}
                   />
 
-                  <p className="mt-1.5 text-xs text-slate-500">{isItalian ? "Usa un indirizzo Gmail che termina con @gmail.com" : isGerman ? "Verwenden Sie eine Gmail-Adresse mit der Endung @gmail.com" : isFrench ? "Utilisez une adresse Gmail se terminant par @gmail.com" : isRomanian ? "Folosește o adresă Gmail care se termină în @gmail.com" : isRussian ? "Используйте адрес Gmail, оканчивающийся на @gmail.com" : "Use a Gmail address ending in @gmail.com"}</p>
+                  <p className="mt-1.5 text-xs text-slate-500">{isPolish ? "Użyj adresu Gmail kończącego się na @gmail.com" : isItalian ? "Usa un indirizzo Gmail che termina con @gmail.com" : isGerman ? "Verwenden Sie eine Gmail-Adresse mit der Endung @gmail.com" : isFrench ? "Utilisez une adresse Gmail se terminant par @gmail.com" : isRomanian ? "Folosește o adresă Gmail care se termină în @gmail.com" : isRussian ? "Используйте адрес Gmail, оканчивающийся на @gmail.com" : "Use a Gmail address ending in @gmail.com"}</p>
 
                   {(emailTouched || submitAttempted) &&
                     !isEmailValid &&
@@ -1095,7 +1095,7 @@ ${notes.trim() || "-"}
                 <div>
 
                   <label className={labelClass}>
-                    {isItalian ? "Numero WhatsApp" : "WhatsApp Number"}{" "}
+                    {isPolish ? "Numer WhatsApp" : isItalian ? "Numero WhatsApp" : "WhatsApp Number"}{" "}
                     <span className="text-red-500">
                       *
                     </span>
@@ -1143,7 +1143,7 @@ ${notes.trim() || "-"}
 
                             <input
                               type="text"
-                              placeholder={isItalian ? "Cerca un paese..." : isGerman ? "Land suchen..." : isFrench ? "Rechercher un pays..." : isRomanian ? "Caută țara..." : isRussian ? "Поиск страны..." : "Search country..."}
+                              placeholder={isPolish ? "Wyszukaj kraj..." : isItalian ? "Cerca un paese..." : isGerman ? "Land suchen..." : isFrench ? "Rechercher un pays..." : isRomanian ? "Caută țara..." : isRussian ? "Поиск страны..." : "Search country..."}
                               value={countrySearch}
                               onChange={(e) =>
                                 setCountrySearch(
