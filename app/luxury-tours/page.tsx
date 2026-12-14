@@ -450,7 +450,8 @@ export default async function LuxuryToursPage() {
                       <span className="ml-1 text-[10px] font-medium text-gray-400">
                         <HomeText
                           en={tour.slug === "quad-safari" ? "/ quad" : tour.slug === "buggy-safari" ? "/ buggy" : "/ experience"}
-                          de={tour.slug === "quad-safari" ? "/ Quad" : tour.slug === "buggy-safari" ? "/ Buggy" : "/ Erlebnis"}\n                          pl={tour.slug === "quad-safari" ? "/ quad" : tour.slug === "buggy-safari" ? "/ buggy" : "/ atrakcja"}
+                          de={tour.slug === "quad-safari" ? "/ Quad" : tour.slug === "buggy-safari" ? "/ Buggy" : "/ Erlebnis"}
+                          pl={tour.slug === "quad-safari" ? "/ quad" : tour.slug === "buggy-safari" ? "/ buggy" : "/ atrakcja"}
                         />
                       </span>
                     </div>
