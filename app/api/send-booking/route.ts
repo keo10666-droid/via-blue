@@ -1174,7 +1174,7 @@ export async function POST(request: Request) {
                       )}
 
                       ${renderSection(
-                        (customerLocale === "pl" ? "Gościu" : "Guest"),
+                        "Guest",
                         "Customer contact and personal details",
                         guestFields,
                         "#0b2b5c"
