@@ -52,6 +52,23 @@ export function polishTourCopy(slug: string, field: "name" | "description", fall
 }
 export function polishTourValue(value: string): string {
   const values: Record<string, string> = {
+    "Private Tour": "Wycieczka prywatna",
+    "Private Boat": "Prywatna łódź",
+    "Private Safari": "Prywatne safari",
+    "Private transportation": "Prywatny transport",
+    "Private modern air-conditioned transportation": "Prywatny, nowoczesny transport z klimatyzacją",
+    "Professional driver": "Profesjonalny kierowca",
+    "Professional private tour guide": "Profesjonalny prywatny przewodnik",
+    "Hotel pickup and drop-off": "Odbiór i dowóz do hotelu",
+    "Flexible private experience": "Elastyczna prywatna atrakcja",
+    "Private safari experience": "Prywatne safari",
+    "Quad bike": "Quad",
+    "Professional guide": "Profesjonalny przewodnik",
+    "Desert adventure": "Przygoda na pustyni",
+    "Private buggy experience": "Prywatna przejażdżka buggy",
+    "Private boat": "Prywatna łódź",
+    "Exclusive private experience": "Ekskluzywna prywatna atrakcja",
+    "Flexible timing": "Elastyczne godziny",
     "Full Day Boat Trip": "Całodniowy rejs łodzią",
     "Speedboat Tour": "Wycieczka szybką łodzią",
     "Boat & Submarine Adventure": "Przygoda łodzią i łodzią podwodną",
