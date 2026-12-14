@@ -4,7 +4,7 @@ import { transfers } from "@/data/transfers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.viabluetours.com";
-  const locales = ["en", "de", "fr", "ro", "ru"] as const;
+  const locales = ["en", "de", "fr", "ro", "ru", "it", "pl"] as const;
   type Locale = (typeof locales)[number];
 
   // Publish every localized canonical URL as its own sitemap entry.
@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       fr: `${baseUrl}${localizedPath("fr")}`,
       ro: `${baseUrl}${localizedPath("ro")}`,
       ru: `${baseUrl}${localizedPath("ru")}`,
+      it: `${baseUrl}${localizedPath("it")}`,
+      pl: `${baseUrl}${localizedPath("pl")}`,
       "x-default": `${baseUrl}${localizedPath("en")}`,
     };
 
@@ -44,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedEntries("/ai-trip-planner", "monthly", 0.7),
     ...localizedEntries("/sim-card", "monthly", 0.5),
     ...localizedEntries("/things-to-do-in-hurghada", "monthly", 0.85),
+    ...localizedEntries("/booking-terms", "monthly", 0.4),
   ];
 
   const tourPages: MetadataRoute.Sitemap = tourList
