@@ -26,7 +26,6 @@ const copy: Record<string, string> = {
   "Discover the historic Mediterranean city of Alexandria on a completely private full-day journey from Hurghada, exploring ancient Roman and Greek heritage, museums, royal gardens and the city's iconic Mediterranean landmarks with your private guide.": "Odkryj historyczną Aleksandrię nad Morzem Śródziemnym podczas prywatnej całodniowej wycieczki z Hurghady. Poznaj dziedzictwo greckie i rzymskie, muzea, królewskie ogrody i słynne zabytki miasta z prywatnym przewodnikiem.",
   "Discover the beauty and history of Aswan with a premium private tour from Hurghada, designed for guests who appreciate comfort, privacy and personalized service.": "Odkryj piękno i historię Asuanu podczas prywatnej wycieczki premium z Hurghady, stworzonej dla osób ceniących komfort, prywatność i indywidualną obsługę.",
   "Enjoy an exclusive 8-hour private boat charter on the Red Sea, created for families, couples and groups who want complete privacy, flexible timing and the freedom to enjoy their perfect day at sea.": "Ciesz się ośmiogodzinnym rejsem prywatną łodzią po Morzu Czerwonym. To idealna propozycja dla rodzin, par i grup, które cenią prywatność, elastyczne godziny i swobodę spędzania dnia na morzu.",
-  "Private transportation": "Prywatny transport",
   "Private round-trip transportation": "Prywatny transport w obie strony",
   "Private round-trip transportation from your hotel": "Prywatny transport z hotelu w obie strony",
   "Private Egyptologist guide": "Prywatny przewodnik-egiptolog",
