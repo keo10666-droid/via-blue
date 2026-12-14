@@ -236,7 +236,7 @@ export default function Navbar() {
 
   function isActive(href: string) {
     const cleanPath = pathname.replace(/^\/(de|fr|ro|ru|it|pl)(?=\/|$)/, "") || "/";
-    const cleanHref = href.replace(/^\/(de|fr|ro|ru)(?=\/|$)/, "") || "/";
+    const cleanHref = href.replace(/^\/(de|fr|ro|ru|it|pl)(?=\/|$)/, "") || "/";
     return cleanPath === cleanHref || cleanPath.startsWith(`${cleanHref}/`);
   }
 
