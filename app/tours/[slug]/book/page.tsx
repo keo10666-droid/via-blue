@@ -21,6 +21,7 @@ import { russianHomeText } from "@/lib/russianHomeCopy";
 import { russianTourCopy } from "@/lib/russianTourCopy";
 import { italianTourCopy } from "@/lib/italianTourCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
 
 const nationalities = [
   "Egyptian",
@@ -155,9 +156,10 @@ export default function BookingPage() {
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
   const [isItalian, setIsItalian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
-    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language") || document.cookie.split("; ").find((item) => item.startsWith("via-blue-language="))?.split("=")[1] || "en"; setIsGerman(language === "de"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it"); };
+    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language") || document.cookie.split("; ").find((item) => item.startsWith("via-blue-language="))?.split("=")[1] || "en"; setIsGerman(language === "de"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it"); setIsPolish(language === "pl"); };
     syncLanguage();
     window.addEventListener("via-blue-language-change", syncLanguage);
     return () => window.removeEventListener("via-blue-language-change", syncLanguage);
