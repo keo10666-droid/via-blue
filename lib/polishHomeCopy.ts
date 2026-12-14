@@ -591,6 +591,23 @@ const polishCopy: Record<string, string> = {
   "Let’s talk about": "Porozmawiajmy o",
   "Have a question about a tour, transfer or private experience? Get in touch with Via Blue and our team will be happy to help you plan your trip in Hurghada": "Masz pytanie dotyczące wycieczki, transferu lub prywatnej atrakcji? Skontaktuj się z Via Blue — nasz zespół chętnie pomoże Ci zaplanować pobyt w Hurghadzie",
   "Your Account": "Twoje konto",
+  "We know Hurghada and the Red Sea. Our local knowledge helps us create smoother and more enjoyable experiences": "Znamy Hurghadę i Morze Czerwone. Nasza lokalna wiedza pozwala nam tworzyć wygodniejsze i przyjemniejsze atrakcje",
+  "Clear information, straightforward booking and dependable communication before and during your trip": "Jasne informacje, prosta rezerwacja i niezawodny kontakt przed podróżą oraz w jej trakcie",
+  "Explore": "Odkrywaj",
+  "Explore Hurghada": "Odkryj Hurghadę",
+  "What's Included": "Co obejmuje cena",
+  "What's Not Included": "Cena nie obejmuje",
+  "On Request": "Na zapytanie",
+  "View Details": "Zobacz szczegóły",
+  "Professional driver": "Profesjonalny kierowca",
+  "Explore Private Experiences": "Odkryj prywatne atrakcje",
+  "Fair": "Uczciwe",
+  "We're just a message away": "Wystarczy, że do nas napiszesz",
+  "We'll use your details only to respond to your enquiry": "Użyjemy Twoich danych wyłącznie, aby odpowiedzieć na Twoje zapytanie",
+  "Send another message": "Wyślij kolejną wiadomość",
+  "Via Blue Smart Trip Planner": "Inteligentny planer podróży Via Blue",
+  "Your Holiday.": "Twój urlop.",
+  "Your Holiday. ": "Twój urlop. ",
 };
 export function polishHomeText(value: string): string {
   if (value.startsWith("Select an age for Child ")) return value.replace("Select an age for Child ", "Wybierz wiek dziecka ");
