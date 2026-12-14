@@ -398,8 +398,8 @@ function CustomDatePicker({
     }
 
     const handleLanguageChange = (event: Event) => {
-      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru">).detail;
-      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); }
+      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru" | "pl">).detail;
+      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru" || next === "pl") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); setIsPolish(next === "pl"); }
     };
 
     window.addEventListener("via-blue-language-change", handleLanguageChange);
@@ -681,6 +681,7 @@ function CustomTimePicker({
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
     const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); };
@@ -973,6 +974,7 @@ export default function TransferBookingPage() {
   const [isFrench, setIsFrench] = useState(false);
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
     const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsGerman(language === "de"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); };
