@@ -1416,7 +1416,7 @@ export default async function LuxuryTourPage({
     : slug === "quad-safari" ? pricing.quad_single_1h
     : slug === "buggy-safari" ? pricing.buggy_2_seat
     : tour.price;
-  const localizedTourName = seo.locale === "en" || seo.locale === "it" ? tour.name : luxurySeoNames[seo.locale as "de" | "fr" | "ro" | "ru"]?.[slug as LuxuryTourSlug] ?? tour.name;
+  const localizedTourName = seo.locale === "en" || seo.locale === "it" ? tour.name : luxurySeoNames[seo.locale as "de" | "fr" | "ro" | "ru" | "pl"]?.[slug as LuxuryTourSlug] ?? tour.name;
   const localizedTourDescription = seo.locale === "en" || seo.locale === "it" ? tour.description : luxurySeoDescriptions[seo.locale as "de" | "fr" | "ro" | "ru"]?.[slug as LuxuryTourSlug] ?? tour.description;
   const localizedTourUrl = `https://www.viabluetours.com${localizedHref(`/luxury-tours/${slug}`)}`;
   const tourSchema = {
