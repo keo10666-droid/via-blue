@@ -392,7 +392,7 @@ function CustomDatePicker({
     try {
       const language = window.localStorage.getItem("via-blue-language");
       setIsGerman(language === "de");
-      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); setIsPolish(language === "pl");
+      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl");
     } catch {
       setIsGerman(false);
     }
@@ -683,7 +683,7 @@ function CustomTimePicker({
   const [isRussian, setIsRussian] = useState(false);
 
   useEffect(() => {
-    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); };
+    const syncLanguage = () => { const language = window.localStorage.getItem("via-blue-language"); setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsPolish(language === "pl"); };
     syncLanguage();
     window.addEventListener("via-blue-language-change", syncLanguage);
     return () => window.removeEventListener("via-blue-language-change", syncLanguage);
