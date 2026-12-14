@@ -425,7 +425,7 @@ function CustomDatePicker({
   );
 
   const monthName = visibleMonth.toLocaleDateString(
-    isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-US") : "en-US",
+    isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-US",
     {
       month: "long",
       year: "numeric",
@@ -536,7 +536,7 @@ function CustomDatePicker({
               }
             >
               {value
-                ? formatDateForDisplay(value, isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-GB") : "en-GB")
+                ? formatDateForDisplay(value, isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-GB")
                 : isFrench ? "Choisir la date du transfert" : isRomanian ? "Selectează data transferului" : isRussian ? "Выберите дату трансфера" : isPolish ? polishHomeText("Select transfer date") : "Select transfer date"}
             </span>
           </span>
@@ -2368,7 +2368,7 @@ ${notes.trim() || "-"}
                           {date
                             ? formatDateForDisplay(
                                 date,
-                                isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-GB") : "en-GB"
+                                isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-GB"
                               )
                             : isFrench ? "Non sélectionnée" : isGerman ? "Nicht ausgewählt" : isRomanian ? "Neselectat" : isPolish ? polishHomeText("Not selected") : "Not selected"}
                         </p>
