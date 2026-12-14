@@ -611,49 +611,49 @@ export default function BookingForm({
       /*
        * 7. WhatsApp message
        */
-      const message = `🌴 NEW BOOKING REQUEST
+      const message = `🌴 ${isPolish ? "NOWE ZGŁOSZENIE REZERWACJI" : "NEW BOOKING REQUEST"}
 
-🏝️ Tour: ${tourName}
+🏝️ ${isPolish ? "Wycieczka:" : "Tour:"} ${tourName}
 
-👤 Full Name: ${name.trim()}
+👤 ${isPolish ? "Imię i nazwisko:" : "Full Name:"} ${name.trim()}
 
-🌍 Nationality: ${nationality.trim() || "Not specified"}
+🌍 ${isPolish ? "Narodowość:" : "Nationality:"} ${nationality.trim() || (isPolish ? "Nie podano" : "Not specified")}
 
-✉️ Email: ${email.trim()}
+✉️ ${isPolish ? "E-mail:" : "Email:"} ${email.trim()}
 
-🏨 Hotel: ${hotel.trim() || "Not specified"}
+🏨 ${isPolish ? "Hotel:" : "Hotel:"} ${hotel.trim() || "Not specified"}
 
-🚪 Room Number: ${roomNumber.trim() || "Not specified"}
+🚪 ${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber.trim() || "Not specified"}
 
-📅 Date: ${date}
+📅 ${isPolish ? "Data:" : "Date:"} ${date}
 
-👨 Adults: ${adults}
+👨 ${isPolish ? "Dorośli:" : "Adults:"} ${adults}
 
-🧒 Children: ${children}
+🧒 ${isPolish ? "Dzieci:" : "Children:"} ${children}
 
-👶 Infants: ${infants}
+👶 ${isPolish ? "Małe dzieci:" : "Infants:"} ${infants}
 
-👥 Total Guests: ${totalGuests}
+👥 ${isPolish ? "Łączna liczba gości:" : "Total Guests:"} ${totalGuests}
 
-🧒 Children Ages: ${
+🧒 ${isPolish ? "Wiek dzieci:" : "Children Ages:"} ${
         childrenAgeValues.filter(Boolean).join(", ") || "-"
       }
 
-👶 Infant Ages: ${
+👶 ${isPolish ? "Wiek małych dzieci:" : "Infant Ages:"} ${
         infantAgeValues.filter(Boolean).join(", ") || "-"
       }
 
-💰 Adult Price: ${formatCurrency(adultPrice)}
+💰 ${isPolish ? "Cena za osobę dorosłą:" : "Adult Price:"} ${formatCurrency(adultPrice)}
 
-💰 Child Price: ${formatCurrency(childPrice)}
+💰 ${isPolish ? "Cena za dziecko:" : "Child Price:"} ${formatCurrency(childPrice)}
 
-💰 Infant Price: ${formatCurrency(infantPrice)}
+💰 ${isPolish ? "Cena za małe dziecko:" : "Infant Price:"} ${formatCurrency(infantPrice)}
 
-💰 Total Price: ${formatCurrency(totalPrice)}\n\n💶 Original EUR Total: €${totalPrice}\n\nCurrency: ${currency} (rate: ${rate || "unavailable"})
+💰 ${isPolish ? "Cena całkowita:" : "Total Price:"} ${formatCurrency(totalPrice)}\n\n💶 ${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency} (rate: ${rate || "unavailable"})
 
 📱 WhatsApp: ${fullPhone}
 
-📝 Notes:
+📝 ${isPolish ? "Uwagi:" : "Notes:"}
 
 ${notes.trim() || "-"}`;
 
