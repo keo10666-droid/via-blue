@@ -9,6 +9,8 @@ import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
 import { russianTourCopy, russianTourValue } from "@/lib/russianTourCopy";
 import { romanianTourCopy, romanianTourValue } from "@/lib/romanianTourCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
+import { polishTourCopy, polishTourValue } from "@/lib/polishTourCopy";
 import { useCurrency, type CurrencyCode } from "@/app/components/CurrencyProvider";
 import { useSiteLocale } from "@/app/components/LocaleProvider";
 
@@ -539,7 +541,9 @@ export default function AITripPlannerPage() {
             <div className="flex h-[82px] items-center">
               <div className="flex w-full items-center">
                 {[1, 2, 3, 4, 5].map((item, index) => {
-                  const labels = language === "de"
+                  const labels = language === "pl"
+                    ? ["Podróżni", "Miejsce", "Czas trwania", "Budżet", "Atrakcje"]
+                    : language === "de"
                     ? ["Reisende", "Reiseziel", "Dauer", "Budget", "Erlebnisse"]
                     : language === "fr"
                     ? ["Voyageurs", "Destination", "Durée", "Budget", "Expériences"]
@@ -838,15 +842,15 @@ export default function AITripPlannerPage() {
                   </span>
 
                   <span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-blue-950 shadow-sm ring-1 ring-gray-100">
-                    {days} {language === "de" ? "Tage" : language === "fr" ? "jours" : language === "ro" ? "zile" : language === "ru" ? "дней" : "days"}
+                    {days} {language === "pl" ? "dni" : language === "de" ? "Tage" : language === "fr" ? "jours" : language === "ro" ? "zile" : language === "ru" ? "дней" : "days"}
                   </span>
 
                   <span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-blue-950 shadow-sm ring-1 ring-gray-100">
-                    {totalTravelers} {language === "de" ? "Reisende" : language === "fr" ? "voyageurs" : language === "ro" ? "călători" : language === "ru" ? "путешественников" : "travelers"}
+                    {totalTravelers} {language === "pl" ? "podróżnych" : language === "de" ? "Reisende" : language === "fr" ? "voyageurs" : language === "ro" ? "călători" : language === "ru" ? "путешественников" : "travelers"}
                   </span>
 
                   <span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-blue-950 shadow-sm ring-1 ring-gray-100">
-                    {language === "fr" ? "Budget" : language === "ro" ? "Buget" : language === "ru" ? "Бюджет" : "Budget"} {currencySymbol}
+                    {language === "pl" ? "Budżet" : language === "fr" ? "Budget" : language === "ro" ? "Buget" : language === "ru" ? "Бюджет" : "Budget"} {currencySymbol}
                     {budget}
                   </span>
                 </div>
@@ -869,7 +873,7 @@ export default function AITripPlannerPage() {
                         {pkg.itinerary[0]?.tours[0]?.image ? (
                           <img
                             src={pkg.itinerary[0].tours[0].image}
-                            alt={language === "fr" ? frenchHomeText(pkg.title) : language === "ro" ? romanianHomeText(pkg.title) : language === "ru" ? russianHomeText(pkg.title) : pkg.title}
+                            alt={language === "pl" ? polishHomeText(pkg.title) : language === "fr" ? frenchHomeText(pkg.title) : language === "ro" ? romanianHomeText(pkg.title) : language === "ru" ? russianHomeText(pkg.title) : pkg.title}
                             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                           />
                         ) : (
@@ -956,7 +960,7 @@ export default function AITripPlannerPage() {
                                       <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] font-medium text-gray-400">
                                         <span className="flex items-center gap-1">
                                           <ClockIcon className="h-3.5 w-3.5" />
-                                          {language === "fr" ? frenchTourValue(tour.duration) : language === "ro" ? romanianTourValue(tour.duration) : language === "ru" ? russianTourValue(tour.duration) : tour.duration}
+                                          {language === "pl" ? polishTourValue(tour.duration) : language === "fr" ? frenchTourValue(tour.duration) : language === "ro" ? romanianTourValue(tour.duration) : language === "ru" ? russianTourValue(tour.duration) : tour.duration}
                                         </span>
                                       </div>
 
@@ -967,7 +971,7 @@ export default function AITripPlannerPage() {
                                         <select
                                           key={`${pkg.id}-${tour.slug}`}
                                           defaultValue=""
-                                          aria-label={language === "de" ? `Erlebnis ersetzen: ${tour.name}` : language === "fr" ? `Remplacer l’expérience : ${frenchTourCopy(tour.slug, "name", tour.name)}` : language === "ro" ? `Înlocuiește experiența: ${romanianTourCopy(tour.slug, "name", tour.name)}` : language === "ru" ? `Заменить впечатление: ${russianTourCopy(tour.slug, "name", tour.name)}` : `Replace experience: ${tour.name}`}
+                                          aria-label={language === "pl" ? `Zamień atrakcję: ${polishTourCopy(tour.slug, "name", tour.name)}` : language === "de" ? `Erlebnis ersetzen: ${tour.name}` : language === "fr" ? `Remplacer l’expérience : ${frenchTourCopy(tour.slug, "name", tour.name)}` : language === "ro" ? `Înlocuiește experiența: ${romanianTourCopy(tour.slug, "name", tour.name)}` : language === "ru" ? `Заменить впечатление: ${russianTourCopy(tour.slug, "name", tour.name)}` : `Replace experience: ${tour.name}`}
                                           onChange={(event) => {
                                             if (event.target.value) {
                                               replacePackageTour(
@@ -1371,7 +1375,7 @@ export default function AITripPlannerPage() {
                         min="0"
                         value={budget}
                         onChange={(e) => setBudget(e.target.value)}
-                        placeholder={language === "de" ? "Betrag eingeben" : language === "fr" ? "Saisir le montant" : language === "ro" ? "Introdu suma" : language === "ru" ? "Введите сумму" : "Enter amount"}
+                        placeholder={language === "pl" ? "Wpisz kwotę" : language === "de" ? "Betrag eingeben" : language === "fr" ? "Saisir le montant" : language === "ro" ? "Introdu suma" : language === "ru" ? "Введите сумму" : "Enter amount"}
                         className="h-16 w-full rounded-2xl border border-gray-200 bg-white pl-12 pr-5 text-xl font-bold text-blue-950 outline-none transition placeholder:text-base placeholder:font-normal placeholder:text-gray-300 focus:border-blue-950 focus:ring-4 focus:ring-blue-950/5"
                       />
                     </div>
