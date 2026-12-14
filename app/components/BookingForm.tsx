@@ -504,13 +504,13 @@ export default function BookingForm({
         booking_details: {
           name: name.trim(),
           nationality:
-            nationality.trim() || "Not specified",
+            nationality.trim() || (isPolish ? "Nie podano" : "Not specified"),
           email: email.trim(),
           phone: fullPhone,
           hotel:
-            hotel.trim() || "Not specified",
+            hotel.trim() || (isPolish ? "Nie podano" : "Not specified"),
           room_number:
-            roomNumber.trim() || "Not specified",
+            roomNumber.trim() || (isPolish ? "Nie podano" : "Not specified"),
           adults: Number(adults),
           children: Number(children),
           infants: Number(infants),
@@ -621,9 +621,9 @@ export default function BookingForm({
 
 ✉️ ${isPolish ? "E-mail:" : "Email:"} ${email.trim()}
 
-🏨 ${isPolish ? "Hotel:" : "Hotel:"} ${hotel.trim() || "Not specified"}
+🏨 ${isPolish ? "Hotel:" : "Hotel:"} ${hotel.trim() || (isPolish ? "Nie podano" : "Not specified")}
 
-🚪 ${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber.trim() || "Not specified"}
+🚪 ${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber.trim() || (isPolish ? "Nie podano" : "Not specified")}
 
 📅 ${isPolish ? "Data:" : "Date:"} ${date}
 
@@ -649,7 +649,7 @@ export default function BookingForm({
 
 💰 ${isPolish ? "Cena za małe dziecko:" : "Infant Price:"} ${formatCurrency(infantPrice)}
 
-💰 ${isPolish ? "Cena całkowita:" : "Total Price:"} ${formatCurrency(totalPrice)}\n\n💶 ${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency} (rate: ${rate || "unavailable"})
+💰 ${isPolish ? "Cena całkowita:" : "Total Price:"} ${formatCurrency(totalPrice)}\n\n💶 ${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency} (${isPolish ? "kurs" : "rate"}: ${rate || (isPolish ? "niedostępny" : "unavailable")})
 
 📱 WhatsApp: ${fullPhone}
 
