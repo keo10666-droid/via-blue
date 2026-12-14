@@ -939,7 +939,7 @@ ${notes.trim() || "-"}`;
                                 />
 
                                 <span className="flex-1">
-                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 </span>
 
                                 <span className="font-bold text-gray-500">
