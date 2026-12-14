@@ -22,6 +22,18 @@ export function polishTransferLocation(value: string): string {
 export function polishTransferVehicle(value: string): string {
   return vehicles[value] ?? value;
 }
+const destinationCase: Record<string, string> = {
+  "Hurghada City": "centrum Hurghady",
+  "Sahl Hasheesh": "Sahl Hasheesh",
+  "Makadi Bay": "Zatoki Makadi",
+  "El Gouna": "El Gouny",
+  "Soma Bay": "Soma Bay",
+  "Safaga": "Safagi",
+};
+export function polishTransferRouteTitle(from: string, to: string): string {
+  const origin = from.includes("Airport") ? "lotniska w Hurghadzie" : polishTransferLocation(from);
+  return `Prywatny transfer z ${origin} do ${destinationCase[to] ?? polishTransferLocation(to)}`;
+}
 export function polishTransferDescription(from: string, to: string): string {
-  return `Zarezerwuj prywatny transfer z ${polishTransferLocation(from)} do ${polishTransferLocation(to)} z Via Blue. Podróżuj wygodnie klimatyzowanym pojazdem z profesjonalnym kierowcą. Cena jest ustalona z góry, a transfer odbywa się bezpośrednio do wybranego miejsca docelowego.`;
+  return `${polishTransferRouteTitle(from, to)} z Via Blue. Podróżuj wygodnie klimatyzowanym pojazdem z profesjonalnym kierowcą. Cena jest ustalona z góry, a transfer odbywa się bezpośrednio do wybranego miejsca docelowego.`;
 }
