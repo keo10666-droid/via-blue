@@ -987,7 +987,7 @@ ${notes.trim() || "-"}
     const bookingErrorMessage =
       error instanceof Error && error.message.trim()
         ? error.message
-        : "Booking could not be submitted. Please try again or contact Via Blue directly.";
+        : isPolish ? "Nie udało się wysłać rezerwacji. Spróbuj ponownie lub skontaktuj się bezpośrednio z Via Blue." : "Booking could not be submitted. Please try again or contact Via Blue directly.";
     alert(bookingErrorMessage);
   }
 };
@@ -1687,7 +1687,7 @@ ${notes.trim() || "-"}
                       </div>
                     </div>
                     {submitAttempted && !isGuestsValid && errorText(
-                      <HomeText en={"Choose at least " + minGuests + " paying guest and no more than " + maxGuests + " people total."} de={"Wählen Sie mindestens " + minGuests + " zahlenden Gast und höchstens " + maxGuests + " Personen insgesamt."} />
+                      <HomeText en={"Choose at least " + minGuests + " paying guest and no more than " + maxGuests + " people total."} de={"Wählen Sie mindestens " + minGuests + " zahlenden Gast und höchstens " + maxGuests + " Personen insgesamt."} pl={"Wybierz co najmniej " + minGuests + " płacącego gościa i maksymalnie " + maxGuests + " osób łącznie."} />
                     )}
 
                     {tourSlug === "quad-safari" && (
@@ -2089,7 +2089,7 @@ ${notes.trim() || "-"}
                       onChange={setGuideLanguage}
                       invalid={submitAttempted && !guideLanguage}
                     />
-                    {submitAttempted && !guideLanguage && errorText("Please choose a guide language.")}
+                    {submitAttempted && !guideLanguage && errorText(isPolish ? "Wybierz preferowany język przewodnika." : "Please choose a guide language.")}
                   </div>
                 )}
 
