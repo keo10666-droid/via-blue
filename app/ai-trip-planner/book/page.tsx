@@ -793,7 +793,7 @@ export default function AITripBookingPage() {
             const tours = day.tours
               .map(
                 (tour) =>
-                  `• ${isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name} (${isFrench ? frenchTourValue(tour.duration) : isRomanian ? romanianTourValue(tour.duration) : isRussian ? russianTourValue(tour.duration) : tour.duration})`,
+                  `• ${isPolish ? polishTourCopy(tour.slug, "name", tour.name) : isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name} (${isPolish ? polishTourValue(tour.duration) : isFrench ? frenchTourValue(tour.duration) : isRomanian ? romanianTourValue(tour.duration) : isRussian ? russianTourValue(tour.duration) : tour.duration})`,
               )
               .join("\n");
 
@@ -805,11 +805,11 @@ export default function AITripBookingPage() {
 
 🤖 ${isGerman ? "Buchungsquelle" : isFrench ? "Source de réservation" : isRomanian ? "Sursa rezervării" : isPolish ? polishHomeText("Booking Source") : "Booking Source"}: ${isGerman ? "KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA" : isRomanian ? "Planificator de călătorie AI" : isRussian ? "Планировщик поездки AI" : isPolish ? polishHomeText("AI Trip Planner") : "AI Trip Planner"}
 
-📦 ${isGerman ? "Paket" : isFrench ? "Forfait" : isPolish ? polishHomeText("Package") : "Package"}: ${isFrench ? frenchHomeText(selectedPackage.title) : isRomanian ? romanianHomeText(selectedPackage.title) : isRussian ? russianHomeText(selectedPackage.title) : selectedPackage.title}
+📦 ${isGerman ? "Paket" : isFrench ? "Forfait" : isPolish ? polishHomeText("Package") : "Package"}: ${isPolish ? polishTourValue(selectedPackage.title) : isFrench ? frenchHomeText(selectedPackage.title) : isRomanian ? romanianHomeText(selectedPackage.title) : isRussian ? russianHomeText(selectedPackage.title) : selectedPackage.title}
 
 📝 ${isGerman ? "Paketbeschreibung" : isFrench ? "Description du forfait" : isRomanian ? "Descrierea pachetului" : isRussian ? "Описание пакета" : isPolish ? polishHomeText("Package Summary") : "Package Summary"}:
 
-${isFrench ? frenchHomeText(selectedPackage.summary) : isRomanian ? romanianHomeText(selectedPackage.summary) : isRussian ? russianHomeText(selectedPackage.summary) : selectedPackage.summary}
+${isPolish ? polishTourValue(selectedPackage.summary) : isFrench ? frenchHomeText(selectedPackage.summary) : isRomanian ? romanianHomeText(selectedPackage.summary) : isRussian ? russianHomeText(selectedPackage.summary) : selectedPackage.summary}
 
 📍 ${isGerman ? "Region" : isFrench ? "Région" : isRomanian ? "Zonă" : isRussian ? "Район" : isPolish ? polishHomeText("Area") : "Area"}: ${booking.area}
 
@@ -940,7 +940,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
             </a>
 
             <p className="font-bold uppercase tracking-wider text-orange-400">
-              <HomeText en={selectedPackage.title} de={selectedPackage.title} />
+              <HomeText en={isPolish ? polishTourValue(selectedPackage.title) : selectedPackage.title} de={selectedPackage.title} />
             </p>
 
             <h1 className="mt-2 text-4xl font-bold md:text-5xl">
@@ -1770,7 +1770,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                 </h3>
 
                 <p className="mt-3 text-sm leading-6 text-blue-100">
-                  {selectedPackage.summary}
+                  {isPolish ? polishTourValue(selectedPackage.summary) : selectedPackage.summary}
                 </p>
               </div>
 
@@ -1850,7 +1850,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                                 className="rounded-2xl border border-gray-100 bg-slate-50 p-4"
                               >
                                 <p className="font-bold text-gray-900">
-                                  {isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name}
+                                  {isPolish ? polishTourCopy(tour.slug, "name", tour.name) : isFrench ? frenchTourCopy(tour.slug, "name", tour.name) : isRomanian ? romanianTourCopy(tour.slug, "name", tour.name) : isRussian ? russianTourCopy(tour.slug, "name", tour.name) : tour.name}
                                 </p>
 
                                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
