@@ -194,7 +194,7 @@ const POLISH_SEO_COPY: Record<string, [string, string]> = {
   "/luxury-tours": ["Prywatne wycieczki premium po Egipcie", "Odkryj prywatne wycieczki z Hurghady do Luksoru i Kairu, rejsy po Morzu Czerwonym oraz ekskluzywne przygody na pustyni."],
   "/ai-trip-planner": ["Planer podróży AI do Hurghady", "Stwórz indywidualny plan pobytu w Hurghadzie z rejsami, wyspami, snorkelingiem, safari na pustyni i wycieczkami po Egipcie dopasowanymi do budżetu."],
   "/things-to-do-in-hurghada": ["Co robić w Hurghadzie | Lokalny przewodnik", "Poznaj atrakcje Hurghady: rejsy na wyspy Morza Czerwonego, snorkeling, safari na pustyni, jazdę konną i wycieczki po Egipcie z Via Blue."],
-  "/sim-card": ["Karta SIM i internet mobilny w Egipcie", "Pozostań w kontakcie w Egipcie dzięki lokalnej karcie SIM z pakietem 25 GB i połączeniami. Odbiór na lotnisku lub dostawa do hotelu."]
+  "/sim-card": ["Karta SIM i internet mobilny w Egipcie", "Pozostań w kontakcie w Egipcie dzięki lokalnej karcie SIM z pakietem 25 GB i połączeniami. Odbiór na lotnisku lub dostawa do hotelu."],
   "/booking-terms": ["Warunki rezerwacji | Via Blue","Zapoznaj się z warunkami rezerwacji, płatności, anulowania i zasadami odbioru podczas wycieczek z Via Blue."],
   "/login": ["Logowanie | Via Blue","Zaloguj się na swoje konto Via Blue, aby zarządzać rezerwacjami i danymi podróży."],
   "/forgot-password": ["Odzyskiwanie hasła | Via Blue","Zresetuj hasło do konta Via Blue i odzyskaj dostęp do swoich rezerwacji."],
