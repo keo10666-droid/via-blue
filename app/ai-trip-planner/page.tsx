@@ -908,7 +908,7 @@ export default function AITripPlannerPage() {
 
                       <div className="p-6">
                         <p className="min-h-[72px] text-sm leading-6 text-gray-500">
-                          <HomeText en={pkg.summary} de={pkg.summary} />
+                          <HomeText en={language === "pl" ? polishHomeText(pkg.summary) : pkg.summary} de={pkg.summary} />
                         </p>
 
                         <div className="mt-6 flex items-end justify-between border-b border-gray-100 pb-5">
