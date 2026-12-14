@@ -69,7 +69,7 @@ export default function TourRating({ tourSlug }: { tourSlug: string }) {
     : language === "de"
       ? `${summary.average.toFixed(1)} von 5 Sternen aus ${summary.count} Bewertungen`
       : `${summary.average.toFixed(1)} out of 5 stars from ${summary.count} reviews`;
-  const reviewLabel = language === "pl" ? "opinii" : language === "ro" ? "recenzii" : language === "fr"
+  const reviewLabel = language === "pl" ? summary.count === 1 ? "opinia" : summary.count >= 2 && summary.count <= 4 ? "opinie" : "opinii" : language === "ro" ? "recenzii" : language === "fr"
     ? "avis"
     : language === "de"
       ? "Bewertungen"
