@@ -900,37 +900,37 @@ export default function LuxuryBookingForm({
   const fullPhone = `${selectedCountry.dialCode} ${phone.trim()}`;
 
   const message = `
-NEW LUXURY BOOKING REQUEST
+${isPolish ? "NOWE ZGŁOSZENIE REZERWACJI PRYWATNEJ" : "NEW LUXURY BOOKING REQUEST"}
 
-Tour: ${displayTourName}
+${isPolish ? "Wycieczka:" : "Tour:"} ${displayTourName}
 
-${passportRequired ? `Preferred Guide Language: ${guideLanguage}\n\n` : ""}
+${passportRequired ? `${isPolish ? "Preferowany język przewodnika:" : "Preferred Guide Language:"} ${guideLanguage}\n\n` : ""}
 
-Type: ${displayTourType}
+${isPolish ? "Rodzaj:" : "Type:"} ${displayTourType}
 
-Full Name: ${name.trim()}
+${isPolish ? "Imię i nazwisko:" : "Full Name:"} ${name.trim()}
 
-Nationality: ${nationality || "Not specified"}
+${isPolish ? "Narodowość:" : "Nationality:"} ${nationality || "${isPolish ? "Nie podano" : "Not specified"}"}
 
-Email: ${email.trim()}
+${isPolish ? "E-mail:" : "Email:"} ${email.trim()}
 
-Hotel: ${hotel || "Not specified"}
+${isPolish ? "Hotel:" : "Hotel:"} ${hotel || "Not specified"}
 
-Room Number: ${roomNumber || "Not specified"}
+${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber || "Not specified"}
 
-Date: ${date}
+${isPolish ? "Data:" : "Date:"} ${date}
 
-Adults: ${adults}\nChildren: ${children} (ages: ${childAges.join(", ") || "not specified"})\nInfants: ${infants} (ages in months: ${infantAges.join(", ") || "not specified"})\nTotal chargeable/capacity guests: ${totalGuests}\nTotal people including infants: ${recordedGuests}
+${isPolish ? "Dorośli:" : "Adults:"} ${adults}\n${isPolish ? "Dzieci:" : "Children:"} ${children} (${isPolish ? "wiek:" : "ages:"} ${childAges.join(", ") || "not specified"})\n${isPolish ? "Niemowlęta:" : "Infants:"} ${infants} (${isPolish ? "wiek w miesiącach:" : "ages in months:"} ${infantAges.join(", ") || "not specified"})\n${isPolish ? "Łączna liczba płatnych gości / miejsc:" : "Total chargeable/capacity guests:"} ${totalGuests}\n${isPolish ? "Łączna liczba osób, w tym niemowląt:" : "Total people including infants:"} ${recordedGuests}
 
-Lion photo with the lion: ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : "Not selected"}
+${isPolish ? "Zdjęcie z lwem:" : "Lion photo with the lion:"} ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : "${isPolish ? "Nie wybrano" : "Not selected"}"}
 
 ${pricingDetails ? `${pricingDetails}; ` : ""}
 
-PRIVATE TOUR PRICE: ${formatCurrency(totalPrice)}\n\nOriginal EUR Total: €${totalPrice}\n\nCurrency: ${currency}\n\nExchange Rate (EUR to ${currency}): ${rate || "unavailable"}${pricingValid ? "" : " (Please select a vehicle/range that supports your group size)"}
+${isPolish ? "CENA WYCIECZKI PRYWATNEJ:" : "PRIVATE TOUR PRICE:"} ${formatCurrency(totalPrice)}\n\n${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency}\n\n${isPolish ? "Kurs wymiany (EUR na ${currency}):" : "Exchange Rate (EUR to ${currency}):"} ${rate || "${isPolish ? "niedostępny" : "unavailable"}"}${pricingValid ? "" : " (${isPolish ? "Wybierz pojazd lub zakres odpowiedni dla liczebności grupy" : "Please select a vehicle/range that supports your group size"})"}
 
-WhatsApp: ${fullPhone}
+${isPolish ? "WhatsApp:" : "WhatsApp:"} ${fullPhone}
 
-Notes:
+${isPolish ? "Uwagi:" : "Notes:"}
 ${notes.trim() || "-"}
 `;
 
