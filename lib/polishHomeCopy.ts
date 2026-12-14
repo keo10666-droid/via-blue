@@ -159,7 +159,6 @@ const polishCopy: Record<string, string> = {
   "Mobile quick navigation": "Szybka nawigacja mobilna",
   "Polish": "Polski",
   "Poland": "Polska",
-  "Polish": "Polski",
   "Egyptian": "Egipska",
   "German": "Niemiecka",
   "British": "Brytyjska",
@@ -256,5 +255,9 @@ export function polishHomeText(value: string): string {
   if (value.startsWith("Select an age for Child ")) return value.replace("Select an age for Child ", "Wybierz wiek dziecka ");
   if (value.startsWith("Select an age for Infant ")) return value.replace("Select an age for Infant ", "Wybierz wiek niemowlęcia ");
   if (value.startsWith("We sent a confirmation message to ")) return value.replace("We sent a confirmation message to ", "Wysłaliśmy wiadomość z potwierdzeniem na adres ");
-  return polishCopy[value] ?? value;
+  if (value.startsWith("Thank you, ")) return value.replace("Thank you, ", "Dziękujemy, ");
+  const hasPeriod = value.endsWith(".");
+  const key = hasPeriod ? value.slice(0, -1) : value;
+  const translated = polishCopy[key];
+  return translated ? translated + (hasPeriod ? "." : "") : value;
 }
