@@ -788,7 +788,7 @@ ${notes.trim() || "-"}
 
   try {
     const bookingFormData = new FormData();
-    bookingFormData.append("subject", `New Tour Booking - ${tour.name}`);
+    bookingFormData.append("subject", `New Tour Booking - ${isPolish ? polishTourCopy(tour.slug, "name", tour.name) : tour.name}`);
     bookingFormData.append("tourSlug", String(slug));
     if (promoDiscountPercent !== null) {
       bookingFormData.append("couponCode", promoCode.trim().toUpperCase());
@@ -883,7 +883,7 @@ ${notes.trim() || "-"}
               </div>
 
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-orange-400">
-                {tour.name}
+                {isPolish ? polishTourCopy(tour.slug, "name", tour.name) : tour.name}
               </p>
 
               <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-5xl">
@@ -2164,7 +2164,7 @@ ${notes.trim() || "-"}
                         <HomeText en="Vehicle" de="Fahrzeug" />
                       </span>
                       <span className="font-semibold text-slate-800">
-                        {isFrench ? frenchHomeText(selectedVehicleOption.name) : isRomanian ? romanianHomeText(selectedVehicleOption.name) : selectedVehicleOption.name}
+                        {isPolish ? polishHomeText(selectedVehicleOption.name) : isFrench ? frenchHomeText(selectedVehicleOption.name) : isRomanian ? romanianHomeText(selectedVehicleOption.name) : selectedVehicleOption.name}
                       </span>
                     </div>
 
@@ -2496,7 +2496,7 @@ ${notes.trim() || "-"}
                   </p>
 
                   <p className="font-bold leading-6 text-slate-900">
-                    {tour.name}
+                    {isPolish ? polishTourCopy(tour.slug, "name", tour.name) : tour.name}
                   </p>
 
                 </div>
