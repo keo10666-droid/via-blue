@@ -1514,7 +1514,7 @@ export async function POST(request: Request) {
 <div style="font-size:10px;line-height:14px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:#ea580c;">${isPolishEmail ? "Ważne" : "Important"}</div>
 <div style="margin-top:8px;font-size:12px;line-height:20px;color:#7c2d12;">${isPolishEmail ? "Ta wiadomość potwierdza otrzymanie zgłoszenia. Nie jest to jeszcze ostateczne potwierdzenie rezerwacji." : "This email confirms that we received your request. It is not the final booking confirmation yet"}</div>
 </td></tr></table>
-<div style="margin-top:26px;text-align:center;font-size:13px;line-height:21px;color:#64748b;">${isPolishEmail ? "Dziękujemy za wybór <strong style=\\"color:#0b1f44;\\">Via Blue</strong><br />Z przyjemnością powitamy Cię w Egipcie" : "Thank you for choosing <strong style=\\"color:#0b1f44;\\">Via Blue</strong><br />We look forward to welcoming you in Egypt"}</div>
+<div style="margin-top:26px;text-align:center;font-size:13px;line-height:21px;color:#64748b;">${isPolishEmail ? "Dziękujemy za wybór <strong style=\"color:#0b1f44;\">Via Blue</strong><br />Z przyjemnością powitamy Cię w Egipcie" : "Thank you for choosing <strong style=\"color:#0b1f44;\">Via Blue</strong><br />We look forward to welcoming you in Egypt"}</div>
 <div style="margin-top:22px;text-align:center;font-size:10px;line-height:15px;color:#94a3b8;">viabluetours.com</div>
 </td></tr></table></td></tr></table></body></html>`;
 
