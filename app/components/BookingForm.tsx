@@ -238,7 +238,7 @@ const germanCountryNames: Record<string, string> = {
   "South Korea": "Südkorea"
 };
 const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
-const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
+const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
 
 const FlagIcon = ({
   iso,
@@ -834,7 +834,7 @@ ${notes.trim() || "-"}`;
                             }}
                             className="block w-full px-4 py-3 text-left text-gray-900 transition hover:bg-blue-50"
                           >
-                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                           </button>
                         )
                       )}
@@ -891,7 +891,7 @@ ${notes.trim() || "-"}`;
                     >
                       <FlagIcon
                         iso={selectedCountry.iso}
-                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                       />
 
                       <span className="font-bold">
@@ -936,7 +936,7 @@ ${notes.trim() || "-"}`;
                               >
                                 <FlagIcon
                                   iso={c.iso}
-                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 />
 
                                 <span className="flex-1">
