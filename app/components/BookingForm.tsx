@@ -735,7 +735,7 @@ ${notes.trim() || "-"}`;
 
             <div className="mt-7 flex flex-wrap gap-3">
               <div className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur-md">
-                {tourType}
+                {isPolish ? polishTourValue(tourType) : tourType}
               </div>
 
               <div className="rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-sm font-bold text-orange-300 backdrop-blur-md">
@@ -773,7 +773,7 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Vollständigen Namen eingeben *" : isFrench ? "Saisir le nom complet *" : isRomanian ? "Introdu numele complet *" : isRussian ? "Введите полное имя *" : "Enter full name *"}
+                  placeholder={isPolish ? "Wpisz imię i nazwisko *" : isGerman ? "Vollständigen Namen eingeben *" : isFrench ? "Saisir le nom complet *" : isRomanian ? "Introdu numele complet *" : isRussian ? "Введите полное имя *" : "Enter full name *"}
                   value={name}
                   onChange={(e) =>
                     setName(e.target.value)
@@ -1500,7 +1500,7 @@ ${notes.trim() || "-"}`;
                           </span>
 
                           <span>
-                            {isFrench ? frenchTourValue(item) : isRomanian ? romanianTourValue(item) : isRussian ? russianTourValue(item) : item}
+                            {isPolish ? polishTourValue(item) : isFrench ? frenchTourValue(item) : isRomanian ? romanianTourValue(item) : isRussian ? russianTourValue(item) : item}
                           </span>
                         </li>
                       )
