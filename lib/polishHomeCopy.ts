@@ -840,6 +840,10 @@ const polishCopy: Record<string, string> = {
   "Continue to login": "Przejdź do logowania",
   "Remember your password?": "Pamiętasz hasło?",
   "Log in": "Zaloguj się",
+  "It&apos;s The Experience": "To właśnie jest to przeżycie",
+  "Let&apos;s talk about": "Porozmawiajmy o",
+  "We&apos;re just a message away": "Wystarczy do nas napisać",
+  "We&apos;ll use your details only to respond to your enquiry": "Wykorzystamy Twoje dane wyłącznie do odpowiedzi na Twoje zapytanie",
 };
 export function polishHomeText(value: string): string {
   if (value.startsWith("Select an age for Child ")) return value.replace("Select an age for Child ", "Wybierz wiek dziecka ");
