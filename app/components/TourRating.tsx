@@ -29,7 +29,7 @@ export default function TourRating({ tourSlug }: { tourSlug: string }) {
 
   useEffect(() => {
     const syncLanguage = (event?: Event) => {
-      const requested = (event as CustomEvent<"en" | "de" | "fr" | "ro"> | undefined)?.detail;
+      const requested = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "pl"> | undefined)?.detail;
       if (requested === "en" || requested === "de" || requested === "fr" || requested === "ro" || requested === "pl") {
         setLanguage(requested);
         return;
