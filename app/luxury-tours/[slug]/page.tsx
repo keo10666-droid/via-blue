@@ -1288,6 +1288,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : locale === "de" ? `${localizedName} in Ägypten`
     : locale === "fr" ? `${localizedName} en Égypte`
     : locale === "ro" ? `${localizedName} în Egipt`
+    : locale === "pl" ? `${localizedName} w Egipcie`
     : `${localizedName} в Египте`;
   const description = locale === "en" || locale === "it" ? tour.description : luxurySeoDescriptions[locale]?.[slug as LuxuryTourSlug] ?? tour.description;
   const canonical = alternates.canonical;
@@ -1295,7 +1296,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    keywords: [localizedName, ...(locale === "de" ? ["Privattour Ägypten", "Hurghada Privatausflug", "Luxusausflug Ägypten"] : locale === "fr" ? ["excursion privée Égypte", "excursion privée Hurghada", "circuit de luxe Égypte"] : locale === "ro" ? ["tur privat Egipt", "excursie privată Hurghada", "tur de lux Egipt"] : locale === "ru" ? ["индивидуальные экскурсии Египет", "частная экскурсия Хургада", "VIP тур Египет"] : ["private tours Egypt", "private Hurghada tours", "luxury Egypt excursions"]), "Via Blue"],
+    keywords: [localizedName, ...(locale === "de" ? ["Privattour Ägypten", "Hurghada Privatausflug", "Luxusausflug Ägypten"] : locale === "fr" ? ["excursion privée Égypte", "excursion privée Hurghada", "circuit de luxe Égypte"] : locale === "ro" ? ["tur privat Egipt", "excursie privată Hurghada", "tur de lux Egipt"] : locale === "ru" ? ["индивидуальные экскурсии Египет", "частная экскурсия Хургада", "VIP тур Египет"] : locale === "pl" ? ["prywatne wycieczki Egipt", "prywatne wycieczki Hurghada", "wycieczki premium Egipt"] : ["private tours Egypt", "private Hurghada tours", "luxury Egypt excursions"]), "Via Blue"],
     alternates,
     openGraph: { title, description, url: canonical, siteName: "Via Blue", type: "website", locale: ogLocale },
     twitter: { card: "summary_large_image", title, description },
