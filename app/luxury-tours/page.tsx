@@ -6,6 +6,8 @@ import Link from "next/link";
 import { getLuxuryPricing } from "@/lib/luxuryPricing";
 import { getLocalizedSeo } from "@/lib/localeMetadata";
 import { italianTourValue } from "@/lib/italianTourCopy";
+import { polishLuxuryText } from "@/lib/polishLuxuryCopy";
+import { polishTourValue } from "@/lib/polishTourCopy";
 
 export const dynamic = "force-dynamic";
 
@@ -354,7 +356,7 @@ export default async function LuxuryToursPage() {
 
                   {/* DURATION */}
                   <div className="absolute right-4 top-4 rounded-full border border-white/30 bg-white/90 px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-blue-950 shadow-lg backdrop-blur-md">
-                    <HomeText en={tour.duration} de={tour.duration === "Full Day" ? "Ganztägig" : tour.duration === "Half Day" ? "Halbtägig" : tour.duration === "1–3 Hours" ? "1–3 Stunden" : tour.duration === "3 Hours" ? "3 Stunden" : tour.duration} it={italianTourValue(tour.duration)} />
+                    <HomeText en={tour.duration} de={tour.duration === "Full Day" ? "Ganztägig" : tour.duration === "Half Day" ? "Halbtägig" : tour.duration === "1–3 Hours" ? "1–3 Stunden" : tour.duration === "3 Hours" ? "3 Stunden" : tour.duration} it={italianTourValue(tour.duration)} pl={polishTourValue(tour.duration)} />
                   </div>
 
                   {/* IMAGE BOTTOM */}
@@ -365,7 +367,7 @@ export default async function LuxuryToursPage() {
                       </p>
 
                       <p className="mt-1 text-lg font-bold leading-tight text-white">
-                        <HomeText en={tour.name} de={germanTourContent[tour.slug]?.name ?? tour.name} fr={localizedLuxuryTourContent.fr[tour.slug]?.name ?? tour.name} ro={localizedLuxuryTourContent.ro[tour.slug]?.name ?? tour.name} ru={localizedLuxuryTourContent.ru[tour.slug]?.name ?? tour.name} it={italianLuxuryTourContent[tour.slug]?.name ?? tour.name} />
+                        <HomeText en={tour.name} de={germanTourContent[tour.slug]?.name ?? tour.name} fr={localizedLuxuryTourContent.fr[tour.slug]?.name ?? tour.name} ro={localizedLuxuryTourContent.ro[tour.slug]?.name ?? tour.name} ru={localizedLuxuryTourContent.ru[tour.slug]?.name ?? tour.name} it={italianLuxuryTourContent[tour.slug]?.name ?? tour.name} pl={polishLuxuryText(tour.name)} />
                       </p>
                     </div>
 
@@ -385,7 +387,7 @@ export default async function LuxuryToursPage() {
                 </Link>
 
                 <p className="mt-3 text-sm leading-6 text-gray-600">
-                  <HomeText en={tour.description} de={germanTourContent[tour.slug]?.description ?? tour.description} fr={localizedLuxuryTourContent.fr[tour.slug]?.description ?? tour.description} ro={localizedLuxuryTourContent.ro[tour.slug]?.description ?? tour.description} ru={localizedLuxuryTourContent.ru[tour.slug]?.description ?? tour.description} it={italianLuxuryTourContent[tour.slug]?.description ?? tour.description} />
+                  <HomeText en={tour.description} de={germanTourContent[tour.slug]?.description ?? tour.description} fr={localizedLuxuryTourContent.fr[tour.slug]?.description ?? tour.description} ro={localizedLuxuryTourContent.ro[tour.slug]?.description ?? tour.description} ru={localizedLuxuryTourContent.ru[tour.slug]?.description ?? tour.description} it={italianLuxuryTourContent[tour.slug]?.description ?? tour.description} pl={polishLuxuryText(tour.description)} />
                 </p>
 
                 {/* FEATURES */}
@@ -448,7 +450,7 @@ export default async function LuxuryToursPage() {
                       <span className="ml-1 text-[10px] font-medium text-gray-400">
                         <HomeText
                           en={tour.slug === "quad-safari" ? "/ quad" : tour.slug === "buggy-safari" ? "/ buggy" : "/ experience"}
-                          de={tour.slug === "quad-safari" ? "/ Quad" : tour.slug === "buggy-safari" ? "/ Buggy" : "/ Erlebnis"}
+                          de={tour.slug === "quad-safari" ? "/ Quad" : tour.slug === "buggy-safari" ? "/ Buggy" : "/ Erlebnis"}\n                          pl={tour.slug === "quad-safari" ? "/ quad" : tour.slug === "buggy-safari" ? "/ buggy" : "/ atrakcja"}
                         />
                       </span>
                     </div>
