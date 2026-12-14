@@ -10,6 +10,8 @@ import { russianHomeText } from "@/lib/russianHomeCopy";
 import { romanianTourCopy, romanianTourValue } from "@/lib/romanianTourCopy";
 import { frenchTourCopy, frenchTourValue } from "@/lib/frenchTourCopy";
 import { russianTourCopy, russianTourValue } from "@/lib/russianTourCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
+import { polishTourCopy, polishTourValue } from "@/lib/polishTourCopy";
 import { useSiteLocale } from "@/app/components/LocaleProvider";
 
 type PackageTour = {
@@ -219,13 +221,13 @@ const toIsoDate = (date: Date) => {
 };
 
 const formatDateLabel = (value: string, isGerman = false, isFrench = false, isRomanian = false, isRussian = false) => {
-  if (!value) return isGerman ? "Wählen Sie Ihr Reisedatum" : isFrench ? "Choisissez la date de début de votre voyage" : isRomanian ? "Selectează data de început a călătoriei" : isRussian ? "Выберите дату начала поездки" : "Select your trip start date";
+  if (!value) return isGerman ? "Wählen Sie Ihr Reisedatum" : isFrench ? "Choisissez la date de début de votre voyage" : isRomanian ? "Selectează data de început a călătoriei" : isRussian ? "Выберите дату начала поездки" : isPolish ? polishHomeText("Select your trip start date") : "Select your trip start date";
 
   const parsedDate = parseDateInput(value);
 
-  if (!parsedDate) return isGerman ? "Wählen Sie Ihr Reisedatum" : isFrench ? "Choisissez la date de début de votre voyage" : isRomanian ? "Selectează data de început a călătoriei" : isRussian ? "Выберите дату начала поездки" : "Select your trip start date";
+  if (!parsedDate) return isGerman ? "Wählen Sie Ihr Reisedatum" : isFrench ? "Choisissez la date de début de votre voyage" : isRomanian ? "Selectează data de început a călătoriei" : isRussian ? "Выберите дату начала поездки" : isPolish ? polishHomeText("Select your trip start date") : "Select your trip start date";
 
-  return new Intl.DateTimeFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : "en-US", {
+  return new Intl.DateTimeFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-US") : "en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -235,6 +237,7 @@ const formatDateLabel = (value: string, isGerman = false, isFrench = false, isRo
 
 export default function AITripBookingPage() {
   const { locale } = useSiteLocale();
+  const isPolish = locale === "pl";
   const localizedHref = (path: string) => locale === "en" ? path : `/${locale}${path === "/" ? "" : path}`;
   const isGerman = locale === "de";
   const isFrench = locale === "fr";
@@ -489,7 +492,7 @@ export default function AITripBookingPage() {
           <div className="text-center">
             <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-orange-500" />
             <p className="text-sm font-semibold text-gray-600">
-              {isGerman ? "Ihre Reise wird vorbereitet..." : isFrench ? "Préparation de votre voyage…" : isRomanian ? "Călătoria ta este pregătită..." : isRussian ? "Подготавливаем вашу поездку..." : "Preparing your trip..."}
+              {isGerman ? "Ihre Reise wird vorbereitet..." : isFrench ? "Préparation de votre voyage…" : isRomanian ? "Călătoria ta este pregătită..." : isRussian ? "Подготавливаем вашу поездку..." : isPolish ? polishHomeText("Preparing your trip...") : "Preparing your trip..."}
             </p>
           </div>
         </main>
@@ -504,7 +507,7 @@ export default function AITripBookingPage() {
           </div>
 
           <h1 className="text-2xl font-bold text-blue-950">
-            {isGerman ? "Reisepaket nicht gefunden" : isFrench ? "Forfait de voyage introuvable" : isRomanian ? "Pachetul de călătorie nu a fost găsit" : isRussian ? "Пакет поездки не найден" : "Trip Package Not Found"}
+            {isGerman ? "Reisepaket nicht gefunden" : isFrench ? "Forfait de voyage introuvable" : isRomanian ? "Pachetul de călătorie nu a fost găsit" : isRussian ? "Пакет поездки не найден" : isPolish ? polishHomeText("Trip Package Not Found") : "Trip Package Not Found"}
           </h1>
 
           <p className="mt-3 text-gray-600">
@@ -512,14 +515,14 @@ export default function AITripBookingPage() {
               ? "Das ausgewählte Reisepaket wurde nicht gefunden. Kehren Sie bitte zum KI-Reiseplaner zurück und erstellen Sie Ihr Paket erneut."
               : isFrench
               ? "Le forfait sélectionné est introuvable. Veuillez retourner au planificateur de voyage et créer à nouveau votre forfait."
-              : isRussian ? "Выбранный пакет поездки не найден. Вернитесь к AI-планировщику и создайте пакет заново." : "Your selected trip package could not be found. Please return to the AI Trip Planner and create your package again."}
+              : isRussian ? "Выбранный пакет поездки не найден. Вернитесь к AI-планировщику и создайте пакет заново." : isPolish ? polishHomeText("Your selected trip package could not be found. Please return to the AI Trip Planner and create your package again.") : "Your selected trip package could not be found. Please return to the AI Trip Planner and create your package again."}
           </p>
 
           <a
             href={localizedHref("/ai-trip-planner")}
             className="mt-7 inline-flex rounded-xl bg-blue-950 px-6 py-3 font-semibold text-white transition hover:bg-blue-900"
           >
-            {isGerman ? "Zurück zum KI-Reiseplaner" : isFrench ? "Retour au planificateur de voyage" : isRomanian ? "Înapoi la planificatorul de călătorie AI" : isRussian ? "Назад к планировщику поездки" : "Back to AI Trip Planner"}
+            {isGerman ? "Zurück zum KI-Reiseplaner" : isFrench ? "Retour au planificateur de voyage" : isRomanian ? "Înapoi la planificatorul de călătorie AI" : isRussian ? "Назад к планировщику поездки" : isPolish ? polishHomeText("Back to AI Trip Planner") : "Back to AI Trip Planner"}
           </a>
         </div>
       </main>
@@ -576,7 +579,7 @@ export default function AITripBookingPage() {
   );
 
   const formatPrice = (value: number) => {
-    return new Intl.NumberFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : "en-US", {
+    return new Intl.NumberFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-US") : "en-US", {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2,
     }).format(value);
@@ -615,7 +618,7 @@ export default function AITripBookingPage() {
         );
 
         alert(
-          (isGerman ? "Dein Konto konnte nicht überprüft werden. Bitte versuche es erneut." : isFrench ? "Impossible de vérifier votre compte. Veuillez réessayer." : isRomanian ? "Contul nu a putut fi verificat. Încearcă din nou." : isRussian ? "Не удалось проверить аккаунт. Попробуйте ещё раз." : "Unable to verify your account. Please try again."),
+          (isGerman ? "Dein Konto konnte nicht überprüft werden. Bitte versuche es erneut." : isFrench ? "Impossible de vérifier votre compte. Veuillez réessayer." : isRomanian ? "Contul nu a putut fi verificat. Încearcă din nou." : isRussian ? "Не удалось проверить аккаунт. Попробуйте ещё раз." : isPolish ? polishHomeText("Unable to verify your account. Please try again.") : "Unable to verify your account. Please try again."),
         );
 
         return;
@@ -648,7 +651,7 @@ export default function AITripBookingPage() {
           );
 
           alert(
-            (isGerman ? "Deine Buchungssitzung konnte nicht gestartet werden. Bitte versuche es erneut." : isFrench ? "Impossible de démarrer votre session de réservation. Veuillez réessayer." : isRomanian ? "Sesiunea de rezervare nu a putut fi pornită. Încearcă din nou." : isRussian ? "Не удалось начать сеанс бронирования. Попробуйте ещё раз." : "Unable to start your booking session. Please try again."),
+            (isGerman ? "Deine Buchungssitzung konnte nicht gestartet werden. Bitte versuche es erneut." : isFrench ? "Impossible de démarrer votre session de réservation. Veuillez réessayer." : isRomanian ? "Sesiunea de rezervare nu a putut fi pornită. Încearcă din nou." : isRussian ? "Не удалось начать сеанс бронирования. Попробуйте ещё раз." : isPolish ? polishHomeText("Unable to start your booking session. Please try again.") : "Unable to start your booking session. Please try again."),
           );
 
           return;
@@ -701,13 +704,13 @@ export default function AITripBookingPage() {
           itinerary,
           name: name.trim(),
           nationality:
-            nationality.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : "Not specified"),
+            nationality.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : isPolish ? polishHomeText("Not specified") : "Not specified"),
           email: email.trim(),
           phone: fullPhone,
           hotel:
-            hotel.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : "Not specified"),
+            hotel.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : isPolish ? polishHomeText("Not specified") : "Not specified"),
           room_number:
-            roomNumber.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : "Not specified"),
+            roomNumber.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : isPolish ? polishHomeText("Not specified") : "Not specified"),
           adults,
           children,
           children_ages:
@@ -766,7 +769,7 @@ export default function AITripBookingPage() {
         );
 
         alert(
-          (isGerman ? "Deine Buchung konnte nicht gespeichert werden. Bitte versuche es erneut." : isFrench ? "Votre réservation n’a pas pu être enregistrée. Veuillez réessayer." : isRomanian ? "Rezervarea nu a putut fi salvată. Încearcă din nou." : isRussian ? "Не удалось сохранить бронирование. Попробуйте ещё раз." : "Your booking could not be saved. Please try again."),
+          (isGerman ? "Deine Buchung konnte nicht gespeichert werden. Bitte versuche es erneut." : isFrench ? "Votre réservation n’a pas pu être enregistrée. Veuillez réessayer." : isRomanian ? "Rezervarea nu a putut fi salvată. Încearcă din nou." : isRussian ? "Не удалось сохранить бронирование. Попробуйте ещё раз." : isPolish ? polishHomeText("Your booking could not be saved. Please try again.") : "Your booking could not be saved. Please try again."),
         );
 
         return;
@@ -794,83 +797,83 @@ export default function AITripBookingPage() {
               )
               .join("\n");
 
-            return `${isGerman ? "TAG" : isFrench ? "JOUR" : isRomanian ? "ZIUA" : isRussian ? "ДЕНЬ" : "DAY"} ${day.day}\n${tours}`;
+            return `${isGerman ? "TAG" : isFrench ? "JOUR" : isRomanian ? "ZIUA" : isRussian ? "ДЕНЬ" : isPolish ? polishHomeText("DAY") : "DAY"} ${day.day}\n${tours}`;
           })
           .join("\n\n");
 
-      const message = `🌴 ${isGerman ? "NEUE KI-REISEPAKETBUCHUNG" : isFrench ? "NOUVELLE RÉSERVATION DE VOYAGE IA" : isRomanian ? "REZERVARE NOUĂ PACHET DE CĂLĂTORIE AI" : isRussian ? "НОВОЕ БРОНИРОВАНИЕ ПАКЕТА ПОЕЗДКИ AI" : "NEW AI TRIP PACKAGE BOOKING"}
+      const message = `🌴 ${isGerman ? "NEUE KI-REISEPAKETBUCHUNG" : isFrench ? "NOUVELLE RÉSERVATION DE VOYAGE IA" : isRomanian ? "REZERVARE NOUĂ PACHET DE CĂLĂTORIE AI" : isRussian ? "НОВОЕ БРОНИРОВАНИЕ ПАКЕТА ПОЕЗДКИ AI" : isPolish ? polishHomeText("NEW AI TRIP PACKAGE BOOKING") : "NEW AI TRIP PACKAGE BOOKING"}
 
-🤖 ${isGerman ? "Buchungsquelle" : isFrench ? "Source de réservation" : isRomanian ? "Sursa rezervării" : "Booking Source"}: ${isGerman ? "KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA" : isRomanian ? "Planificator de călătorie AI" : isRussian ? "Планировщик поездки AI" : "AI Trip Planner"}
+🤖 ${isGerman ? "Buchungsquelle" : isFrench ? "Source de réservation" : isRomanian ? "Sursa rezervării" : isPolish ? polishHomeText("Booking Source") : "Booking Source"}: ${isGerman ? "KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA" : isRomanian ? "Planificator de călătorie AI" : isRussian ? "Планировщик поездки AI" : isPolish ? polishHomeText("AI Trip Planner") : "AI Trip Planner"}
 
-📦 ${isGerman ? "Paket" : isFrench ? "Forfait" : "Package"}: ${isFrench ? frenchHomeText(selectedPackage.title) : isRomanian ? romanianHomeText(selectedPackage.title) : isRussian ? russianHomeText(selectedPackage.title) : selectedPackage.title}
+📦 ${isGerman ? "Paket" : isFrench ? "Forfait" : isPolish ? polishHomeText("Package") : "Package"}: ${isFrench ? frenchHomeText(selectedPackage.title) : isRomanian ? romanianHomeText(selectedPackage.title) : isRussian ? russianHomeText(selectedPackage.title) : selectedPackage.title}
 
-📝 ${isGerman ? "Paketbeschreibung" : isFrench ? "Description du forfait" : isRomanian ? "Descrierea pachetului" : isRussian ? "Описание пакета" : "Package Summary"}:
+📝 ${isGerman ? "Paketbeschreibung" : isFrench ? "Description du forfait" : isRomanian ? "Descrierea pachetului" : isRussian ? "Описание пакета" : isPolish ? polishHomeText("Package Summary") : "Package Summary"}:
 
 ${isFrench ? frenchHomeText(selectedPackage.summary) : isRomanian ? romanianHomeText(selectedPackage.summary) : isRussian ? russianHomeText(selectedPackage.summary) : selectedPackage.summary}
 
-📍 ${isGerman ? "Region" : isFrench ? "Région" : isRomanian ? "Zonă" : isRussian ? "Район" : "Area"}: ${booking.area}
+📍 ${isGerman ? "Region" : isFrench ? "Région" : isRomanian ? "Zonă" : isRussian ? "Район" : isPolish ? polishHomeText("Area") : "Area"}: ${booking.area}
 
-📅 ${isGerman ? "Reisebeginn" : isFrench ? "Date de début du voyage" : isRomanian ? "Data începerii călătoriei" : isRussian ? "Дата начала поездки" : "Trip Start Date"}: ${date}
+📅 ${isGerman ? "Reisebeginn" : isFrench ? "Date de début du voyage" : isRomanian ? "Data începerii călătoriei" : isRussian ? "Дата начала поездки" : isPolish ? polishHomeText("Trip Start Date") : "Trip Start Date"}: ${date}
 
-🗓️ ${isGerman ? "Dauer" : isFrench ? "Durée" : isRomanian ? "Durată" : isRussian ? "Продолжительность" : "Duration"}: ${booking.days} ${isGerman ? "Tage" : isFrench ? "jours" : isRomanian ? "zile" : isRussian ? "дней" : "Days"}
+🗓️ ${isGerman ? "Dauer" : isFrench ? "Durée" : isRomanian ? "Durată" : isRussian ? "Продолжительность" : isPolish ? polishHomeText("Duration") : "Duration"}: ${booking.days} ${isGerman ? "Tage" : isFrench ? "jours" : isRomanian ? "zile" : isRussian ? "дней" : isPolish ? polishHomeText("Days") : "Days"}
 
-👨 ${isGerman ? "Erwachsene" : isFrench ? "Adultes" : isRomanian ? "Adulți" : isRussian ? "Взрослые" : "Adults"}: ${adults}
+👨 ${isGerman ? "Erwachsene" : isFrench ? "Adultes" : isRomanian ? "Adulți" : isRussian ? "Взрослые" : isPolish ? polishHomeText("Adults") : "Adults"}: ${adults}
 
-🧒 ${isGerman ? "Kinder" : isFrench ? "Enfants" : isRomanian ? "Copii" : isRussian ? "Дети" : "Children"}: ${children}
+🧒 ${isGerman ? "Kinder" : isFrench ? "Enfants" : isRomanian ? "Copii" : isRussian ? "Дети" : isPolish ? polishHomeText("Children") : "Children"}: ${children}
 
-👥 ${isGerman ? "Gäste insgesamt" : isFrench ? "Nombre total de voyageurs" : isRomanian ? "Număr total de persoane" : isRussian ? "Всего гостей" : "Total Guests"}: ${totalGuests}
+👥 ${isGerman ? "Gäste insgesamt" : isFrench ? "Nombre total de voyageurs" : isRomanian ? "Număr total de persoane" : isRussian ? "Всего гостей" : isPolish ? polishHomeText("Total Guests") : "Total Guests"}: ${totalGuests}
 
-🌍 ${isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : "Nationality"}: ${
-        nationality.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : "Not specified")
+🌍 ${isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isPolish ? polishHomeText("Nationality") : "Nationality"}: ${
+        nationality.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : isPolish ? polishHomeText("Not specified") : "Not specified")
       }
 
-👤 ${isGerman ? "Vollständiger Name" : isFrench ? "Nom complet" : isRomanian ? "Nume complet" : isRussian ? "Полное имя" : "Full Name"}: ${name.trim()}
+👤 ${isGerman ? "Vollständiger Name" : isFrench ? "Nom complet" : isRomanian ? "Nume complet" : isRussian ? "Полное имя" : isPolish ? polishHomeText("Full Name") : "Full Name"}: ${name.trim()}
 
-✉️ ${isGerman ? "E-Mail" : isFrench ? "E-mail" : isRomanian ? "E-mail" : isRussian ? "Электронная почта" : "Email"}: ${email.trim()}
+✉️ ${isGerman ? "E-Mail" : isFrench ? "E-mail" : isRomanian ? "E-mail" : isRussian ? "Электронная почта" : isPolish ? polishHomeText("Email") : "Email"}: ${email.trim()}
 
 📱 WhatsApp: ${fullPhone}
 
-🏨 ${isGerman ? "Hotel" : isFrench ? "Hôtel" : isRomanian ? "Hotel" : isRussian ? "Отель" : "Hotel"}: ${
-        hotel.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : "Not specified")
+🏨 ${isGerman ? "Hotel" : isFrench ? "Hôtel" : isRomanian ? "Hotel" : isRussian ? "Отель" : isPolish ? polishHomeText("Hotel") : "Hotel"}: ${
+        hotel.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : isPolish ? polishHomeText("Not specified") : "Not specified")
       }
 
-🚪 ${isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room Number"}: ${
-        roomNumber.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : "Not specified")
+🚪 ${isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : isPolish ? polishHomeText("Room Number") : "Room Number"}: ${
+        roomNumber.trim() || (isGerman ? "Nicht angegeben" : isFrench ? "Non précisé" : isRomanian ? "Nespecificat" : isRussian ? "Не указано" : isPolish ? polishHomeText("Not specified") : "Not specified")
       }
 
 💰 Budget: ${formatPrice(
         booking.budget,
       )} ${booking.currency}
 
-💰 ${isGerman ? "Paketgesamtpreis" : isFrench ? "Prix total du forfait" : isRomanian ? "Prețul total al pachetului" : isRussian ? "Общая стоимость пакета" : "Package Total"}: ${formatPrice(
+💰 ${isGerman ? "Paketgesamtpreis" : isFrench ? "Prix total du forfait" : isRomanian ? "Prețul total al pachetului" : isRussian ? "Общая стоимость пакета" : isPolish ? polishHomeText("Package Total") : "Package Total"}: ${formatPrice(
         selectedPackage.totalCost,
       )} ${booking.currency}
 
-💰 ${isGerman ? "Verbleibendes Budget" : isFrench ? "Budget restant" : isRomanian ? "Buget rămas" : isRussian ? "Оставшийся бюджет" : "Remaining Budget"}: ${formatPrice(
+💰 ${isGerman ? "Verbleibendes Budget" : isFrench ? "Budget restant" : isRomanian ? "Buget rămas" : isRussian ? "Оставшийся бюджет" : isPolish ? polishHomeText("Remaining Budget") : "Remaining Budget"}: ${formatPrice(
         selectedPackage.remainingBudget,
       )} ${booking.currency}
 
-🎯 ${isGerman ? "Erlebnisse" : isFrench ? "Expériences" : isRomanian ? "Experiențe" : isRussian ? "Впечатления" : "Experiences"}: ${
+🎯 ${isGerman ? "Erlebnisse" : isFrench ? "Expériences" : isRomanian ? "Experiențe" : isRussian ? "Впечатления" : isPolish ? polishHomeText("Experiences") : "Experiences"}: ${
         selectedPackage.activities
       }
 
-🧒 ${isGerman ? "Alter der Kinder" : isFrench ? "Âge des enfants" : isRomanian ? "Vârstele copiilor" : isRussian ? "Возраст детей" : "Children Ages"}:
+🧒 ${isGerman ? "Alter der Kinder" : isFrench ? "Âge des enfants" : isRomanian ? "Vârstele copiilor" : isRussian ? "Возраст детей" : isPolish ? polishHomeText("Children Ages") : "Children Ages"}:
 
 ${
   childrenAgeValues.filter(Boolean).join(", ") || "-"
 }
 
-🗺️ ${isGerman ? "REISEPLAN" : isFrench ? "ITINÉRAIRE" : isRomanian ? "ITINERAR" : isRussian ? "МАРШРУТ" : "ITINERARY"}
+🗺️ ${isGerman ? "REISEPLAN" : isFrench ? "ITINÉRAIRE" : isRomanian ? "ITINERAR" : isRussian ? "МАРШРУТ" : isPolish ? polishHomeText("ITINERARY") : "ITINERARY"}
 
 ${itineraryMessage}
 
-📝 ${isGerman ? "Besondere Wünsche" : isFrench ? "Demandes particulières" : isRomanian ? "Solicitări speciale" : isRussian ? "Особые пожелания" : "Special Requests"}:
+📝 ${isGerman ? "Besondere Wünsche" : isFrench ? "Demandes particulières" : isRomanian ? "Solicitări speciale" : isRussian ? "Особые пожелания" : isPolish ? polishHomeText("Special Requests") : "Special Requests"}:
 
 -
 
 ━━━━━━━━━━━━━━━━━━
 
-${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA Via Blue" : isRomanian ? "Planificatorul de călătorie AI Via Blue" : isRussian ? "Планировщик поездки Via Blue" : "Via Blue AI Trip Planner"}
+${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA Via Blue" : isRomanian ? "Planificatorul de călătorie AI Via Blue" : isRussian ? "Планировщик поездки Via Blue" : isPolish ? polishHomeText("Via Blue AI Trip Planner") : "Via Blue AI Trip Planner"}
 
 ━━━━━━━━━━━━━━━━━━`;
 
@@ -885,7 +888,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
         "noopener,noreferrer",
       );
 
-      alert(isGerman ? "Buchung erfolgreich gespeichert!" : isFrench ? "Réservation enregistrée avec succès !" : isRomanian ? "Rezervarea a fost salvată cu succes!" : isRussian ? "Бронирование успешно сохранено!" : "Booking saved successfully!");
+      alert(isGerman ? "Buchung erfolgreich gespeichert!" : isFrench ? "Réservation enregistrée avec succès !" : isRomanian ? "Rezervarea a fost salvată cu succes!" : isRussian ? "Бронирование успешно сохранено!" : isPolish ? polishHomeText("Booking saved successfully!") : "Booking saved successfully!");
 
       sessionStorage.removeItem(
         "viaBlueAITripBooking",
@@ -911,7 +914,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
           : "Unknown error";
 
       alert(
-        `${isGerman ? "Ein Fehler ist aufgetreten." : isFrench ? "Une erreur s’est produite." : isRomanian ? "A apărut o eroare." : isRussian ? "Произошла ошибка." : "Something went wrong."}\n\n${errorMessage}`,
+        `${isGerman ? "Ein Fehler ist aufgetreten." : isFrench ? "Une erreur s’est produite." : isRomanian ? "A apărut o eroare." : isRussian ? "Произошла ошибка." : isPolish ? polishHomeText("Something went wrong.") : "Something went wrong."}\n\n${errorMessage}`,
       );
     } finally {
       setIsSubmitting(false);
@@ -973,7 +976,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Vollständiger Name *" : isFrench ? "Nom complet *" : isRomanian ? "Nume complet *" : isRussian ? "Полное имя *" : "Full Name *"}
+                  placeholder={isGerman ? "Vollständiger Name *" : isFrench ? "Nom complet *" : isRomanian ? "Nume complet *" : isRussian ? "Полное имя *" : isPolish ? polishHomeText("Full Name *") : "Full Name *"}
                   value={name}
                   onChange={(event) =>
                     setName(event.target.value)
@@ -998,7 +1001,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : "Nationality"}
+                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isPolish ? polishHomeText("Nationality") : "Nationality"}
                   value={nationality}
                   onChange={(event) => {
                     setNationality(
@@ -1059,7 +1062,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
                 <input
                   type="email"
-                  placeholder={isGerman ? "E-Mail *" : isFrench ? "E-mail *" : isRomanian ? "E-mail *" : isRussian ? "Электронная почта *" : "Email *"}
+                  placeholder={isGerman ? "E-Mail *" : isFrench ? "E-mail *" : isRomanian ? "E-mail *" : isRussian ? "Электронная почта *" : isPolish ? polishHomeText("Email *") : "Email *"}
                   value={email}
                   onChange={(event) =>
                     setEmail(event.target.value)
@@ -1111,7 +1114,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                       <div className="absolute left-0 top-full z-40 mt-1 w-72 rounded-xl border bg-white shadow-xl">
                         <input
                           type="text"
-                          placeholder={isGerman ? "Land suchen..." : isFrench ? "Rechercher un pays..." : isRomanian ? "Caută țara..." : isRussian ? "Поиск страны..." : "Search country..."}
+                          placeholder={isGerman ? "Land suchen..." : isFrench ? "Rechercher un pays..." : isRomanian ? "Caută țara..." : isRussian ? "Поиск страны..." : isPolish ? polishHomeText("Search country...") : "Search country..."}
                           value={countrySearch}
                           onChange={(event) =>
                             setCountrySearch(
@@ -1172,7 +1175,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
                   <input
                     type="tel"
-                    placeholder={isGerman ? "Telefonnummer" : isFrench ? "Numéro" : isRomanian ? "Număr de telefon" : isRussian ? "Номер телефона" : "Number"}
+                    placeholder={isGerman ? "Telefonnummer" : isFrench ? "Numéro" : isRomanian ? "Număr de telefon" : isRussian ? "Номер телефона" : isPolish ? polishHomeText("Number") : "Number"}
                     value={phone}
                     onChange={(event) =>
                       setPhone(
@@ -1210,7 +1213,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Hotelname" : isFrench ? "Nom de l’hôtel" : isRomanian ? "Numele hotelului" : isRussian ? "Название отеля" : "Hotel Name"}
+                  placeholder={isGerman ? "Hotelname" : isFrench ? "Nom de l’hôtel" : isRomanian ? "Numele hotelului" : isRussian ? "Название отеля" : isPolish ? polishHomeText("Hotel Name") : "Hotel Name"}
                   value={hotel}
                   onChange={(event) =>
                     setHotel(
@@ -1228,7 +1231,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : "Room Number"}
+                  placeholder={isGerman ? "Zimmernummer" : isFrench ? "Numéro de chambre" : isRomanian ? "Numărul camerei" : isRussian ? "Номер комнаты" : isPolish ? polishHomeText("Room Number") : "Room Number"}
                   value={roomNumber}
                   onChange={(event) =>
                     setRoomNumber(
@@ -1396,7 +1399,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                               goToPreviousMonth
                             }
                             disabled={!canGoPrev}
-                            aria-label={isGerman ? "Vorheriger Monat" : isFrench ? "Mois précédent" : isRomanian ? "Luna precedentă" : isRussian ? "Предыдущий месяц" : "Previous month"}
+                            aria-label={isGerman ? "Vorheriger Monat" : isFrench ? "Mois précédent" : isRomanian ? "Luna precedentă" : isRussian ? "Предыдущий месяц" : isPolish ? polishHomeText("Previous month") : "Previous month"}
                             className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition-all duration-200 hover:border-orange-400/50 hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-30"
                           >
                             <svg
@@ -1419,7 +1422,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                             onClick={
                               goToNextMonth
                             }
-                            aria-label={isGerman ? "Nächster Monat" : isFrench ? "Mois suivant" : isRomanian ? "Luna următoare" : isRussian ? "Следующий месяц" : "Next month"}
+                            aria-label={isGerman ? "Nächster Monat" : isFrench ? "Mois suivant" : isRomanian ? "Luna următoare" : isRussian ? "Следующий месяц" : isPolish ? polishHomeText("Next month") : "Next month"}
                             className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition-all duration-200 hover:border-orange-400/50 hover:bg-orange-500"
                           >
                             <svg
@@ -1623,27 +1626,27 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                           </option>
 
                           <option value="5">
-                            {isGerman ? "5 Jahre" : isFrench ? "5 ans" : isRomanian ? "5 ani" : isRussian ? "5 лет" : "5 years"}
+                            {isGerman ? "5 Jahre" : isFrench ? "5 ans" : isRomanian ? "5 ani" : isRussian ? "5 лет" : isPolish ? polishHomeText("5 years") : "5 years"}
                           </option>
 
                           <option value="6">
-                            {isGerman ? "6 Jahre" : isFrench ? "6 ans" : isRomanian ? "6 ani" : isRussian ? "6 лет" : "6 years"}
+                            {isGerman ? "6 Jahre" : isFrench ? "6 ans" : isRomanian ? "6 ani" : isRussian ? "6 лет" : isPolish ? polishHomeText("6 years") : "6 years"}
                           </option>
 
                           <option value="7">
-                            {isGerman ? "7 Jahre" : isFrench ? "7 ans" : isRomanian ? "7 ani" : isRussian ? "7 лет" : "7 years"}
+                            {isGerman ? "7 Jahre" : isFrench ? "7 ans" : isRomanian ? "7 ani" : isRussian ? "7 лет" : isPolish ? polishHomeText("7 years") : "7 years"}
                           </option>
 
                           <option value="8">
-                            {isGerman ? "8 Jahre" : isFrench ? "8 ans" : isRomanian ? "8 ani" : isRussian ? "8 лет" : "8 years"}
+                            {isGerman ? "8 Jahre" : isFrench ? "8 ans" : isRomanian ? "8 ani" : isRussian ? "8 лет" : isPolish ? polishHomeText("8 years") : "8 years"}
                           </option>
 
                           <option value="9">
-                            {isGerman ? "9 Jahre" : isFrench ? "9 ans" : isRomanian ? "9 ani" : isRussian ? "9 лет" : "9 years"}
+                            {isGerman ? "9 Jahre" : isFrench ? "9 ans" : isRomanian ? "9 ani" : isRussian ? "9 лет" : isPolish ? polishHomeText("9 years") : "9 years"}
                           </option>
 
                           <option value="10">
-                            {isGerman ? "10 Jahre" : isFrench ? "10 ans" : isRomanian ? "10 ani" : isRussian ? "10 лет" : "10 years"}
+                            {isGerman ? "10 Jahre" : isFrench ? "10 ans" : isRomanian ? "10 ani" : isRussian ? "10 лет" : isPolish ? polishHomeText("10 years") : "10 years"}
                           </option>
                         </select>
 
@@ -1724,7 +1727,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
 
             <textarea
               rows={3}
-              placeholder={isGerman ? "Besondere Wünsche / Hinweise" : isFrench ? "Demandes particulières / remarques" : isRomanian ? "Solicitări speciale / note" : isRussian ? "Особые пожелания / примечания" : "Special Requests / Notes"}
+              placeholder={isGerman ? "Besondere Wünsche / Hinweise" : isFrench ? "Demandes particulières / remarques" : isRomanian ? "Solicitări speciale / note" : isRussian ? "Особые пожелания / примечания" : isPolish ? polishHomeText("Special Requests / Notes") : "Special Requests / Notes"}
               className={inputClass(false)}
             />
 
@@ -1803,7 +1806,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                     <p className="mt-1 font-bold text-blue-900">
                       {adults} <HomeText en="Adults" de="Erwachsene" />
                       {children > 0
-                        ? ` · ${children} ${isGerman ? "Kinder" : isFrench ? "enfants" : isRomanian ? "copii" : isRussian ? "детей" : "Children"}`
+                        ? ` · ${children} ${isGerman ? "Kinder" : isFrench ? "enfants" : isRomanian ? "copii" : isRussian ? "детей" : isPolish ? polishHomeText("Children") : "Children"}`
                         : ""}
                     </p>
                   </div>
