@@ -43,6 +43,9 @@ const tours: Record<string, PolishTourCopy> = {
   "mini-egypt-park": { name: "Mini Egypt Park", description: "Odkryj na miniaturową skalę najsłynniejsze zabytki Egiptu." },
   "hurghada-museum": { name: "Muzeum w Hurghadzie", description: "Poznaj historię i kulturę Egiptu podczas wizyty w muzeum." },
   "spa-massage": { name: "Pakiet spa i masaż w Hurghadzie", description: "Zrelaksuj się podczas kojących zabiegów spa i masażu w Hurghadzie." },
+  "pirates": { name: "Rejs statkiem pirackim", description: "Wybierz się na pełen przygód rejs statkiem pirackim po Morzu Czerwonym i ciesz się atrakcjami na pokładzie." },
+  "twister": { name: "Przejażdżka Twister", description: "Poczuj emocje podczas szybkiej wodnej przejażdżki Twisterem na Morzu Czerwonym." },
+  "aquarium": { name: "Akwarium w Hurghadzie", description: "Poznaj fascynujący podwodny świat Morza Czerwonego i zobacz różnorodne morskie stworzenia." },
 };
 export function polishTourCopy(slug: string, field: "name" | "description", fallback: string): string {
   return tours[slug]?.[field] ?? polishHomeText(fallback);
