@@ -5,6 +5,7 @@ import { getLocalizedSeo } from "@/lib/localeMetadata";
 import Link from "next/link";
 import HomeText from "@/app/components/HomeText";
 import { getLuxuryPricing } from "@/lib/luxuryPricing";
+import { polishLuxuryText } from "@/lib/polishLuxuryCopy";
 
 const luxuryGermanText: Record<string, string> = {
   "Quad Bike Safari": "Quad-Safari",
@@ -1444,15 +1445,15 @@ export default async function LuxuryTourPage({
             </div>
 
             <h1 className="mt-7 text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-              <HomeText en={cleanText(tour.name)} de={luxuryText(cleanText(tour.name))} />
+              <HomeText en={cleanText(tour.name)} de={luxuryText(cleanText(tour.name))} pl={polishLuxuryText(cleanText(tour.name))} />
             </h1>
 
             <p className="mt-5 text-lg font-medium text-orange-300 md:text-xl">
-              <HomeText en={cleanText(tour.subtitle)} de={luxuryText(cleanText(tour.subtitle))} />
+              <HomeText en={cleanText(tour.subtitle)} de={luxuryText(cleanText(tour.subtitle))} pl={polishLuxuryText(cleanText(tour.subtitle))} />
             </p>
 
             <p className="mt-6 max-w-3xl text-base leading-8 text-blue-100 md:text-lg">
-              <HomeText en={cleanText(tour.description)} de={luxuryText(cleanText(tour.description))} />
+              <HomeText en={cleanText(tour.description)} de={luxuryText(cleanText(tour.description))} pl={polishLuxuryText(cleanText(tour.description))} />
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -1526,7 +1527,7 @@ export default async function LuxuryTourPage({
                     </span>
 
                     <span className="text-sm font-semibold text-blue-950">
-                      <HomeText en={cleanText(item)} de={luxuryText(cleanText(item))} />
+                      <HomeText en={cleanText(item)} de={luxuryText(cleanText(item))} pl={polishLuxuryText(cleanText(item))} />
                     </span>
                   </div>
                 ))}
@@ -1565,11 +1566,11 @@ export default async function LuxuryTourPage({
 
                     <div className="pt-0.5">
                       <h3 className="text-lg font-bold text-blue-950 transition duration-300 group-hover:text-orange-500">
-                        <HomeText en={cleanText(item.title)} de={luxuryText(cleanText(item.title))} />
+                        <HomeText en={cleanText(item.title)} de={luxuryText(cleanText(item.title))} pl={polishLuxuryText(cleanText(item.title))} />
                       </h3>
 
                       <p className="mt-2 text-sm leading-7 text-gray-600">
-                        <HomeText en={cleanText(item.description)} de={luxuryText(cleanText(item.description))} />
+                        <HomeText en={cleanText(item.description)} de={luxuryText(cleanText(item.description))} pl={polishLuxuryText(cleanText(item.description))} />
                       </p>
                     </div>
                   </div>
@@ -1653,7 +1654,7 @@ export default async function LuxuryTourPage({
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
 
                     <p className="text-sm leading-7 text-gray-700">
-                      <HomeText en={cleanText(note)} de={luxuryText(cleanText(note))} />
+                      <HomeText en={cleanText(note)} de={luxuryText(cleanText(note))} pl={polishLuxuryText(cleanText(note))} />
                     </p>
                   </div>
                 ))}
