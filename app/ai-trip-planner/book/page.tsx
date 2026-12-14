@@ -227,7 +227,7 @@ const formatDateLabel = (value: string, isGerman = false, isFrench = false, isRo
 
   if (!parsedDate) return isGerman ? "Wählen Sie Ihr Reisedatum" : isFrench ? "Choisissez la date de début de votre voyage" : isRomanian ? "Selectează data de început a călătoriei" : isRussian ? "Выберите дату начала поездки" : isPolish ? polishHomeText("Select your trip start date") : "Select your trip start date";
 
-  return new Intl.DateTimeFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-US") : "en-US", {
+  return new Intl.DateTimeFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -579,7 +579,7 @@ export default function AITripBookingPage() {
   );
 
   const formatPrice = (value: number) => {
-    return new Intl.NumberFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? polishHomeText("en-US") : "en-US", {
+    return new Intl.NumberFormat(isGerman ? "de-DE" : isFrench ? "fr-FR" : isRomanian ? "ro-RO" : isRussian ? "ru-RU" : isPolish ? "pl-PL" : "en-US", {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2,
     }).format(value);
