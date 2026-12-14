@@ -789,8 +789,8 @@ export async function POST(request: Request) {
     const customerBookingName = customerLocale === "pl"
       ? (typeof tourSlug === "string" && tourSlug.trim()
           ? polishTourCopy(tourSlug, "name", bookingName)
-          : (getField(fields, "From") && getField(fields, "To")
-              ? polishTransferRouteTitle(getField(fields, "From"), getField(fields, "To"))
+          : (getField(fields, "From", "From Hotel", "Pickup Hotel") && getField(fields, "To", "To Hotel", "Destination Hotel")
+              ? polishTransferRouteTitle(getField(fields, "From", "From Hotel", "Pickup Hotel"), getField(fields, "To", "To Hotel", "Destination Hotel"))
               : bookingName))
       : bookingName;
 
