@@ -3,6 +3,11 @@ import { polishTourValue } from "@/lib/polishTourCopy";
 
 const copy: Record<string, string> = {
   "Private Luxor Overday Tour": "Prywatna jednodniowa wycieczka do Luksoru",
+  "El Aden Island": "Wyspa El Aden",
+  "Protected Area": "Obszar chroniony",
+  "Orange Bay": "Orange Bay",
+  "Hula Hula Island": "Wyspa Hula Hula",
+  "Magaweesh Island": "Wyspa Magaweesh",
   "Private Early-Morning Departure": "Prywatny wyjazd wczesnym rankiem",
   "Lunch by the Nile": "Lunch nad Nilem",
   "Cross to the West Bank": "Przeprawa na zachodni brzeg",
