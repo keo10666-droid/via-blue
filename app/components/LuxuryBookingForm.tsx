@@ -2084,6 +2084,7 @@ ${notes.trim() || "-"}
                     <label htmlFor="luxury-preferred-guide-language" className={labelClass}>Guide Language</label>
                     <GuideLanguageSelect
                       id="luxury-preferred-guide-language"
+                      locale={isPolish ? "pl" : "en"}
                       value={guideLanguage}
                       onChange={setGuideLanguage}
                       invalid={submitAttempted && !guideLanguage}
