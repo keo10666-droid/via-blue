@@ -99,7 +99,9 @@ export async function generateMetadata({
           ? `${localizedName} în ${isLuxorExperience ? "Luxor" : "Hurghada"}, Egipt | Via Blue`
           : seo.locale === "ru"
             ? `${localizedName} в ${isLuxorExperience ? "Луксоре" : "Хургаде"}, Египет | Via Blue`
-            : isLuxorExperience
+            : seo.locale === "pl"
+              ? `${localizedName} w ${isLuxorExperience ? "Luksorze" : "Hurghadzie"}, Egipt | Via Blue`
+              : isLuxorExperience
               ? `${localizedName} in Luxor, Egypt | Via Blue`
               : `${tour.seo.title || `${localizedName} in Hurghada, Egypt`}${tour.seo.title?.includes("Via Blue") ? "" : " | Via Blue"}`;
   const sourceDescription =
@@ -124,7 +126,9 @@ export async function generateMetadata({
             ? ["excursii în Hurghada", "tururi în Hurghada", "Marea Roșie", "excursii în Egipt"]
             : seo.locale === "ru"
               ? ["экскурсии в Хургаде", "туры в Хургаде", "Красное море", "экскурсии по Египту"]
-              : ["Hurghada tours", "Hurghada excursions", "Hurghada activities", "Red Sea tours", "Egypt tours"]),
+              : seo.locale === "pl"
+                ? ["wycieczki w Hurghadzie", "atrakcje Hurghady", "Morze Czerwone", "wycieczki po Egipcie"]
+                : ["Hurghada tours", "Hurghada excursions", "Hurghada activities", "Red Sea tours", "Egypt tours"]),
       "Via Blue",
     ],
 
