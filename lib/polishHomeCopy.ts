@@ -722,6 +722,23 @@ const polishCopy: Record<string, string> = {
   "Send your request and our team will": "Wyślij zgłoszenie, a nasz zespół",
   "contact you directly to confirm the": "skontaktuje się z Tobą bezpośrednio, aby potwierdzić",
   "details.": "szczegóły.",
+  "Share Your Experience": "Podziel się swoimi wrażeniami",
+  "Leave a Review": "Dodaj opinię",
+  "Your Name": "Twoje imię",
+  "Your Rating": "Twoja ocena",
+  "Your Review": "Twoja opinia",
+  "Publishing...": "Publikowanie...",
+  "Submit Review": "Wyślij opinię",
+  "Thank you! Your review has been submitted and is awaiting moderation": "Dziękujemy! Twoja opinia została wysłana i oczekuje na moderację",
+  "Please enter your name and review": "Wpisz swoje imię i treść opinii",
+  "Please choose a star rating": "Wybierz ocenę w gwiazdkach",
+  "Something went wrong. Please try again.": "Coś poszło nie tak. Spróbuj ponownie.",
+  "Guest Reviews": "Opinie gości",
+  "No reviews yet. Be the first to review this tour!": "Nie ma jeszcze opinii. Dodaj pierwszą opinię o tej wycieczce!",
+  "EGYPT SIM CARD": "KARTA SIM DO EGIPTU",
+  "Stay Connected": "Pozostań w kontakcie",
+  "Your Egypt SIM Card": "Twoja karta SIM do Egiptu",
+  "Explore SIM Card": "Poznaj kartę SIM",
 };
 export function polishHomeText(value: string): string {
   if (value.startsWith("Select an age for Child ")) return value.replace("Select an age for Child ", "Wybierz wiek dziecka ");
