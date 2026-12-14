@@ -375,7 +375,7 @@ export default function Footer() {
               </p>
 
               <p className="mt-2 text-sm font-medium text-slate-200">
-                {language === "it" ? "Escursioni • Mare • Deserto • Trasferimenti" : language === "ru" ? "Экскурсии • Море • Пустыня • Трансферы" : language === "ro" ? "Excursii • Mare • Deșert • Transferuri" : language === "fr" ? "Excursions • Mer • Désert • Transferts" : language === "de" ? "Ausflüge • Meer • Wüste • Transfers" : "Wycieczki • Morze • Pustynia • Transfery" : language === "pl" ? "Wycieczki • Morze • Pustynia • Transfery"}
+                {language === "pl" ? "Wycieczki • Morze • Pustynia • Transfery" : language === "it" ? "Escursioni • Mare • Deserto • Trasferimenti" : language === "ru" ? "Экскурсии • Море • Пустыня • Трансферы" : language === "ro" ? "Excursii • Mare • Deșert • Transferuri" : language === "fr" ? "Excursions • Mer • Désert • Transferts" : language === "de" ? "Ausflüge • Meer • Wüste • Transfers" : "Tours • Sea • Desert • Transfers"}
               </p>
             </div>
           </div>
