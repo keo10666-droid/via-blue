@@ -10,6 +10,7 @@ import HomeText from "@/app/components/HomeText";
 import { germanTransferLocation, germanTransferVehicle } from "@/lib/germanTransferCopy";
 import { frenchTransferLocation, frenchTransferVehicle } from "@/lib/frenchTransferCopy";
 import { romanianTransferLocation, romanianTransferVehicle } from "@/lib/romanianTransferCopy";
+import { polishTransferLocation, polishTransferVehicle, polishTransferDescription } from "@/lib/polishTransferCopy";
 
 type Props = {
   params: Promise<{
@@ -36,12 +37,12 @@ export async function generateMetadata({
     };
   }
 
-  const localizeLocation = (value: string) => seo.locale === "de" ? germanTransferLocation(value) : seo.locale === "fr" ? frenchTransferLocation(value) : seo.locale === "ro" ? romanianTransferLocation(value) : seo.locale === "ru" ? ({ "Hurghada International Airport": "Международный аэропорт Хургады", "Hurghada Airport": "Аэропорт Хургады", "Hurghada City": "Центр Хургады", "Sahl Hasheesh": "Сахл-Хашиш", "Makadi Bay": "Макади-Бей", "El Gouna": "Эль-Гуна", "Soma Bay": "Сома-Бей", "Safaga": "Сафага" }[value] ?? value) : value;
-  const localizeVehicle = (value: string) => ({ Sedan: "Седан", "X-Pander": "Минивэн X-Pander", Van: "Микроавтобус", Luxury: "Автомобиль премиум-класса", Coster: "Микроавтобус Coster" }[value] ?? value);
+  const localizeLocation = (value: string) => seo.locale === "de" ? germanTransferLocation(value) : seo.locale === "fr" ? frenchTransferLocation(value) : seo.locale === "ro" ? romanianTransferLocation(value) : seo.locale === "pl" ? polishTransferLocation(value) : seo.locale === "ru" ? ({ "Hurghada International Airport": "Международный аэропорт Хургады", "Hurghada Airport": "Аэропорт Хургады", "Hurghada City": "Центр Хургады", "Sahl Hasheesh": "Сахл-Хашиш", "Makadi Bay": "Макади-Бей", "El Gouna": "Эль-Гуна", "Soma Bay": "Сома-Бей", "Safaga": "Сафага" }[value] ?? value) : value;
+  const localizeVehicle = (value: string) => seo.locale === "pl" ? polishTransferVehicle(value) : ({ Sedan: "Седан", "X-Pander": "Минивэн X-Pander", Van: "Микроавтобус", Luxury: "Автомобиль премиум-класса", Coster: "Микроавтобус Coster" }[value] ?? value);
   const from = localizeLocation(transfer.from);
   const to = localizeLocation(transfer.to);
-  const title = seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `${transfer.from} to ${transfer.to} Transfer`;
-  const description = seo.locale === "de" ? `Buchen Sie einen privaten Transfer von ${from} nach ${to} mit Via Blue. Komfortable Fahrzeuge und professionelle Fahrer.` : seo.locale === "fr" ? `Réservez un transfert privé de ${from} à ${to} avec Via Blue. Véhicules confortables et chauffeurs professionnels.` : seo.locale === "ro" ? `Rezervați un transfer privat de la ${from} la ${to} cu Via Blue. Vehicule confortabile și șoferi profesioniști.` : seo.locale === "ru" ? `Закажите индивидуальный трансфер из пункта ${from} в ${to} с Via Blue. Комфортабельные автомобили и профессиональные водители.` : `Book a private transfer from ${transfer.from} to ${transfer.to} with Via Blue. Comfortable vehicles, professional drivers and fixed prices.`;
+  const title = seo.locale === "pl" ? `Prywatny transfer z ${from} do ${to}` : seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `${transfer.from} to ${transfer.to} Transfer`;
+  const description = seo.locale === "pl" ? polishTransferDescription(transfer.from, transfer.to) : seo.locale === "de" ? `Buchen Sie einen privaten Transfer von ${from} nach ${to} mit Via Blue. Komfortable Fahrzeuge und professionelle Fahrer.` : seo.locale === "fr" ? `Réservez un transfert privé de ${from} à ${to} avec Via Blue. Véhicules confortables et chauffeurs professionnels.` : seo.locale === "ro" ? `Rezervați un transfer privat de la ${from} la ${to} cu Via Blue. Vehicule confortabile și șoferi profesioniști.` : seo.locale === "ru" ? `Закажите индивидуальный трансфер из пункта ${from} в ${to} с Via Blue. Комфортабельные автомобили и профессиональные водители.` : `Book a private transfer from ${transfer.from} to ${transfer.to} with Via Blue. Comfortable vehicles, professional drivers and fixed prices.`;
 
   const canonicalUrl = alternates.canonical;
 
@@ -117,7 +118,7 @@ export default async function TransferPage({ params }: Props) {
     vehicles: transferOverride.vehicles as typeof baseTransfer.vehicles,
   } : baseTransfer;
   if (!transfer.available) notFound();
-  const localizePageLocation = (value: string) => seo.locale === "de" ? germanTransferLocation(value) : seo.locale === "fr" ? frenchTransferLocation(value) : seo.locale === "ro" ? romanianTransferLocation(value) : seo.locale === "ru" ? ({ "Hurghada International Airport": "Международный аэропорт Хургады", "Hurghada Airport": "Аэропорт Хургады", "Hurghada City": "Центр Хургады", "Sahl Hasheesh": "Сахл-Хашиш", "Makadi Bay": "Макади-Бей", "El Gouna": "Эль-Гуна", "Soma Bay": "Сома-Бей", "Safaga": "Сафага" }[value] ?? value) : value;
+  const localizePageLocation = (value: string) => seo.locale === "de" ? germanTransferLocation(value) : seo.locale === "fr" ? frenchTransferLocation(value) : seo.locale === "ro" ? romanianTransferLocation(value) : seo.locale === "pl" ? polishTransferLocation(value) : seo.locale === "ru" ? ({ "Hurghada International Airport": "Международный аэропорт Хургады", "Hurghada Airport": "Аэропорт Хургады", "Hurghada City": "Центр Хургады", "Sahl Hasheesh": "Сахл-Хашиш", "Makadi Bay": "Макади-Бей", "El Gouna": "Эль-Гуна", "Soma Bay": "Сома-Бей", "Safaga": "Сафага" }[value] ?? value) : value;
   const from = localizePageLocation(transfer.from);
   const to = localizePageLocation(transfer.to);
   const localizeVehicle = (value: string) => ({ Sedan: "Седан", "X-Pander": "Минивэн X-Pander", Van: "Микроавтобус", Luxury: "Автомобиль премиум-класса", Coster: "Микроавтобус Coster" }[value] ?? value);
@@ -130,8 +131,8 @@ export default async function TransferPage({ params }: Props) {
   const transferSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `Private transfer from ${transfer.from} to ${transfer.to}`,
-    description: seo.locale === "de" ? `Privater Flughafentransfer von ${from} nach ${to} mit Via Blue.` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to} avec Via Blue.` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to} cu Via Blue.` : seo.locale === "ru" ? `Индивидуальный трансфер из пункта ${from} в ${to} с Via Blue.` : `Private transportation from ${transfer.from} to ${transfer.to} with Via Blue.`,
+    name: seo.locale === "pl" ? `Prywatny transfer z ${from} do ${to}` : seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `Private transfer from ${transfer.from} to ${transfer.to}`,
+    description: seo.locale === "pl" ? polishTransferDescription(transfer.from, transfer.to) : seo.locale === "de" ? `Privater Flughafentransfer von ${from} nach ${to} mit Via Blue.` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to} avec Via Blue.` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to} cu Via Blue.` : seo.locale === "ru" ? `Индивидуальный трансфер из пункта ${from} в ${to} с Via Blue.` : `Private transportation from ${transfer.from} to ${transfer.to} with Via Blue.`,
     serviceType: "Private airport and hotel transfer",
     provider: { "@type": "Organization", name: "Via Blue", url: "https://www.viabluetours.com" },
     areaServed: [
@@ -510,7 +511,7 @@ export default async function TransferPage({ params }: Props) {
                     </p>
 
                     <p className="mt-1.5 text-sm font-bold text-blue-950">
-                      <HomeText en={transfer.from} de={germanTransferLocation(transfer.from)} fr={frenchTransferLocation(transfer.from)} ro={romanianTransferLocation(transfer.from)} ru={from} />
+                      <HomeText en={transfer.from} de={germanTransferLocation(transfer.from)} fr={frenchTransferLocation(transfer.from)} ro={romanianTransferLocation(transfer.from)} pl={polishTransferLocation(transfer.from)} ru={from} />
                     </p>
 
                   </div>
@@ -525,7 +526,7 @@ export default async function TransferPage({ params }: Props) {
                     </p>
 
                     <p className="mt-1.5 text-sm font-bold text-orange-700">
-                      <HomeText en={transfer.to} de={germanTransferLocation(transfer.to)} fr={frenchTransferLocation(transfer.to)} ro={romanianTransferLocation(transfer.to)} ru={to} />
+                      <HomeText en={transfer.to} de={germanTransferLocation(transfer.to)} fr={frenchTransferLocation(transfer.to)} ro={romanianTransferLocation(transfer.to)} pl={polishTransferLocation(transfer.to)} ru={to} />
                     </p>
 
                   </div>
@@ -636,6 +637,7 @@ export default async function TransferPage({ params }: Props) {
               fr={`Transfert privé depuis l’aéroport de Hurghada vers ${frenchTransferLocation(transfer.to)}`}
               ro={`Transfer privat de la aeroportul Hurghada la ${romanianTransferLocation(transfer.to)}`}
               ru={`Индивидуальный трансфер из аэропорта Хургады в ${to}`}
+              pl={`Prywatny transfer z lotniska w Hurghadzie do ${polishTransferLocation(transfer.to)}`}
             />
           </h2>
           <p className="mt-5 text-base leading-8 text-slate-600">
@@ -654,6 +656,7 @@ export default async function TransferPage({ params }: Props) {
               fr="Avant de réserver, vérifiez la capacité en passagers et en bagages de chaque véhicule. Les prix sont indiqués par véhicule afin de comparer les options disponibles pour votre groupe avant d’envoyer votre demande."
               ro="Înainte de rezervare, verificați capacitatea fiecărui vehicul pentru pasageri și bagaje. Prețurile sunt afișate per vehicul, astfel încât să puteți compara opțiunile disponibile pentru grupul dumneavoastră înainte de a trimite solicitarea."
               ru="Перед бронированием проверьте вместимость каждого автомобиля по пассажирам и багажу. Цены указаны за автомобиль, поэтому вы можете сравнить доступные варианты для вашей группы перед отправкой заявки."
+              pl="Przed rezerwacją sprawdź liczbę miejsc dla pasażerów i pojemność bagażnika każdego pojazdu. Ceny podawane są za pojazd, dzięki czemu możesz porównać dostępne opcje dla swojej grupy przed wysłaniem zgłoszenia."
             />
           </p>
         </div>
