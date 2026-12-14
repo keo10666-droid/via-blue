@@ -1639,7 +1639,7 @@ ${notes.trim() || "-"}
                                 if (group.key === "infants") setInfantAges((ages) => ages.slice(0, next));
                               }} disabled={group.count <= group.min} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#071a36] disabled:opacity-30"><MinusIcon /></button>
                               <span className="text-xl font-bold tabular-nums text-[#071a36]">{group.count}</span>
-                              <button type="button" aria-label={isPolish ? "Dodaj " + polishHomeText(group.key) : isGerman ? "Ajouter " + group.key : isGerman ? group.key + " hinzufügen" : isFrench ? "Ajouter " + group.key : isRomanian ? "Adaugă " + group.key : isRussian ? "Добавить " + russianHomeText(group.key) : "Add " + group.key} onClick={() => {
+                              <button type="button" aria-label={isPolish ? "Dodaj " + polishHomeText(group.key) : isGerman ? group.key + " hinzufügen" : isFrench ? "Ajouter " + group.key : isRomanian ? "Adaugă " + group.key : isRussian ? "Добавить " + russianHomeText(group.key) : "Add " + group.key} onClick={() => {
                                 if (totalGuests >= maxGuests) return;
                                 group.set(group.count + 1);
                                 if (group.key === "children") setChildAges((ages) => [...ages, ""]);
@@ -1658,7 +1658,7 @@ ${notes.trim() || "-"}
                                 <HomeText en={"Child " + (index + 1)} de={"Kind " + (index + 1)} />
                                 <select value={childAges[index] ?? ""} onChange={(e) => setChildAges((ages) => Array.from({ length: children }, (_, i) => i === index ? e.target.value : (ages[i] ?? "")))} className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800">
                                   <option value="">{isPolish ? "Wybierz wiek" : isGerman ? "Alter auswählen" : isFrench ? "Choisir l’âge" : isRomanian ? "Alege vârsta" : isRussian ? "Выберите возраст" : "Select age"}</option>
-                                  {Array.from({ length: 10 }, (_, age) => <option key={age + 2} value={String(age + 2)}>{age + 2} {isPolish ? (age + 2 === 1 ? "rok" : "lata") : isGerman ? "Jahre" : isFrench ? "ans" : isRomanian ? "ani" : isRussian ? "лет" : "years"}</option>)}
+                                  {Array.from({ length: 10 }, (_, age) => <option key={age + 2} value={String(age + 2)}>{age + 2} {isPolish ? (age + 2 >= 2 && age + 2 <= 4 ? "lata" : "lat") : isGerman ? "Jahre" : isFrench ? "ans" : isRomanian ? "ani" : isRussian ? "лет" : "years"}</option>)}
                                 </select>
                               </label>
                             ))}
@@ -1674,7 +1674,7 @@ ${notes.trim() || "-"}
                                 <HomeText en={"Infant " + (index + 1)} de={"Baby " + (index + 1)} />
                                 <select value={infantAges[index] ?? ""} onChange={(e) => setInfantAges((ages) => Array.from({ length: infants }, (_, i) => i === index ? e.target.value : (ages[i] ?? "")))} className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800">
                                   <option value="">{isGerman ? "Alter auswählen" : isFrench ? "Choisir l’âge" : isRomanian ? "Alege vârsta" : isRussian ? "Выберите возраст" : "Select age"}</option>
-                                  {Array.from({ length: 24 }, (_, age) => <option key={age} value={String(age)}>{age} {isPolish ? (age === 1 ? "miesiąc" : "miesiące") : isGerman ? (age === 1 ? "Monat" : "Monate") : isFrench ? "mois" : isRomanian ? "luni" : isRussian ? "мес." : "months"}</option>)}
+                                  {Array.from({ length: 24 }, (_, age) => <option key={age} value={String(age)}>{age} {isPolish ? (age === 1 ? "miesiąc" : age >= 2 && age <= 4 ? "miesiące" : "miesięcy") : isGerman ? (age === 1 ? "Monat" : "Monate") : isFrench ? "mois" : isRomanian ? "luni" : isRussian ? "мес." : "months"}</option>)}
                                 </select>
                               </label>
                             ))}
