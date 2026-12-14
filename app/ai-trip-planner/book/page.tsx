@@ -220,7 +220,7 @@ const toIsoDate = (date: Date) => {
   return `${yyyy}-${mm}-${dd}`;
 };
 
-const formatDateLabel = (value: string, isGerman = false, isFrench = false, isRomanian = false, isRussian = false) => {
+const formatDateLabel = (value: string, isGerman = false, isFrench = false, isRomanian = false, isRussian = false, isPolish = false) => {
   if (!value) return isGerman ? "Wählen Sie Ihr Reisedatum" : isFrench ? "Choisissez la date de début de votre voyage" : isRomanian ? "Selectează data de început a călătoriei" : isRussian ? "Выберите дату начала поездки" : isPolish ? polishHomeText("Select your trip start date") : "Select your trip start date";
 
   const parsedDate = parseDateInput(value);
@@ -1321,7 +1321,7 @@ ${isGerman ? "Via Blue KI-Reiseplaner" : isFrench ? "Planificateur de voyage IA 
                             : "text-gray-400"
                         }`}
                       >
-                        {formatDateLabel(date, isGerman, isFrench, isRomanian, isRussian)}
+                        {formatDateLabel(date, isGerman, isFrench, isRomanian, isRussian, isPolish)}
                       </span>
 
                       <svg
