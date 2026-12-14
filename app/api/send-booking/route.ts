@@ -3,6 +3,8 @@ import { supabase } from "@/lib/supabase";
 import { createSupabaseAdminClient } from "@/lib/supabaseAdmin";
 import { isIdentifierRateLimited, isRateLimited } from "@/lib/apiRateLimit";
 import { tours } from "@/data/tours";
+import { polishTourCopy } from "@/lib/polishTourCopy";
+import { polishTransferRouteTitle } from "@/lib/polishTransferCopy";
 
 function getResendClient() {
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -784,6 +786,14 @@ export async function POST(request: Request) {
         .trim() ||
       "Booking Request";
 
+    const customerBookingName = customerLocale === "pl"
+      ? (typeof tourSlug === "string" && tourSlug.trim()
+          ? polishTourCopy(tourSlug, "name", bookingName)
+          : (getField(fields, "From") && getField(fields, "To")
+              ? polishTransferRouteTitle(getField(fields, "From"), getField(fields, "To"))
+              : bookingName))
+      : bookingName;
+
     const bookingType =
       validSubject.match(
         /^New\s+(Tour|Luxury Tour|Transfer)\s+Booking/i
@@ -1504,7 +1514,7 @@ export async function POST(request: Request) {
 <tr><td style="padding:28px;background:#f8fafc;">
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #dbe4ef;border-radius:20px;background:#ffffff;"><tr><td style="padding:22px;">
 <div style="font-size:11px;line-height:16px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:#f97316;">${isPolishEmail ? "Witaj" : "Hello"} ${escapeHtml(customerName || (isPolishEmail ? "Gościu" : "Guest"))}</div>
-<div style="margin-top:9px;font-size:15px;line-height:24px;color:#334155;">${isPolishEmail ? "Pomyślnie otrzymaliśmy Twoje zgłoszenie rezerwacji dotyczące" : "We have successfully received your booking request for"} <strong style="color:#0b1f44;">${escapeHtml(bookingName)}</strong></div>
+<div style="margin-top:9px;font-size:15px;line-height:24px;color:#334155;">${isPolishEmail ? "Pomyślnie otrzymaliśmy Twoje zgłoszenie rezerwacji dotyczące" : "We have successfully received your booking request for"} <strong style="color:#0b1f44;">${escapeHtml(customerBookingName)}</strong></div>
 </td></tr></table>
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;border:1px solid #e2e8f0;border-radius:20px;background:#ffffff;"><tr><td style="padding:20px 22px;">
 <div style="font-size:10px;line-height:14px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:#0b2b5c;">${isPolishEmail ? "Co dalej?" : "What happens next"}</div>
