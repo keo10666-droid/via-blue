@@ -30,7 +30,7 @@ export default function TourGallery({
 
     syncLanguage();
     const handleLanguageChange = (event: Event) => {
-      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro">).detail;
+      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "pl">).detail;
       if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "pl") setLanguage(next);
     };
     window.addEventListener("via-blue-language-change", handleLanguageChange);
