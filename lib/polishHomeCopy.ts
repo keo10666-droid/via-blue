@@ -786,6 +786,9 @@ const polishCopy: Record<string, string> = {
   "Professional crew": "Profesjonalna załoga",
   "Hotel transfer": "Transfer hotelowy",
   "Please choose a guide language.": "Wybierz preferowany język przewodnika.",
+  "25 GB mobile data with local calls": "25 GB danych mobilnych i połączenia lokalne",
+  "Germany": "Niemcy",
+  "Lithuania": "Litwa",
 };
 export function polishHomeText(value: string): string {
   if (value.startsWith("Select an age for Child ")) return value.replace("Select an age for Child ", "Wybierz wiek dziecka ");
