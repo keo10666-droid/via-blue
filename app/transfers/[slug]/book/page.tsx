@@ -1228,10 +1228,10 @@ Transfer Type: ${
       : "Hotel -> Hotel"
   }
 
-From: ${route.from}
-To: ${route.to}
+From: ${isPolish ? polishTransferLocation(route.from) : route.from}
+To: ${isPolish ? polishTransferLocation(route.to) : route.to}
 
-Vehicle: ${vehicle.type}
+Vehicle: ${isPolish ? polishTransferVehicle(vehicle.type) : vehicle.type}
 Price: ${formatCurrency(vehicle.price)}\n\nOriginal EUR Total: €${vehicle.price}\n\nCurrency: ${currency}\n\nExchange Rate: ${rate || "unavailable"}
 
 Full Name: ${name.trim()}
@@ -2292,7 +2292,7 @@ ${notes.trim() || "-"}
                         ] ||
                         "/vehicles/sedan.webp"
                       }
-                      alt={vehicle.type}
+                      alt={isPolish ? polishTransferVehicle(vehicle.type) : vehicle.type}
                       className="h-full w-full object-cover"
                     />
 
