@@ -87,5 +87,6 @@ const copy: Record<string, string> = {
   "2–3 Hours": "2–3 godziny",
 };
 export function polishLuxuryText(value: string): string {
-  const tourValue = polishTourValue(value);\n  return copy[value] ?? copy[value.replace(/\\.$/, "")] ?? (tourValue !== value ? tourValue : polishHomeText(value));
+  const tourValue = polishTourValue(value);
+  return copy[value] ?? copy[value.replace(/\.$/, "")] ?? (tourValue !== value ? tourValue : polishHomeText(value));
 }
