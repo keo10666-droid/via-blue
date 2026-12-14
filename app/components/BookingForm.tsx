@@ -613,7 +613,7 @@ export default function BookingForm({
        */
       const message = `🌴 ${isPolish ? "NOWE ZGŁOSZENIE REZERWACJI" : "NEW BOOKING REQUEST"}
 
-🏝️ ${isPolish ? "Wycieczka:" : "Tour:"} ${tourName}
+🏝️ ${isPolish ? "Wycieczka:" : "Tour:"} ${displayTourName}
 
 👤 ${isPolish ? "Imię i nazwisko:" : "Full Name:"} ${name.trim()}
 
