@@ -778,7 +778,7 @@ export default function LuxuryBookingForm({
     selectedIslands.length
       ? `Islands: ${selectedIslands.join(", ")}`
       : "",
-    effectiveLionPhotoCount > 0 ? `Photo with the lion: ${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)} (adults, children and infants charged equally)` : "",
+    effectiveLionPhotoCount > 0 ? `Photo with the lion: ${effectiveLionPhotoCount} ${isPolish ? "osób" : "people"} × €10 = ${formatCurrency(lionPhotoTotal)} (adults, children and infants charged equally)` : "",
   ].filter(Boolean).join("\n");
 
   const filteredNationalities = useMemo(() => {
@@ -910,23 +910,23 @@ ${isPolish ? "Rodzaj:" : "Type:"} ${displayTourType}
 
 ${isPolish ? "Imię i nazwisko:" : "Full Name:"} ${name.trim()}
 
-${isPolish ? "Narodowość:" : "Nationality:"} ${nationality || "${isPolish ? "Nie podano" : "Not specified"}"}
+${isPolish ? "Narodowość:" : "Nationality:"} ${nationality || (isPolish ? "Nie podano" : "Not specified")}
 
 ${isPolish ? "E-mail:" : "Email:"} ${email.trim()}
 
-${isPolish ? "Hotel:" : "Hotel:"} ${hotel || "Not specified"}
+${isPolish ? "Hotel:" : "Hotel:"} ${hotel || (isPolish ? "Nie podano" : "Not specified")}
 
-${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber || "Not specified"}
+${isPolish ? "Numer pokoju:" : "Room Number:"} ${roomNumber || (isPolish ? "Nie podano" : "Not specified")}
 
 ${isPolish ? "Data:" : "Date:"} ${date}
 
-${isPolish ? "Dorośli:" : "Adults:"} ${adults}\n${isPolish ? "Dzieci:" : "Children:"} ${children} (${isPolish ? "wiek:" : "ages:"} ${childAges.join(", ") || "not specified"})\n${isPolish ? "Niemowlęta:" : "Infants:"} ${infants} (${isPolish ? "wiek w miesiącach:" : "ages in months:"} ${infantAges.join(", ") || "not specified"})\n${isPolish ? "Łączna liczba płatnych gości / miejsc:" : "Total chargeable/capacity guests:"} ${totalGuests}\n${isPolish ? "Łączna liczba osób, w tym niemowląt:" : "Total people including infants:"} ${recordedGuests}
+${isPolish ? "Dorośli:" : "Adults:"} ${adults}\n${isPolish ? "Dzieci:" : "Children:"} ${children} (${isPolish ? "wiek:" : "ages:"} ${childAges.join(", ") || (isPolish ? "nie podano" : "not specified")})\n${isPolish ? "Niemowlęta:" : "Infants:"} ${infants} (${isPolish ? "wiek w miesiącach:" : "ages in months:"} ${infantAges.join(", ") || (isPolish ? "nie podano" : "not specified")})\n${isPolish ? "Łączna liczba płatnych gości / miejsc:" : "Total chargeable/capacity guests:"} ${totalGuests}\n${isPolish ? "Łączna liczba osób, w tym niemowląt:" : "Total people including infants:"} ${recordedGuests}
 
-${isPolish ? "Zdjęcie z lwem:" : "Lion photo with the lion:"} ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : "${isPolish ? "Nie wybrano" : "Not selected"}"}
+${isPolish ? "Zdjęcie z lwem:" : "Lion photo with the lion:"} ${effectiveLionPhotoCount > 0 ? `${effectiveLionPhotoCount} people × €10 = ${formatCurrency(lionPhotoTotal)}` : (isPolish ? "Nie wybrano" : "Not selected")}
 
 ${pricingDetails ? `${pricingDetails}; ` : ""}
 
-${isPolish ? "CENA WYCIECZKI PRYWATNEJ:" : "PRIVATE TOUR PRICE:"} ${formatCurrency(totalPrice)}\n\n${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency}\n\n${isPolish ? "Kurs wymiany (EUR na ${currency}):" : "Exchange Rate (EUR to ${currency}):"} ${rate || "${isPolish ? "niedostępny" : "unavailable"}"}${pricingValid ? "" : " (${isPolish ? "Wybierz pojazd lub zakres odpowiedni dla liczebności grupy" : "Please select a vehicle/range that supports your group size"})"}
+${isPolish ? "CENA WYCIECZKI PRYWATNEJ:" : "PRIVATE TOUR PRICE:"} ${formatCurrency(totalPrice)}\n\n${isPolish ? "Oryginalna suma w EUR:" : "Original EUR Total:"} €${totalPrice}\n\n${isPolish ? "Waluta:" : "Currency:"} ${currency}\n\n${isPolish ? `Kurs wymiany (EUR na ${currency}):` : `Exchange Rate (EUR to ${currency}):`} ${rate || (isPolish ? "niedostępny" : "unavailable")}${pricingValid ? "" : " (${isPolish ? "Wybierz pojazd lub zakres odpowiedni dla liczebności grupy" : "Please select a vehicle/range that supports your group size"})"}
 
 ${isPolish ? "WhatsApp:" : "WhatsApp:"} ${fullPhone}
 
