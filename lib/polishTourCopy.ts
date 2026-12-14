@@ -70,6 +70,7 @@ export function polishTourValue(value: string): string {
     "Exclusive private experience": "Ekskluzywna prywatna atrakcja",
     "Flexible timing": "Elastyczne godziny",
     "Full Day Boat Trip": "Całodniowy rejs łodzią",
+    "The activity is subject to sea and weather conditions.": "Atrakcja zależy od warunków na morzu i pogody.",
     "Flight availability depends on daily wind and weather conditions.": "Dostępność lotów zależy od codziennych warunków wiatrowych i pogody.",
     "Safety equipment and instructions must be followed throughout the activity.": "Podczas całej atrakcji należy korzystać ze sprzętu ochronnego i przestrzegać instrukcji bezpieczeństwa.",
     "The Banana Boat can accommodate approximately 5–6 people per ride.": "Banan wodny może pomieścić około 5–6 osób podczas jednej przejażdżki.",
