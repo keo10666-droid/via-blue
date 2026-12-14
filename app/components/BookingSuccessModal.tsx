@@ -173,7 +173,7 @@ export default function BookingSuccessModal({
           </div>
 
           <p className="text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-            Via Blue · Tours & Transfers in Egypt
+            Via Blue · <HomeText en="Tours & Transfers in Egypt" de="Ausflüge & Transfers in Ägypten" />
           </p>
         </div>
       </div>
