@@ -255,7 +255,7 @@ export default function AITripPlannerPage() {
   const { locale } = useSiteLocale();
   const { currency, setCurrency, rate, rates, convertFromEur } = useCurrency();
   const [step, setStep] = useState(1);
-  const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru" | "it">(locale);
+  const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru" | "it" | "pl">(locale);
   const processingSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -418,7 +418,7 @@ export default function AITripPlannerPage() {
       console.error("AI Trip Planner:", err);
 
       setError(
-        localStorage.getItem("via-blue-language") === "de" ? "Dein Reiseplan konnte nicht erstellt werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de créer votre itinéraire. Veuillez réessayer." : localStorage.getItem("via-blue-language") === "ro" ? "Planul de călătorie nu a putut fi creat. Încearcă din nou." : localStorage.getItem("via-blue-language") === "ru" ? "Не удалось создать план поездки. Попробуйте ещё раз." : "Something went wrong while creating your trip. Please try again."
+        localStorage.getItem("via-blue-language") === "de" ? "Dein Reiseplan konnte nicht erstellt werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de créer votre itinéraire. Veuillez réessayer." : localStorage.getItem("via-blue-language") === "ro" ? "Planul de călătorie nu a putut fi creat. Încearcă din nou." : localStorage.getItem("via-blue-language") === "ru" ? "Не удалось создать план поездки. Попробуйте ещё раз." : localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się utworzyć planu podróży. Spróbuj ponownie." : "Something went wrong while creating your trip. Please try again."
       );
 
       setStep(6);
