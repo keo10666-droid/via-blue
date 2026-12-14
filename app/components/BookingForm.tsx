@@ -440,7 +440,7 @@ export default function BookingForm({
         );
 
         alert(
-          localStorage.getItem("via-blue-language") === "de" ? "Dein Konto konnte nicht überprüft werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de vérifier votre compte. Veuillez réessayer." : "Unable to verify your account. Please try again."
+          localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się zweryfikować Twojego konta. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Dein Konto konnte nicht überprüft werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de vérifier votre compte. Veuillez réessayer." : "Unable to verify your account. Please try again."
         );
 
         return;
@@ -473,7 +473,7 @@ export default function BookingForm({
           );
 
           alert(
-            localStorage.getItem("via-blue-language") === "de" ? "Deine Buchungssitzung konnte nicht gestartet werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de démarrer votre session de réservation. Veuillez réessayer." : "Unable to start your booking session. Please try again."
+            localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się rozpocząć sesji rezerwacji. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Deine Buchungssitzung konnte nicht gestartet werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Impossible de démarrer votre session de réservation. Veuillez réessayer." : "Unable to start your booking session. Please try again."
           );
 
           return;
@@ -586,7 +586,7 @@ export default function BookingForm({
         );
 
         alert(
-          localStorage.getItem("via-blue-language") === "de" ? "Deine Buchung konnte nicht gespeichert werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Votre réservation n’a pas pu être enregistrée. Veuillez réessayer." : "Your booking could not be saved. Please try again."
+          localStorage.getItem("via-blue-language") === "pl" ? "Nie udało się zapisać rezerwacji. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Deine Buchung konnte nicht gespeichert werden. Bitte versuche es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Votre réservation n’a pas pu être enregistrée. Veuillez réessayer." : "Your booking could not be saved. Please try again."
         );
 
         return;
@@ -679,7 +679,7 @@ ${notes.trim() || "-"}`;
        * 10. Success
        */
       alert(
-        (localStorage.getItem("via-blue-language") === "de" ? "Buchung erfolgreich gespeichert!" : localStorage.getItem("via-blue-language") === "fr" ? "Réservation enregistrée avec succès !" : "Booking saved successfully!")
+        (localStorage.getItem("via-blue-language") === "pl" ? "Rezerwacja została pomyślnie zapisana!" : localStorage.getItem("via-blue-language") === "de" ? "Buchung erfolgreich gespeichert!" : localStorage.getItem("via-blue-language") === "fr" ? "Réservation enregistrée avec succès !" : "Booking saved successfully!")
       );
     } catch (error) {
       console.error(
@@ -699,7 +699,7 @@ ${notes.trim() || "-"}`;
       );
 
       alert(
-        localStorage.getItem("via-blue-language") === "de" ? "Beim Senden Ihrer Buchung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Une erreur s’est produite lors de l’envoi de votre réservation. Veuillez réessayer." : "Something went wrong while submitting your booking. Please try again."
+        localStorage.getItem("via-blue-language") === "pl" ? "Wystąpił błąd podczas wysyłania rezerwacji. Spróbuj ponownie." : localStorage.getItem("via-blue-language") === "de" ? "Beim Senden Ihrer Buchung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut." : localStorage.getItem("via-blue-language") === "fr" ? "Une erreur s’est produite lors de l’envoi de votre réservation. Veuillez réessayer." : "Something went wrong while submitting your booking. Please try again."
       );
     } finally {
       setIsSubmitting(false);
