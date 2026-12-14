@@ -1658,5 +1658,6 @@ export function polishTourValue(value: string): string {
     "4.5 Hours": "4,5 godziny",
     "2–3 Hours": "2–3 godziny",
   };
-  return values[value] ?? polishHomeText(value);
+  const matchingTour = Object.values(tours).find((tour) => tour.name === value);
+  return values[value] ?? matchingTour?.name ?? polishHomeText(value);
 }
