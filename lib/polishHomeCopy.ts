@@ -840,6 +840,7 @@ const polishCopy: Record<string, string> = {
   "Continue to login": "Przejdź do logowania",
   "Remember your password?": "Pamiętasz hasło?",
   "Log in": "Zaloguj się",
+  "Tours & Transfers in Egypt": "Wycieczki i transfery w Egipcie",
   "Please enter a promo code.": "Wpisz kod promocyjny.",
   "This promo code is not valid.": "Ten kod promocyjny jest nieprawidłowy.",
   "Could not check the code. Please try again.": "Nie udało się sprawdzić kodu. Spróbuj ponownie.",
