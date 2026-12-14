@@ -9,6 +9,7 @@ import { frenchHomeText } from "@/lib/frenchHomeCopy";
 import { romanianHomeText } from "@/lib/romanianHomeCopy";
 import { russianHomeText } from "@/lib/russianHomeCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
 
 type Step = "email" | "code" | "password" | "success";
 
@@ -28,20 +29,21 @@ export default function ForgotPasswordPage() {
   const [isRomanian, setIsRomanian] = useState(false);
   const [isRussian, setIsRussian] = useState(false);
   const [isItalian, setIsItalian] = useState(false);
+  const [isPolish, setIsPolish] = useState(false);
 
   useEffect(() => {
     try { const language = window.localStorage.getItem("via-blue-language") || document.cookie.split("; ").find((item) => item.startsWith("via-blue-language="))?.split("=")[1] || "en";
       setIsGerman(language === "de");
-      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it"); } catch { /* English fallback */ }
+      setIsFrench(language === "fr"); setIsRomanian(language === "ro"); setIsRussian(language === "ru"); setIsItalian(language === "it"); setIsPolish(language === "pl"); } catch { /* English fallback */ }
     const handleLanguageChange = (event: Event) => {
-      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru" | "it">).detail;
-      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru" || next === "it") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); setIsItalian(next === "it"); }
+      const next = (event as CustomEvent<"en" | "de" | "fr" | "ro" | "ru" | "it" | "pl">).detail;
+      if (next === "en" || next === "de" || next === "fr" || next === "ro" || next === "ru" || next === "it" || next === "pl") { setIsGerman(next === "de"); setIsFrench(next === "fr"); setIsRomanian(next === "ro"); setIsRussian(next === "ru"); setIsItalian(next === "it"); setIsPolish(next === "pl"); }
     };
     window.addEventListener("via-blue-language-change", handleLanguageChange);
     return () => window.removeEventListener("via-blue-language-change", handleLanguageChange);
   }, []);
 
-  const text = (en: string, de: string) => isGerman ? de : isFrench ? frenchHomeText(en) : isRomanian ? romanianHomeText(en) : isRussian ? russianHomeText(en) : isItalian ? italianHomeText(en) : en;
+  const text = (en: string, de: string) => isGerman ? de : isFrench ? frenchHomeText(en) : isRomanian ? romanianHomeText(en) : isRussian ? russianHomeText(en) : isItalian ? italianHomeText(en) : isPolish ? polishHomeText(en) : en;
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
@@ -69,6 +71,7 @@ export default function ForgotPasswordPage() {
         ? (messages[value] || "Etwas ist schiefgelaufen. Bitte versuche es erneut.")
         : isFrench ? (frenchHomeText(value) === value ? "Une erreur s’est produite. Veuillez réessayer." : frenchHomeText(value)) : isRomanian ? (romanianHomeText(value) === value ? "A apărut o eroare. Te rugăm să încerci din nou." : romanianHomeText(value)) : isRussian ? (russianHomeText(value) === value ? "Произошла ошибка. Попробуйте ещё раз." : russianHomeText(value))
         : isItalian ? (italianHomeText(value) === value ? "Si è verificato un errore. Riprova." : italianHomeText(value))
+        : isPolish ? (polishHomeText(value) === value ? "Wystąpił błąd. Spróbuj ponownie." : polishHomeText(value))
         : "Something went wrong. Please try again."
     );
   }
@@ -77,7 +80,7 @@ export default function ForgotPasswordPage() {
     const messages: Record<string, string> = {
       "A verification code has been sent to your email address.": "Ein Bestätigungscode wurde an deine E-Mail-Adresse gesendet."
     };
-    return isGerman ? (messages[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
+    return isGerman ? (messages[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
   }
 
   async function handleSendCode(event: FormEvent<HTMLFormElement>) {
