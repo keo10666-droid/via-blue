@@ -10,7 +10,7 @@ import HomeText from "@/app/components/HomeText";
 import { germanTransferLocation, germanTransferVehicle } from "@/lib/germanTransferCopy";
 import { frenchTransferLocation, frenchTransferVehicle } from "@/lib/frenchTransferCopy";
 import { romanianTransferLocation, romanianTransferVehicle } from "@/lib/romanianTransferCopy";
-import { polishTransferLocation, polishTransferVehicle, polishTransferDescription } from "@/lib/polishTransferCopy";
+import { polishTransferLocation, polishTransferVehicle, polishTransferDescription, polishTransferRouteTitle } from "@/lib/polishTransferCopy";
 
 type Props = {
   params: Promise<{
@@ -41,7 +41,7 @@ export async function generateMetadata({
   const localizeVehicle = (value: string) => seo.locale === "pl" ? polishTransferVehicle(value) : ({ Sedan: "Седан", "X-Pander": "Минивэн X-Pander", Van: "Микроавтобус", Luxury: "Автомобиль премиум-класса", Coster: "Микроавтобус Coster" }[value] ?? value);
   const from = localizeLocation(transfer.from);
   const to = localizeLocation(transfer.to);
-  const title = seo.locale === "pl" ? `Prywatny transfer z ${from} do ${to}` : seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `${transfer.from} to ${transfer.to} Transfer`;
+  const title = seo.locale === "pl" ? polishTransferRouteTitle(transfer.from, transfer.to) : seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `${transfer.from} to ${transfer.to} Transfer`;
   const description = seo.locale === "pl" ? polishTransferDescription(transfer.from, transfer.to) : seo.locale === "de" ? `Buchen Sie einen privaten Transfer von ${from} nach ${to} mit Via Blue. Komfortable Fahrzeuge und professionelle Fahrer.` : seo.locale === "fr" ? `Réservez un transfert privé de ${from} à ${to} avec Via Blue. Véhicules confortables et chauffeurs professionnels.` : seo.locale === "ro" ? `Rezervați un transfer privat de la ${from} la ${to} cu Via Blue. Vehicule confortabile și șoferi profesioniști.` : seo.locale === "ru" ? `Закажите индивидуальный трансфер из пункта ${from} в ${to} с Via Blue. Комфортабельные автомобили и профессиональные водители.` : `Book a private transfer from ${transfer.from} to ${transfer.to} with Via Blue. Comfortable vehicles, professional drivers and fixed prices.`;
 
   const canonicalUrl = alternates.canonical;
@@ -131,7 +131,7 @@ export default async function TransferPage({ params }: Props) {
   const transferSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: seo.locale === "pl" ? `Prywatny transfer z ${from} do ${to}` : seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `Private transfer from ${transfer.from} to ${transfer.to}`,
+    name: seo.locale === "pl" ? polishTransferRouteTitle(transfer.from, transfer.to) : seo.locale === "de" ? `Privater Transfer von ${from} nach ${to}` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to}` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to}` : seo.locale === "ru" ? `Индивидуальный трансфер: ${from} — ${to}` : `Private transfer from ${transfer.from} to ${transfer.to}`,
     description: seo.locale === "pl" ? polishTransferDescription(transfer.from, transfer.to) : seo.locale === "de" ? `Privater Flughafentransfer von ${from} nach ${to} mit Via Blue.` : seo.locale === "fr" ? `Transfert privé de ${from} à ${to} avec Via Blue.` : seo.locale === "ro" ? `Transfer privat de la ${from} la ${to} cu Via Blue.` : seo.locale === "ru" ? `Индивидуальный трансфер из пункта ${from} в ${to} с Via Blue.` : `Private transportation from ${transfer.from} to ${transfer.to} with Via Blue.`,
     serviceType: "Private airport and hotel transfer",
     provider: { "@type": "Organization", name: "Via Blue", url: "https://www.viabluetours.com" },
@@ -637,7 +637,7 @@ export default async function TransferPage({ params }: Props) {
               fr={`Transfert privé depuis l’aéroport de Hurghada vers ${frenchTransferLocation(transfer.to)}`}
               ro={`Transfer privat de la aeroportul Hurghada la ${romanianTransferLocation(transfer.to)}`}
               ru={`Индивидуальный трансфер из аэропорта Хургады в ${to}`}
-              pl={`Prywatny transfer z lotniska w Hurghadzie do ${polishTransferLocation(transfer.to)}`}
+              pl={polishTransferRouteTitle(transfer.from, transfer.to)}
             />
           </h2>
           <p className="mt-5 text-base leading-8 text-slate-600">
