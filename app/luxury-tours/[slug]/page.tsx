@@ -1262,7 +1262,6 @@ const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru" | "pl", Record<Lux
     "buggy-safari": "Исследуйте пустыню Хургады во время индивидуального трёхчасового сафари на багги для двух или четырёх человек.",
     "private-boat": "Арендуйте частную лодку в Хургаде для эксклюзивного дня на Красном море с гибким маршрутом, остановками для сноркелинга и личным экипажем.",
   },
-,
   pl: {
     luxor: "Odkryj świątynie Karnaku, Dolinę Królów i najważniejsze zabytki Luksoru podczas prywatnej całodniowej wycieczki z Hurghady.",
     cairo: "Odwiedź piramidy w Gizie, Sfinksa i najważniejsze atrakcje Kairu podczas prywatnej wycieczki z Hurghady.",
