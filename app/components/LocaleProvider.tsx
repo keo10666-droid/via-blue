@@ -1,13 +1,19 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export type SiteLocale = "en" | "de" | "fr" | "ro" | "ru" | "it" | "pl";
 type LocaleContextValue = { locale: SiteLocale; setLocale: (locale: SiteLocale) => void };
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ initialLocale, children }: { initialLocale: SiteLocale; children: React.ReactNode }) {
+  const pathname = usePathname();
   const [locale, setLocaleState] = useState<SiteLocale>(initialLocale);
+  useEffect(() => {
+    const pathLocale = pathname.match(/^\\/(de|fr|ro|ru|it|pl)(?:\\/|$)/)?.[1] as SiteLocale | undefined;
+    if (pathLocale) setLocaleState(pathLocale);
+  }, [pathname]);
   const value = useMemo(() => ({
     locale,
     setLocale(next: SiteLocale) {
