@@ -37,7 +37,7 @@ export default function Navbar() {
     try { window.localStorage.setItem("via-blue-theme", nextTheme); } catch { /* Current-page toggle remains available. */ }
   }
 
-  function changeLanguage(nextLanguage: "en" | "de" | "fr" | "ro" | "ru" | "it") {
+  function changeLanguage(nextLanguage: "en" | "de" | "fr" | "ro" | "ru" | "it" | "pl") {
     setLocale(nextLanguage);
     setLanguage(nextLanguage);
     setLanguageMenuOpen(false);
