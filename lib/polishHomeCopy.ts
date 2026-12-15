@@ -7,7 +7,10 @@ const COPY: Record<string, string> = {
   "Final Details":"Ostatnie szczegóły","Additional Information":"Dodatkowe informacje","Special Requests / Notes":"Specjalne życzenia / Uwagi","Please fill in the required fields highlighted above before sending your request":"Przed wysłaniem zgłoszenia wypełnij wymagane pola zaznaczone powyżej","Booking Terms & Conditions":"Warunki rezerwacji","I have read and agree to the ":"Przeczytałem(-am) i akceptuję ","Please accept the booking terms to continue.":"Zaakceptuj warunki rezerwacji, aby kontynuować.","Saving Booking...":"Zapisywanie rezerwacji...","📱 Send Booking Request":"📱 Wyślij zgłoszenie rezerwacji","Send Booking Request":"Wyślij zgłoszenie rezerwacji",
   "Name":"Imię i nazwisko","Full Name":"Imię i nazwisko","Nationality":"Narodowość","Phone Number":"Numer telefonu","Email Address":"Adres e-mail","Email":"E-mail","Hotel Name":"Nazwa hotelu","Hotel":"Hotel","Room Number":"Numer pokoju","Date":"Data","Select Date":"Wybierz datę","Pickup Location":"Miejsce odbioru","Adults (12+)":"Dorośli (12+)","Children (5-10)":"Dzieci (5–10 lat)","Infants (1-4)":"Małe dzieci (1–4 lata)","Children Ages (5-10 years)":"Wiek dzieci (5–10 lat)","Infant Ages (1-4 years)":"Wiek małych dzieci (1–4 lata)","Select Child":"Wybierz wiek dziecka","Select an age for Child":"Wybierz wiek dziecka","years":"lat","year":"rok","years old":"lat",
   "Select an option":"Wybierz opcję","Select nationality":"Wybierz narodowość","Search country":"Szukaj kraju","Country":"Kraj","Notes":"Uwagi","Optional":"Opcjonalnie","Required":"Wymagane","Continue":"Kontynuuj","Submit":"Wyślij","Confirm":"Potwierdź","Cancel":"Anuluj","Back":"Wstecz","Next":"Dalej","Available":"Dostępne","Not available":"Niedostępne","From":"Od","Per person":"za osobę","per person":"za osobę","Duration":"Czas trwania","Departure":"Wyjazd","Return":"Powrót","Pickup":"Odbiór","Hotel pickup":"Odbiór z hotelu","What's included":"Co obejmuje cena?","What's not included":"Co nie jest wliczone?","Highlights":"Najważniejsze atrakcje","Program":"Program","Important Notes":"Ważne informacje","Reviews":"Opinie","No reviews yet":"Brak opinii","Airport Transfers":"Transfery lotniskowe","Private Transfer":"Transfer prywatny","Book your trip":"Zarezerwuj wycieczkę","Choose your date":"Wybierz datę","Guests":"Goście","Guest":"Gość",
-  "Egypt":"Egipt","Poland":"Polska","Polish":"Polski","English":"Angielski","German":"Niemiecki","French":"Francuski","Italian":"Włoski","Russian":"Rosyjski","Romanian":"Rumuński"
+  "Egypt":"Egipt","Poland":"Polska","Polish":"Polski","English":"Angielski","German":"Niemiecki","French":"Francuski","Italian":"Włoski","Russian":"Rosyjski","Romanian":"Rumuński",
+};
+
+Object.assign(COPY, {
   "Hurghada Tours": "Wycieczki w Hurghadzie",
   "Red Sea Adventures": "Przygody nad Morzem Czerwonym",
   "Discover the Red Sea with unforgettable boat trips, island escapes, desert adventures and reliable private transfers — all from Hurghada": "Odkryj Morze Czerwone podczas niezapomnianych rejsów, wycieczek na wyspy i wypraw na pustynię. Skorzystaj także z niezawodnych prywatnych transferów z Hurghady.",
@@ -235,19 +238,8 @@ const COPY: Record<string, string> = {
   "Island": "Wyspa",
   "Boat Trip": "Rejs łodzią",
   "Book Now": "Zarezerwuj teraz",
-  "About The Experience": "O atrakcji",
-  "Tour Overview": "Opis wycieczki",
-  "Tour Program": "Program wycieczki",
-  "Tour Highlights": "Najważniejsze atrakcje wycieczki",
-  "What's Included": "Co obejmuje cena?",
-  "What's Not Included": "Czego cena nie obejmuje?",
   "Pickup Location": "Miejsce odbioru",
-  "Schedule": "Harmonogram",
-  "Your Day": "Plan dnia",
-  "Related Tours": "Podobne wycieczki",
-};
-export function polishHomeText(value: string): string {
-  const trimmed = value.trim();
+});
   if (COPY[trimmed]) return COPY[trimmed];
   const withoutPeriod = trimmed.endsWith(".") ? trimmed.slice(0, -1) : trimmed;
   const translated = COPY[withoutPeriod];
