@@ -240,6 +240,8 @@ Object.assign(COPY, {
   "Book Now": "Zarezerwuj teraz",
   "Pickup Location": "Miejsce odbioru",
 });
+export function polishHomeText(value: string): string {
+  const trimmed = value.trim();
   if (COPY[trimmed]) return COPY[trimmed];
   const withoutPeriod = trimmed.endsWith(".") ? trimmed.slice(0, -1) : trimmed;
   const translated = COPY[withoutPeriod];
