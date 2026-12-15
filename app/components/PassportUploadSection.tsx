@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 
-type Locale = "en" | "de" | "fr" | "ro" | "ru" | "it";
+type Locale = "en" | "de" | "fr" | "ro" | "ru" | "it" | "pl";
 
 type Props = {
   passengerCount: number;
@@ -120,6 +120,20 @@ const copy: Record<Locale, {
     fileTooLarge: "Файл слишком большой. Максимальный размер — 1,2 МБ.",
     totalTooLarge: "Общий размер файлов слишком велик. Выберите файлы меньшего размера (не более 3,7 МБ).",
     optimizing: "Подготовка файла…",
+  },
+  pl: {
+    title: "Dokumenty paszportowe",
+    subtitle: "Prześlij czytelną kopię paszportu każdego podróżnego",
+    passenger: "Pasażer",
+    upload: "Wybierz plik paszportu",
+    replace: "Zamień plik",
+    accepted: "JPG, PNG lub PDF · Maks. 1,2 MB na plik",
+    privacy: "Pliki paszportów są wysyłane bezpośrednio do Via Blue e-mailem i nie są zapisywane w naszej bazie danych ani magazynie plików.",
+    required: "Kopia paszportu jest wymagana dla tego pasażera.",
+    invalid: "Wybierz plik JPG, PNG lub PDF.",
+    fileTooLarge: "Plik jest za duży. Maksymalny rozmiar to 1,2 MB.",
+    totalTooLarge: "Łączny rozmiar plików jest za duży. Wybierz mniejsze pliki (maks. 3,7 MB łącznie).",
+    optimizing: "Przygotowywanie pliku…",
   },
 };
 
