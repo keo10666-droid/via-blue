@@ -2347,7 +2347,7 @@ ${notes.trim() || "-"}
                 files={passportFiles}
                 onChange={setPassportFiles}
                 showErrors={submitAttempted}
-                locale={isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : isItalian ? "it" : "en"}
+                locale={isPolish ? "pl" : isGerman ? "de" : isFrench ? "fr" : isRomanian ? "ro" : isRussian ? "ru" : isItalian ? "it" : "en"}
               />
             )}
 
