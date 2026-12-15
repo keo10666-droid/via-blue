@@ -1214,9 +1214,14 @@ const luxurySeoNames: Record<string, Record<LuxuryTourSlug, string>> = {
     "quad-safari": "Сафари на квадроциклах", "buggy-safari": "Сафари на багги", alexandria: "Частная экскурсия в Александрию",
     aswan: "Частная экскурсия в Асуан", "private-boat": "Аренда частной яхты",
   },
+  pl: {
+    luxor: "Prywatna wycieczka do Luksoru", cairo: "Prywatna wycieczka do Kairu", "speed-boat": "Prywatny rejs łodzią motorową",
+    "quad-safari": "Safari na quadach", "buggy-safari": "Safari buggy", alexandria: "Prywatna wycieczka do Aleksandrii",
+    aswan: "Prywatna wycieczka do Asuanu", "private-boat": "Prywatny czarter łodzi",
+  },
 };
 
-const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru", Record<LuxuryTourSlug, string>> = {
+const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru" | "pl", Record<LuxuryTourSlug, string>> = {
   de: {
     luxor: "Entdecken Sie die Tempel von Karnak, das Tal der Könige und die berühmten Sehenswürdigkeiten von Luxor auf einer privaten Tagestour ab Hurghada.",
     cairo: "Besuchen Sie die Pyramiden von Gizeh, die Sphinx und die wichtigsten Sehenswürdigkeiten Kairos auf einer privaten Tour ab Hurghada.",
@@ -1256,6 +1261,17 @@ const luxurySeoDescriptions: Record<"de" | "fr" | "ro" | "ru", Record<LuxuryTour
     "quad-safari": "Отправьтесь на индивидуальное сафари на квадроциклах по пустыне Хургады на один или три часа, выбрав одноместный или двухместный квадроцикл.",
     "buggy-safari": "Исследуйте пустыню Хургады во время индивидуального трёхчасового сафари на багги для двух или четырёх человек.",
     "private-boat": "Арендуйте частную лодку в Хургаде для эксклюзивного дня на Красном море с гибким маршрутом, остановками для сноркелинга и личным экипажем.",
+  },
+,
+  pl: {
+    luxor: "Odkryj świątynie Karnaku, Dolinę Królów i najważniejsze zabytki Luksoru podczas prywatnej całodniowej wycieczki z Hurghady.",
+    cairo: "Odwiedź piramidy w Gizie, Sfinksa i najważniejsze atrakcje Kairu podczas prywatnej wycieczki z Hurghady.",
+    alexandria: "Poznaj śródziemnomorskie wybrzeże Aleksandrii, zabytki i najważniejsze miejsca kultury podczas prywatnej wycieczki z Hurghady.",
+    aswan: "Odkryj świątynie Asuanu, Nil i zabytki południowego Egiptu podczas prywatnej wycieczki z Hurghady.",
+    "speed-boat": "Wybierz prywatny rejs łodzią motorową po Morzu Czerwonym z Hurghady, z elastyczną trasą oraz przerwami na pływanie i snorkeling.",
+    "quad-safari": "Wybierz prywatne safari na quadach na pustyni w Hurghadzie, trwające godzinę lub trzy godziny, na quadzie jedno- lub dwuosobowym.",
+    "buggy-safari": "Odkryj pustynię w Hurghadzie podczas prywatnego, trzygodzinnego safari buggy dla dwóch lub czterech osób.",
+    "private-boat": "Wynajmij prywatną łódź w Hurghadzie na wyjątkowy dzień na Morzu Czerwonym, z elastyczną trasą, przystankami na snorkeling i własną załogą.",
   },
 };
 
