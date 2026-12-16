@@ -37,7 +37,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
           hasCachedRates = true;
         }
       }
-      if (savedCurrency === "EUR" || ((savedCurrency === "USD" || savedCurrency === "GBP") && hasCachedRates) || (savedCurrency === "EGP" && hasCachedRates && (rates.EGP > 0))) {
+      if (savedCurrency === "EUR" || ((savedCurrency === "USD" || savedCurrency === "GBP") && hasCachedRates) || (savedCurrency === "EGP" && hasCachedRates && (JSON.parse(savedRates || "{}")?.rates?.EGP > 0))) {
         setCurrencyState(savedCurrency);
       }
     } catch {
@@ -46,7 +46,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
     let active = true;
     fetch("/api/exchange-rates")
-           .then((response) => response.ok ? response.json() : Promise.reject(new Error("Exchange rates unavailable")))
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error("Exchange rates unavailable")))
        .then((data: { rates?: Rates; date?: string }) => {
         if (!active || !data.rates || !(data.rates.USD > 0) || !(data.rates.GBP > 0) || !(data.rates.EGP > 0)) return;
         setRates({ EUR: 1, USD: data.rates.USD, GBP: data.rates.GBP, EGP: data.rates.EGP });
