@@ -17,6 +17,7 @@ export default function Navbar() {
   const [userName, setUserName] = useState<string | null>(null);
   const [language, setLanguage] = useState<"en" | "de" | "fr" | "ro" | "ru" | "it" | "pl">(siteLocale);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
+  const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mobileNavTarget, setMobileNavTarget] = useState<string | null>(null);
 
@@ -365,16 +366,57 @@ export default function Navbar() {
 
         </nav>
 
-        <select
-          aria-label={language === "de" ? "Währung auswählen" : language === "fr" ? "Choisir la devise" : language === "ro" ? "Alege moneda" : language === "ru" ? "Выберите валюту" : "Select currency"}
-          value={currency}
-          onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
-          className="ml-1.5 hidden h-9 shrink-0 rounded-lg border border-slate-200 bg-white px-1.5 text-[10px] font-bold text-blue-950 outline-none transition hover:border-orange-300 lg:inline-flex xl:ml-2 xl:px-2 xl:text-xs"
+        <div
+          className="relative ml-1.5 hidden shrink-0 lg:block xl:ml-2"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCurrencyMenuOpen(false);
+          }}
         >
-          <option value="EUR">EUR €</option>
-          <option value="USD" disabled={rates.USD <= 0}>USD $</option>
-          <option value="GBP" disabled={rates.GBP <= 0}>GBP £</option>
-        </select>
+          <button
+            type="button"
+            onClick={() => setCurrencyMenuOpen((open) => !open)}
+            aria-label={language === "de" ? "Währung auswählen" : language === "fr" ? "Choisir la devise" : language === "ro" ? "Alege moneda" : language === "ru" ? "Выберите валюту" : "Select currency"}
+            aria-haspopup="menu"
+            aria-expanded={currencyMenuOpen}
+            className={`inline-flex h-10 items-center gap-2 rounded-full border px-3 text-[11px] font-bold transition-all duration-200 ${currencyMenuOpen ? "border-blue-950 bg-blue-950 text-white shadow-lg shadow-blue-950/15" : "border-slate-200/90 bg-white/90 text-slate-700 hover:border-blue-200 hover:bg-blue-50/70"}`}
+          >
+            <span className="text-sm leading-none" aria-hidden="true">{currency === "EUR" ? "€" : currency === "USD" ? "$" : "£"}</span>
+            <span>{currency}</span>
+            <ChevronDown size={13} className={`transition-transform duration-200 ${currencyMenuOpen ? "rotate-180" : ""}`} />
+          </button>
+          {currencyMenuOpen && (
+            <div role="menu" aria-label="Select currency" className="absolute right-0 top-full z-[100] mt-3 w-44 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_18px_55px_rgba(3,17,42,0.18)] ring-1 ring-black/[0.03]">
+              <div className="px-3 pb-2 pt-1">
+                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">{language === "de" ? "Währung" : language === "fr" ? "Devise" : language === "ro" ? "Monedă" : language === "ru" ? "Валюта" : "Currency"}</p>
+                <p className="mt-0.5 text-xs font-semibold text-slate-700">{language === "de" ? "Währung auswählen" : language === "fr" ? "Choisissez une devise" : language === "ro" ? "Alegeți moneda" : language === "ru" ? "Выберите валюту" : "Choose your currency"}</p>
+              </div>
+              <div className="h-px bg-slate-100" />
+              <div className="mt-1 space-y-1">
+                {([
+                  { value: "EUR" as const, label: "Euro", symbol: "€" },
+                  { value: "USD" as const, label: "US Dollar", symbol: "$" },
+                  { value: "GBP" as const, label: "British Pound", symbol: "£" },
+                ]).map((option) => {
+                  const disabled = option.value !== "EUR" && rates[option.value] <= 0;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="menuitem"
+                      disabled={disabled}
+                      onClick={() => { setCurrency(option.value); setCurrencyMenuOpen(false); }}
+                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${currency === option.value ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50 hover:text-blue-950"}`}
+                    >
+                      <span className="w-4 text-center text-sm font-bold">{option.symbol}</span>
+                      <span className="flex-1 text-sm font-bold">{option.value}</span>
+                      {currency === option.value && <Check size={16} className="text-orange-500" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
 
         <button
           type="button"
