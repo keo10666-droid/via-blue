@@ -573,6 +573,37 @@ export default function Navbar() {
               </div>
             )}
           </div>
+          <div className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCurrencyMenuOpen(false); }}>
+            <button
+              type="button"
+              onClick={() => setCurrencyMenuOpen((open) => !open)}
+              aria-label="Select currency"
+              aria-haspopup="menu"
+              aria-expanded={currencyMenuOpen}
+              className={`flex h-10 items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-black transition-all ${currencyMenuOpen ? "border-blue-950 bg-blue-950 text-white" : "border-slate-200 bg-white text-blue-950 hover:border-orange-300"}`}
+            >
+              {currency === "EUR" ? "€" : currency === "USD" ? "$" : currency === "GBP" ? "£" : "E£"}
+              <span>{currency}</span>
+              <ChevronDown size={11} className={`transition-transform duration-200 ${currencyMenuOpen ? "rotate-180" : ""}`} />
+            </button>
+            {currencyMenuOpen && (
+              <div role="menu" aria-label="Select currency" className="absolute right-0 top-full z-[110] mt-2 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_45px_rgba(3,17,42,0.16)]">
+                {(["EUR", "USD", "GBP", "EGP"] as CurrencyCode[]).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    role="menuitem"
+                    disabled={item !== "EUR" && rates[item] <= 0}
+                    onClick={() => { setCurrency(item); setCurrencyMenuOpen(false); }}
+                    className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-xs font-bold transition-all disabled:opacity-40 ${currency === item ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50"}`}
+                  >
+                    <span>{item === "EUR" ? "Euro (€)" : item === "USD" ? "US Dollar ($)" : item === "GBP" ? "British Pound (£)" : "Egyptian Pound (E£)"}</span>
+                    {currency === item && <Check size={14} className="text-orange-500" />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             onClick={toggleTheme}
