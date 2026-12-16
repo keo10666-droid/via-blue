@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 const BASE_URL = "https://www.viabluetours.com";
-const LOCALES = ["de", "fr", "ro", "ru", "it"] as const;
+const LOCALES = ["de", "fr", "ro", "ru", "it", "pl"] as const;
 type Locale = "en" | (typeof LOCALES)[number];
 const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
   "/": {
@@ -181,6 +181,10 @@ const SEO_COPY: Record<string, Partial<Record<Locale, [string, string]>>> = {
     "it": [
       "SIM egiziana e internet mobile",
       "Resta connesso in Egitto con una SIM locale, 25 GB di dati e chiamate, con ritiro in aeroporto o consegna in hotel."
+    ],
+    "pl": [
+      "Karta SIM do Egiptu i internet mobilny",
+      "Pozostań w kontakcie w Egipcie dzięki lokalnej karcie SIM z pakietem 25 GB internetu i połączeniami. Odbiór na lotnisku lub dostawa do hotelu."
     ]
   }
 };
@@ -192,6 +196,7 @@ export function getOpenGraphLocale(locale: string): string {
     ro: "ro_RO",
     ru: "ru_RU",
     it: "it_IT",
+    pl: "pl_PL",
   };
   return locales[locale] ?? "en_US";
 }
@@ -209,6 +214,7 @@ export async function getLocalizedAlternates(pathname: string) {
   ro: `${BASE_URL}${localizedPath("ro")}`,
   ru: `${BASE_URL}${localizedPath("ru")}`,
   it: `${BASE_URL}${localizedPath("it")}`,
+  pl: `${BASE_URL}${localizedPath("pl")}`,
   "x-default": `${BASE_URL}${localizedPath("en")}`,
  };
  return { canonical: `${BASE_URL}${canonicalPath}`, languages };

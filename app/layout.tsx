@@ -81,7 +81,7 @@ export default async function RootLayout({
   const requestHeaders = await headers();
   const cookieStore = await cookies();
   const requestedLocale = requestHeaders.get("x-via-blue-locale") ?? cookieStore.get("via-blue-language")?.value;
-  const locale: SiteLocale = requestedLocale === "de" || requestedLocale === "fr" || requestedLocale === "ro" || requestedLocale === "ru" || requestedLocale === "it" ? requestedLocale : "en";
+  const locale: SiteLocale = requestedLocale === "de" || requestedLocale === "fr" || requestedLocale === "ro" || requestedLocale === "ru" || requestedLocale === "it" || requestedLocale === "pl" ? requestedLocale : "en";
 
   const organizationSchema = {
     "@context": "https://schema.org",

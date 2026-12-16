@@ -10,6 +10,7 @@ const copy = {
   ro: { title: "Condiții importante de rezervare", cancel: "Anulare gratuită cu până la 24 de ore înainte de preluare.", wait: "Vehiculul vă așteaptă până la 10 minute la recepția hotelului după ora confirmată de preluare.", missed: "Dacă întârziați sau nu puteți ajunge la recepție, contactați imediat Via Blue.", link: "Citiți termenii și condițiile complete" },
   ru: { title: "Важные условия бронирования", cancel: "Бесплатная отмена не позднее чем за 24 часа до трансфера.", wait: "Автомобиль ожидает вас у стойки регистрации отеля до 10 минут после подтверждённого времени подачи.", missed: "Если вы задерживаетесь или не можете подойти к стойке регистрации, немедленно свяжитесь с Via Blue.", link: "Читать полные условия бронирования" },
   it: { title: "Condizioni importanti di prenotazione", cancel: "Cancellazione gratuita fino a 24 ore prima del prelievo.", wait: "Il veicolo attende alla reception dell’hotel fino a 10 minuti dopo l’orario di prelievo confermato.", missed: "Se sei in ritardo o non puoi raggiungere la reception, contatta subito Via Blue.", link: "Leggi tutti i termini e le condizioni" },
+  pl: { title: "Ważne warunki rezerwacji", cancel: "Bezpłatne anulowanie do 24 godzin przed odbiorem.", wait: "Pojazd czeka przy recepcji hotelu do 10 minut po potwierdzonej godzinie odbioru.", missed: "Jeśli się spóźnisz lub nie możesz dotrzeć do recepcji, natychmiast skontaktuj się z Via Blue.", link: "Przeczytaj pełne warunki rezerwacji" },
 } as const;
 
 export default function BookingPolicyNotice() {

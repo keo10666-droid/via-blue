@@ -230,7 +230,9 @@ export default function Footer() {
 
 
 
-  const text = language === "it"
+  const text = language === "pl"
+    ? { intro: "Twoje doświadczenie nad Morzem Czerwonym", headline: "Odkryj Hurghadę w wyjątkowy sposób", description: "Niezapomniane wycieczki, rejsy, snorkeling i prywatne transfery w Hurghadzie", exploreEgypt: "Odkryj Egipt", follow: "Obserwuj Via Blue", reputation: "Opinie podróżnych", comingSoon: "Wkrótce", quickLinks: "Szybkie linki", home: "Strona główna", tours: "Wycieczki", airportTransfers: "Transfery lotniskowe", contact: "Kontakt", experiences: "Popularne atrakcje", privateTransfer: "Transfer prywatny", luxuryTours: "Wycieczki luksusowe", contactUs: "Skontaktuj się z nami", location: "Lokalizacja", email: "E-mail", closing: "Twoja podróż zaczyna się nad Morzem Czerwonym", privacy: "Polityka prywatności", terms: "Warunki korzystania", rights: "Wszelkie prawa zastrzeżone" }
+    : language === "it"
     ? { intro: "La tua esperienza sul Mar Rosso", headline: "Scopri Hurghada in modo speciale", description: "Escursioni indimenticabili, gite in barca, snorkeling e trasferimenti privati a Hurghada", exploreEgypt: "Scopri l'Egitto", follow: "Segui Via Blue", reputation: "Recensioni dei viaggiatori", comingSoon: "Prossimamente", quickLinks: "Link rapidi", home: "Home", tours: "Escursioni", airportTransfers: "Trasferimenti aeroportuali", contact: "Contatti", experiences: "Esperienze popolari", privateTransfer: "Trasferimento privato", luxuryTours: "Tour di lusso", contactUs: "Contattaci", location: "Posizione", email: "Email", closing: "Il tuo viaggio inizia sul Mar Rosso", privacy: "Informativa sulla privacy", terms: "Termini e condizioni", rights: "Tutti i diritti riservati" }
     : language === "ru"
     ? { intro: "Ваш отдых на Красном море", headline: "Откройте Хургаду по-новому", description: "Незабываемые экскурсии, морские прогулки, снорклинг и индивидуальные трансферы в Хургаде", exploreEgypt: "Откройте Египет", follow: "Подписывайтесь на Via Blue", reputation: "Отзывы путешественников", comingSoon: "Скоро", quickLinks: "Быстрые ссылки", home: "Главная", tours: "Экскурсии", airportTransfers: "Трансфер из аэропорта", contact: "Контакты", experiences: "Популярные впечатления", privateTransfer: "Индивидуальный трансфер", luxuryTours: "VIP-туры", contactUs: "Связаться с нами", location: "Местоположение", email: "Электронная почта", closing: "Ваше путешествие начинается на Красном море", privacy: "Политика конфиденциальности", terms: "Условия использования", rights: "Все права защищены" }
@@ -373,7 +375,7 @@ export default function Footer() {
               </p>
 
               <p className="mt-2 text-sm font-medium text-slate-200">
-                {language === "it" ? "Escursioni • Mare • Deserto • Trasferimenti" : language === "ru" ? "Экскурсии • Море • Пустыня • Трансферы" : language === "ro" ? "Excursii • Mare • Deșert • Transferuri" : language === "fr" ? "Excursions • Mer • Désert • Transferts" : language === "de" ? "Ausflüge • Meer • Wüste • Transfers" : "Tours • Sea • Desert • Transfers"}
+                {language === "it" ? "Escursioni • Mare • Deserto • Trasferimenti" : language === "ru" ? "Экскурсии • Море • Пустыня • Трансферы" : language === "ro" ? "Excursii • Mare • Deșert • Transferuri" : language === "fr" ? "Excursions • Mer • Désert • Transferts" : language === "de" ? "Ausflüge • Meer • Wüste • Transfers" : language === "pl" ? "Wycieczki • Morze • Pustynia • Transfery" : "Tours • Sea • Desert • Transfers"}
               </p>
             </div>
           </div>

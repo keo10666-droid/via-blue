@@ -14,6 +14,7 @@ import { russianHomeText } from "@/lib/russianHomeCopy";
 import { russianTourValue } from "@/lib/russianTourCopy";
 import { italianHomeText } from "@/lib/italianHomeCopy";
 import { italianTourValue } from "@/lib/italianTourCopy";
+import { polishHomeText } from "@/lib/polishHomeCopy";
 import { useCurrency } from "@/app/components/CurrencyProvider";
 
 type BookingFormProps = {
@@ -235,8 +236,8 @@ const germanCountryNames: Record<string, string> = {
   "Japan": "Japan",
   "South Korea": "Südkorea"
 };
-const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
-const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : value;
+const displayNationality = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanNationalityNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
+const displayCountryName = (value: string, isGerman: boolean, isFrench: boolean, isRomanian: boolean, isRussian: boolean, isItalian: boolean, isPolish: boolean) => isGerman ? (germanCountryNames[value] || value) : isFrench ? frenchHomeText(value) : isRomanian ? romanianHomeText(value) : isRussian ? russianHomeText(value) : isItalian ? italianHomeText(value) : isPolish ? polishHomeText(value) : value;
 
 const FlagIcon = ({
   iso,
@@ -273,8 +274,9 @@ export default function BookingForm({
   const [isRomanian, setIsRomanian] = useState(locale === "ro");
   const [isRussian, setIsRussian] = useState(locale === "ru");
   const [isItalian, setIsItalian] = useState(locale === "it");
-  const displayTourName = isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
-  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); }, [locale]);
+  const [isPolish, setIsPolish] = useState(locale === "pl");
+  const displayTourName = isPolish ? polishHomeText(tourName) : isItalian ? italianTourValue(tourName) : isFrench ? frenchTourValue(tourName) : isRomanian ? romanianTourValue(tourName) : isRussian ? russianTourValue(tourName) : tourName;
+  useEffect(() => { setIsGerman(locale === "de"); setIsFrench(locale === "fr"); setIsRomanian(locale === "ro"); setIsRussian(locale === "ru"); setIsItalian(locale === "it"); setIsPolish(locale === "pl"); }, [locale]);
 
   const [name, setName] = useState("");
   const [nationality, setNationality] = useState("");
@@ -795,8 +797,8 @@ ${notes.trim() || "-"}`;
 
                 <input
                   type="text"
-                  placeholder={isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
-                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                  placeholder={isPolish ? "Narodowość" : isGerman ? "Nationalität" : isFrench ? "Nationalité" : isRomanian ? "Naționalitate" : isRussian ? "Гражданство" : isItalian ? "Nazionalità" : "Nationality"}
+                  value={displayNationality(nationality, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                   onChange={(e) => {
                     setNationality(e.target.value);
                     setIsNationalityOpen(true);
@@ -831,7 +833,7 @@ ${notes.trim() || "-"}`;
                             }}
                             className="block w-full px-4 py-3 text-left text-gray-900 transition hover:bg-blue-50"
                           >
-                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                            {displayNationality(item, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                           </button>
                         )
                       )}
@@ -888,7 +890,7 @@ ${notes.trim() || "-"}`;
                     >
                       <FlagIcon
                         iso={selectedCountry.iso}
-                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                        name={displayCountryName(selectedCountry.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                       />
 
                       <span className="font-bold">
@@ -933,11 +935,11 @@ ${notes.trim() || "-"}`;
                               >
                                 <FlagIcon
                                   iso={c.iso}
-                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  name={displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 />
 
                                 <span className="flex-1">
-                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian)}
+                                  {displayCountryName(c.name, isGerman, isFrench, isRomanian, isRussian, isItalian, isPolish)}
                                 </span>
 
                                 <span className="font-bold text-gray-500">
@@ -1390,15 +1392,15 @@ ${notes.trim() || "-"}`;
                   className="mt-1 h-4 w-4 shrink-0 accent-[#071a36]"
                 />
                 <span>
-                  {isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
+                  {isPolish ? "Przeczytałem(-am) i akceptuję " : isGerman ? "Ich habe die " : isFrench ? "J’ai lu et j’accepte les " : isRomanian ? "Am citit și sunt de acord cu " : isRussian ? "Я прочитал(а) и принимаю " : isItalian ? "Ho letto e accetto i " : "I have read and agree to the "}
                   <Link href={locale === "en" ? "/booking-terms" : `/${locale}/booking-terms`} target="_blank" className="font-extrabold text-[#071a36] underline underline-offset-4 hover:text-orange-600">
-                    {isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
+                    {isPolish ? "Warunki rezerwacji" : isGerman ? "Buchungsbedingungen" : isFrench ? "conditions de réservation" : isRomanian ? "termenii și condițiile de rezervare" : isRussian ? "условия бронирования" : isItalian ? "termini e condizioni di prenotazione" : "Booking Terms & Conditions"}
                   </Link>
                 </span>
               </label>
               {submitAttempted && !termsAccepted && (
                 <p className="mt-2 text-sm font-semibold text-red-600">
-                  {isGerman ? "Bitte akzeptieren Sie die Buchungsbedingungen." : isFrench ? "Veuillez accepter les conditions de réservation." : isRomanian ? "Vă rugăm să acceptați termenii rezervării." : isRussian ? "Пожалуйста, примите условия бронирования." : isItalian ? "Accetta i termini e le condizioni di prenotazione." : "Please accept the booking terms to continue."}
+                  {isPolish ? "Zaakceptuj warunki rezerwacji, aby kontynuować." : isGerman ? "Bitte akzeptieren Sie die Buchungsbedingungen." : isFrench ? "Veuillez accepter les conditions de réservation." : isRomanian ? "Vă rugăm să acceptați termenii rezervării." : isRussian ? "Пожалуйста, примите условия бронирования." : isItalian ? "Accetta i termini e le condizioni di prenotazione." : "Please accept the booking terms to continue."}
                 </p>
               )}
             </div>
