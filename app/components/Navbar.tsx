@@ -587,20 +587,30 @@ export default function Navbar() {
               <ChevronDown size={11} className={`transition-transform duration-200 ${currencyMenuOpen ? "rotate-180" : ""}`} />
             </button>
             {currencyMenuOpen && (
-              <div role="menu" aria-label="Select currency" className="absolute right-0 top-full z-[110] mt-2 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_45px_rgba(3,17,42,0.16)]">
-                {(["EUR", "USD", "GBP", "EGP"] as CurrencyCode[]).map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    role="menuitem"
-                    disabled={item !== "EUR" && rates[item] <= 0}
-                    onClick={() => { setCurrency(item); setCurrencyMenuOpen(false); }}
-                    className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-xs font-bold transition-all disabled:opacity-40 ${currency === item ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50"}`}
-                  >
-                    <span>{item === "EUR" ? "Euro (€)" : item === "USD" ? "US Dollar ($)" : item === "GBP" ? "British Pound (£)" : "Egyptian Pound (E£)"}</span>
-                    {currency === item && <Check size={14} className="text-orange-500" />}
-                  </button>
-                ))}
+              <div role="menu" aria-label="Select currency" className="absolute right-0 top-full z-[110] mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2 shadow-[0_18px_45px_rgba(3,17,42,0.16)] ring-1 ring-black/[0.03]">
+                <p className="px-3 pb-2 pt-1 text-[9px] font-black uppercase tracking-[0.18em] text-slate-400">Choose currency</p>
+                <div className="space-y-1">
+                  {([
+                    { code: "EUR", name: "Euro", symbol: "€" },
+                    { code: "USD", name: "US Dollar", symbol: "$" },
+                    { code: "GBP", name: "British Pound", symbol: "£" },
+                    { code: "EGP", name: "Egyptian Pound", symbol: "E£" },
+                  ] as const).map((item) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      role="menuitem"
+                      disabled={item.code !== "EUR" && rates[item.code] <= 0}
+                      onClick={() => { setCurrency(item.code); setCurrencyMenuOpen(false); }}
+                      className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left transition-all disabled:cursor-not-allowed disabled:opacity-40 ${currency === item.code ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50 hover:text-blue-950"}`}
+                    >
+                      <span className="w-10 shrink-0 rounded-md bg-slate-100 px-1.5 py-1 text-center text-[10px] font-black tracking-wide text-slate-600">{item.code}</span>
+                      <span className="min-w-0 flex-1 whitespace-nowrap text-sm font-semibold">{item.name}</span>
+                      <span className="w-5 shrink-0 text-right text-sm font-bold text-slate-500">{item.symbol}</span>
+                      {currency === item.code && <Check size={15} className="shrink-0 text-orange-500" />}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
