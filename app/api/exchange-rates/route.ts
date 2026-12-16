@@ -10,6 +10,7 @@ export async function GET() {
     });
     if (!response.ok) throw new Error("Exchange-rate provider returned an error");
     const data = await response.json();
+    if (data?.result !== "success") throw new Error("Exchange-rate provider returned an invalid result");
     const usd = Number(data?.rates?.USD);
     const gbp = Number(data?.rates?.GBP);
     const egp = Number(data?.rates?.EGP);
