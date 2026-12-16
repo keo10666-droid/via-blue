@@ -581,7 +581,7 @@ export default function Navbar() {
         <div className="max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain touch-pan-y border-t border-slate-100 bg-white/95 px-4 pb-5 pt-3 shadow-[0_18px_35px_rgba(15,23,42,0.08)] backdrop-blur-xl lg:hidden">
 
           <nav className="flex flex-col gap-1.5">
-            <div className="mb-2 grid grid-cols-3 gap-2" role="group" aria-label="Select currency">
+            <div className="mb-2 grid grid-cols-4 gap-2" role="group" aria-label="Select currency">
               {(["EUR", "USD", "GBP", "EGP"] as CurrencyCode[]).map((item) => {
                 const disabled = item !== "EUR" && rates[item] <= 0;
                 const active = currency === item;
