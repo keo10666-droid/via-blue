@@ -380,7 +380,7 @@ export default function Navbar() {
             aria-expanded={currencyMenuOpen}
             className={`inline-flex h-10 items-center gap-2 rounded-full border px-3 text-[11px] font-bold transition-all duration-200 ${currencyMenuOpen ? "border-blue-950 bg-blue-950 text-white shadow-lg shadow-blue-950/15" : "border-slate-200/90 bg-white/90 text-slate-700 hover:border-blue-200 hover:bg-blue-50/70"}`}
           >
-            <span className="text-sm leading-none" aria-hidden="true">{currency === "EUR" ? "€" : currency === "USD" ? "$" : "£"}</span>
+            <span className="text-sm leading-none" aria-hidden="true">{currency === "EUR" ? "€" : currency === "USD" ? "$" : currency === "GBP" ? "£" : "E£"}</span>
             <span>{currency}</span>
             <ChevronDown size={13} className={`transition-transform duration-200 ${currencyMenuOpen ? "rotate-180" : ""}`} />
           </button>
