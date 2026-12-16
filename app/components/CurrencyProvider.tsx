@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-export type CurrencyCode = "EUR" | "USD" | "GBP";
+export type CurrencyCode = "EUR" | "USD" | "GBP" | "EGP";
 type Rates = Record<CurrencyCode, number>;
 type CurrencyContextValue = {
   currency: CurrencyCode;
@@ -15,7 +15,7 @@ type CurrencyContextValue = {
 };
 
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
-const DEFAULT_RATES: Rates = { EUR: 1, USD: 0, GBP: 0 };
+const DEFAULT_RATES: Rates = { EUR: 1, USD: 0, GBP: 0, EGP: 0 };
 const STORAGE_KEY = "via-blue-currency";
 const RATES_STORAGE_KEY = "via-blue-fx-rates";
 
@@ -30,14 +30,14 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       const savedRates = localStorage.getItem(RATES_STORAGE_KEY);
       let hasCachedRates = false;
       if (savedRates) {
-        const parsed = JSON.parse(savedRates) as { rates?: Rates; date?: string };
-        if (parsed.rates && parsed.rates.USD > 0 && parsed.rates.GBP > 0) {
-          setRates(parsed.rates);
+        const parsed = JSON.parse(savedRates) as { rates?: Partial<Rates>; date?: string };
+        if (parsed.rates && (parsed.rates.USD ?? 0) > 0 && (parsed.rates.GBP ?? 0) > 0) {
+          setRates({ ...DEFAULT_RATES, ...parsed.rates });
           setRatesDate(parsed.date || null);
           hasCachedRates = true;
         }
       }
-      if (savedCurrency === "EUR" || ((savedCurrency === "USD" || savedCurrency === "GBP") && hasCachedRates)) {
+      if (savedCurrency === "EUR" || ((savedCurrency === "USD" || savedCurrency === "GBP") && hasCachedRates) || (savedCurrency === "EGP" && hasCachedRates && (rates.EGP > 0))) {
         setCurrencyState(savedCurrency);
       }
     } catch {
@@ -46,13 +46,13 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
     let active = true;
     fetch("/api/exchange-rates")
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error("Exchange rates unavailable")))
-      .then((data: { rates?: Rates; date?: string }) => {
-        if (!active || !data.rates || !(data.rates.USD > 0) || !(data.rates.GBP > 0)) return;
-        setRates({ EUR: 1, USD: data.rates.USD, GBP: data.rates.GBP });
+           .then((response) => response.ok ? response.json() : Promise.reject(new Error("Exchange rates unavailable")))
+       .then((data: { rates?: Rates; date?: string }) => {
+        if (!active || !data.rates || !(data.rates.USD > 0) || !(data.rates.GBP > 0) || !(data.rates.EGP > 0)) return;
+        setRates({ EUR: 1, USD: data.rates.USD, GBP: data.rates.GBP, EGP: data.rates.EGP });
         setRatesDate(data.date || null);
         const savedCurrency = localStorage.getItem(STORAGE_KEY);
-        if (savedCurrency === "EUR" || savedCurrency === "USD" || savedCurrency === "GBP") setCurrencyState(savedCurrency);
+        if (savedCurrency === "EUR" || savedCurrency === "USD" || savedCurrency === "GBP" || savedCurrency === "EGP") setCurrencyState(savedCurrency);
         try { localStorage.setItem(RATES_STORAGE_KEY, JSON.stringify({ rates: data.rates, date: data.date })); } catch { /* Cache is optional. */ }
       })
       .catch(() => {
