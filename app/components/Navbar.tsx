@@ -396,6 +396,7 @@ export default function Navbar() {
                   { value: "EUR" as const, label: "Euro", symbol: "€" },
                   { value: "USD" as const, label: "US Dollar", symbol: "$" },
                   { value: "GBP" as const, label: "British Pound", symbol: "£" },
+                  { value: "EGP" as const, label: "Egyptian Pound", symbol: "E£" },
                 ]).map((option) => {
                   const disabled = option.value !== "EUR" && rates[option.value] <= 0;
                   return (
@@ -581,7 +582,7 @@ export default function Navbar() {
 
           <nav className="flex flex-col gap-1.5">
             <div className="mb-2 grid grid-cols-3 gap-2" role="group" aria-label="Select currency">
-              {(["EUR", "USD", "GBP"] as CurrencyCode[]).map((item) => {
+              {(["EUR", "USD", "GBP", "EGP"] as CurrencyCode[]).map((item) => {
                 const disabled = item !== "EUR" && rates[item] <= 0;
                 const active = currency === item;
                 return (
@@ -597,7 +598,7 @@ export default function Navbar() {
                         : "border-slate-200 bg-white text-blue-950 hover:border-orange-300 hover:bg-orange-50"
                     }`}
                   >
-                    {item === "EUR" ? "EUR €" : item === "USD" ? "USD $" : "GBP £"}
+                    {item === "EUR" ? "EUR €" : item === "USD" ? "USD $" : item === "GBP" ? "GBP £" : "EGP E£"}
                   </button>
                 );
               })}
