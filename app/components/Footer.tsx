@@ -439,7 +439,7 @@ export default function Footer() {
                 {/* Gmail */}
                 <a
                   href="mailto:viabluetours@gmail.com"
-                  aria-label={language === "it" ? "Email" : language === "ru" ? "Электронная почта" : language === "ro" ? "E-mail" : language === "fr" ? "E-mail" : language === "de" ? "E-Mail" : "Email"}
+                  aria-label={language === "it" ? "Email" : language === "ru" ? "Электронная почта" : language === "ro" ? "E-mail" : language === "fr" ? "E-mail" : language === "de" ? "E-Mail" : language === "pl" ? "E-mail" : "Email"}
                   className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.045] text-slate-300 shadow-xl shadow-black/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-red-400/40 hover:bg-red-500 hover:text-white hover:shadow-red-500/20"
                 >
                   <GmailIcon />
@@ -509,7 +509,7 @@ export default function Footer() {
                   href={localizedHref("/things-to-do-in-hurghada")}
                   className="group flex items-center gap-2 text-[15px] text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-orange-400"
                 >
-                  <span>{language === "it" ? "Cosa fare a Hurghada" : language === "ru" ? "Путеводитель по Хургаде" : language === "ro" ? "Ghid Hurghada" : language === "fr" ? "Guide de Hurghada" : language === "de" ? "Hurghada-Reiseführer" : "Things to Do in Hurghada"}</span>
+                  <span>{language === "it" ? "Cosa fare a Hurghada" : language === "ru" ? "Путеводитель по Хургаде" : language === "ro" ? "Ghid Hurghada" : language === "fr" ? "Guide de Hurghada" : language === "de" ? "Hurghada-Reiseführer" : language === "pl" ? "Przewodnik po Hurghadzie" : "Things to Do in Hurghada"}</span>
                   <ArrowIcon />
                 </Link>
               </li>
