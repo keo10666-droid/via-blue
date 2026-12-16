@@ -482,7 +482,7 @@ export default function Navbar() {
                     onClick={() => changeLanguage(option.value)}
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200 ${language === option.value ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50 hover:text-blue-950"}`}
                   >
-                    <LanguageFlag code={option.flag} />
+                    <LanguageFlag code={option.value} />
                     <span className="flex-1 text-sm font-bold">{option.value.toUpperCase()}</span>
                     {language === option.value && <Check size={16} className="text-orange-500" />}
                   </button>
@@ -565,7 +565,7 @@ export default function Navbar() {
                     onClick={() => changeLanguage(option.value)}
                     className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-xs font-black transition-all ${language === option.value ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50 hover:text-blue-950"}`}
                   >
-                    <LanguageFlag code={option.flag} />
+                    <LanguageFlag code={option.value} />
                     <span className="flex-1 text-left">{option.value.toUpperCase()}</span>
                     {language === option.value && <Check size={14} className="text-orange-500" />}
                   </button>
