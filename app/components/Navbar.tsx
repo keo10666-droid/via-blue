@@ -7,6 +7,29 @@ import { Crown, Home, Compass, CarFront, UserRound, Moon, Sun, ChevronDown, Chec
 import { useCurrency, type CurrencyCode } from "@/app/components/CurrencyProvider";
 import { useSiteLocale } from "./LocaleProvider";
 
+function LanguageFlag({ code }: { code: "en" | "de" | "fr" | "ro" | "ru" | "it" | "pl" }) {
+  const common = "h-[15px] w-[22px] shrink-0 overflow-hidden rounded-[3px] border border-slate-200/80 shadow-sm";
+  return (
+    <svg viewBox="0 0 30 20" aria-hidden="true" className={common}>
+      {code === "en" && (
+        <>
+          <rect width="30" height="20" fill="#012169" />
+          <path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" strokeWidth="4.5" />
+          <path d="M0 0 L30 20 M30 0 L0 20" stroke="#C8102E" strokeWidth="2" />
+          <path d="M15 0 V20 M0 10 H30" stroke="#fff" strokeWidth="7" />
+          <path d="M15 0 V20 M0 10 H30" stroke="#C8102E" strokeWidth="3.5" />
+        </>
+      )}
+      {code === "de" && <><rect width="30" height="6.67" fill="#111" /><rect y="6.67" width="30" height="6.66" fill="#D00" /><rect y="13.33" width="30" height="6.67" fill="#FFCE00" /></>}
+      {code === "fr" && <><rect width="10" height="20" fill="#002395" /><rect x="10" width="10" height="20" fill="#fff" /><rect x="20" width="10" height="20" fill="#ED2939" /></>}
+      {code === "ro" && <><rect width="10" height="20" fill="#002B7F" /><rect x="10" width="10" height="20" fill="#FCD116" /><rect x="20" width="10" height="20" fill="#CE1126" /></>}
+      {code === "ru" && <><rect width="30" height="6.67" fill="#fff" /><rect y="6.67" width="30" height="6.66" fill="#0039A6" /><rect y="13.33" width="30" height="6.67" fill="#D52B1E" /></>}
+      {code === "it" && <><rect width="10" height="20" fill="#009246" /><rect x="10" width="10" height="20" fill="#fff" /><rect x="20" width="10" height="20" fill="#CE2B37" /></>}
+      {code === "pl" && <><rect width="30" height="10" fill="#fff" /><rect y="10" width="30" height="10" fill="#DC143C" /></>}
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
@@ -52,13 +75,13 @@ export default function Navbar() {
   }
 
   const languageOptions = [
-    { value: "en" as const, label: "English", flag: "🇬🇧" },
-    { value: "de" as const, label: "Deutsch", flag: "🇩🇪" },
-    { value: "fr" as const, label: "Français", flag: "🇫🇷" },
-    { value: "ro" as const, label: "Română", flag: "🇷🇴" },
-    { value: "ru" as const, label: "Русский", flag: "🇷🇺" },
-    { value: "it" as const, label: "Italiano", flag: "🇮🇹" },
-    { value: "pl" as const, label: "Polski", flag: "🇵🇱" },
+    { value: "en" as const, label: "English", flag: "en" },
+    { value: "de" as const, label: "Deutsch", flag: "de" },
+    { value: "fr" as const, label: "Français", flag: "fr" },
+    { value: "ro" as const, label: "Română", flag: "ro" },
+    { value: "ru" as const, label: "Русский", flag: "ru" },
+    { value: "it" as const, label: "Italiano", flag: "it" },
+    { value: "pl" as const, label: "Polski", flag: "pl" },
   ];
 
   const labels = language === "pl"
@@ -439,7 +462,7 @@ export default function Navbar() {
             aria-expanded={languageMenuOpen}
             className={`group inline-flex h-10 items-center gap-2 rounded-full border px-3 text-[11px] font-bold transition-all duration-200 ${languageMenuOpen ? "border-blue-950 bg-blue-950 text-white shadow-lg shadow-blue-950/15" : "border-slate-200/90 bg-white/90 text-slate-700 hover:border-blue-200 hover:bg-blue-50/70"}`}
           >
-            <span className="text-base leading-none" aria-hidden="true">{languageOptions.find((option) => option.value === language)?.flag}</span>
+            <LanguageFlag code={language} />
             <span>{language.toUpperCase()}</span>
             <ChevronDown size={13} className={`transition-transform duration-200 ${languageMenuOpen ? "rotate-180" : ""}`} />
           </button>
@@ -459,7 +482,7 @@ export default function Navbar() {
                     onClick={() => changeLanguage(option.value)}
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200 ${language === option.value ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50 hover:text-blue-950"}`}
                   >
-                    <span className="text-lg leading-none" aria-hidden="true">{option.flag}</span>
+                    <LanguageFlag code={option.flag} />
                     <span className="flex-1 text-sm font-bold">{option.value.toUpperCase()}</span>
                     {language === option.value && <Check size={16} className="text-orange-500" />}
                   </button>
@@ -528,7 +551,7 @@ export default function Navbar() {
               aria-expanded={languageMenuOpen}
               className={`flex h-10 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-black transition-all ${languageMenuOpen ? "border-blue-950 bg-blue-950 text-white" : "border-slate-200 bg-white text-blue-950 hover:border-orange-300"}`}
             >
-              <span className="text-base leading-none" aria-hidden="true">{languageOptions.find((option) => option.value === language)?.flag}</span>
+              <LanguageFlag code={language} />
               {language.toUpperCase()}
               <ChevronDown size={12} className={`transition-transform duration-200 ${languageMenuOpen ? "rotate-180" : ""}`} />
             </button>
@@ -542,7 +565,7 @@ export default function Navbar() {
                     onClick={() => changeLanguage(option.value)}
                     className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-xs font-black transition-all ${language === option.value ? "bg-blue-50 text-blue-950" : "text-slate-600 hover:bg-slate-50 hover:text-blue-950"}`}
                   >
-                    <span className="text-base leading-none" aria-hidden="true">{option.flag}</span>
+                    <LanguageFlag code={option.flag} />
                     <span className="flex-1 text-left">{option.value.toUpperCase()}</span>
                     {language === option.value && <Check size={14} className="text-orange-500" />}
                   </button>
