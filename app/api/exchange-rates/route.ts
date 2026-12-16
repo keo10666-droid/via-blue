@@ -4,7 +4,7 @@ export const revalidate = 86400;
 
 export async function GET() {
   try {
-    const response = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP", {
+    const response = await fetch("https://open.er-api.com/v6/latest/EUR", {
       next: { revalidate: 86400 },
       headers: { Accept: "application/json" },
     });
@@ -12,11 +12,12 @@ export async function GET() {
     const data = await response.json();
     const usd = Number(data?.rates?.USD);
     const gbp = Number(data?.rates?.GBP);
-    if (!Number.isFinite(usd) || usd <= 0 || !Number.isFinite(gbp) || gbp <= 0) {
+    const egp = Number(data?.rates?.EGP);
+    if (!Number.isFinite(usd) || usd <= 0 || !Number.isFinite(gbp) || gbp <= 0 || !Number.isFinite(egp) || egp <= 0) {
       throw new Error("Exchange-rate response was invalid");
     }
     return NextResponse.json(
-      { base: "EUR", rates: { EUR: 1, USD: usd, GBP: gbp }, date: data.date },
+      { base: "EUR", rates: { EUR: 1, USD: usd, GBP: gbp, EGP: egp }, date: data.time_last_update_utc || data.date },
       { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=172800" } },
     );
   } catch (error) {
