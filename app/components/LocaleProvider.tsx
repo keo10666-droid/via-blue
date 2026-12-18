@@ -11,14 +11,19 @@ export function LocaleProvider({ initialLocale, children }: { initialLocale: Sit
   const pathname = usePathname();
   const [locale, setLocaleState] = useState<SiteLocale>(initialLocale);
   useEffect(() => {
-    const pathLocale = pathname.match(/^\/(de|fr|ro|ru|it|pl)(?:\/|$)/)?.[1] as SiteLocale | undefined;
+    const pathLocale = pathname.match(/^\\/(de|fr|ro|ru|it|pl)(?:\\/|$)/)?.[1] as SiteLocale | undefined;
     if (pathLocale) setLocaleState(pathLocale);
   }, [pathname]);
   const value = useMemo(() => ({
     locale,
     setLocale(next: SiteLocale) {
       setLocaleState(next);
-      try { window.localStorage.setItem("via-blue-language", next); document.cookie = "via-blue-language=" + next + "; Path=/; Max-Age=31536000; SameSite=Lax"; } catch {}
+      try {
+        window.localStorage.setItem("via-blue-language", next);
+        const options = "Path=/; Max-Age=31536000; SameSite=Lax";
+        document.cookie = "via-blue-language=" + next + "; " + options;
+        document.cookie = "via-blue-language-selected=" + next + "; " + options;
+      } catch {}
       window.dispatchEvent(new CustomEvent("via-blue-language-change", { detail: next }));
     },
   }), [locale]);
